@@ -31,13 +31,13 @@ export default function BestSellers() {
 
   if (products.length === 0) {
     return (
-      <section className="w-full py-16 bg-white dark:bg-[#03040c] text-slate-900 dark:text-white border-b border-slate-200/80 dark:border-emerald-950/60 transition-colors duration-300">
+      <section className="w-full py-20 text-[#F7F1E5]">
         <div className="max-w-7xl mx-auto px-6 text-center">
-          <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
-            Best Seller Products
+          <h2 className="font-serif text-3xl font-semibold text-[#F4D9A0]">
+            Best Seller Flagships
           </h2>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-2">
-            Top performing equipment & flagship gear will shine here as orders roll in.
+          <p className="text-sm text-[#E8DCC8] mt-3">
+            Top performing equipment &amp; flagship gear will shine here as orders roll in.
           </p>
         </div>
       </section>
@@ -45,78 +45,78 @@ export default function BestSellers() {
   }
 
   return (
-    <section className="w-full py-16 bg-white dark:bg-[#03040c] text-slate-900 dark:text-white border-b border-slate-200/80 dark:border-emerald-950/60 relative overflow-hidden transition-colors duration-300">
-      {/* Background Orbs */}
-      <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+    <section className="w-full py-20 lg:py-28 text-[#F7F1E5] relative overflow-hidden">
+      {/* Soft Amber Radial Glow */}
+      <div className="absolute bottom-0 left-1/4 w-[28rem] h-[28rem] bg-[#C8792C]/15 rounded-full blur-[120px] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
         
         {/* Header */}
-        <div className="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-500/20 border border-amber-300 dark:border-amber-400/30 text-amber-800 dark:text-amber-300 text-xs font-semibold uppercase tracking-wider mb-2 shadow-sm backdrop-blur-md">
-              <BadgeCheck className="h-3.5 w-3.5" />
-              Highest Demand & Community Choice
+        <div className="mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+          <div className="space-y-3">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[rgba(244,217,160,0.08)] border border-[rgba(244,217,160,0.25)] text-[#F4D9A0] text-xs font-semibold uppercase tracking-[0.18em] backdrop-blur-[20px]">
+              <BadgeCheck className="h-3.5 w-3.5 text-[#C8792C]" />
+              Highest Demand &amp; Community Choice
             </div>
-            <h2 className="text-3xl md:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
+            <h2 className="font-serif text-3xl md:text-5xl font-semibold text-[#F4D9A0] tracking-tight">
               Best Seller Flagships
             </h2>
-            <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
-              Top choices loved by thousands of verified store customers
+            <p className="text-sm sm:text-base text-[#E8DCC8] max-w-xl leading-relaxed">
+              Signature pieces loved by thousands of verified store customers
             </p>
           </div>
 
           <Link
             href="/products?sort=popular"
-            className="inline-flex items-center gap-1.5 text-sm font-bold text-amber-600 dark:text-amber-300 hover:text-amber-800 dark:hover:text-white transition group"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[rgba(244,217,160,0.08)] border border-[rgba(244,217,160,0.25)] text-sm font-semibold text-[#F4D9A0] hover:bg-[#C8792C] hover:text-[#1E140A] hover:border-[#C8792C] transition-all duration-300 group self-start sm:self-auto"
           >
             Explore All Best Sellers <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>
 
         {/* Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-7">
           {products.map((p) => {
             const image = p.images?.[0] || "/placeholder.png";
 
             return (
               <Link key={p._id} href={`/products/${p._id}`} className="group">
-                <div className="rounded-3xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-white/10 p-4 transition-all duration-500 hover:border-amber-400/40 hover:-translate-y-1 shadow-sm hover:shadow-xl flex flex-col justify-between h-full">
+                <div className="liquid-glass-card p-5 transition-all duration-500 hover:border-[rgba(244,217,160,0.45)] hover:-translate-y-1.5 flex flex-col justify-between h-full">
                   <div>
                     {/* IMAGE */}
-                    <div className="w-full h-56 bg-slate-100 dark:bg-slate-950 rounded-2xl overflow-hidden mb-3 relative">
+                    <div className="w-full h-56 bg-[#3D2E20]/70 rounded-[14px] overflow-hidden mb-4 relative border border-[rgba(244,217,160,0.12)]">
                       <img
                         src={image}
                         alt={p.title}
-                        className="w-full h-full object-cover transform transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-110"
+                        className="w-full h-full object-cover transform transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-105"
                       />
-                      <span className="absolute top-2.5 left-2.5 px-2 py-0.5 text-[10px] font-bold uppercase rounded bg-amber-500 text-zinc-950 shadow-md flex items-center gap-1">
+                      <span className="absolute top-3 left-3 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider rounded-full bg-[#C8792C] text-[#1E140A] shadow-md flex items-center gap-1">
                         <BadgeCheck className="h-3 w-3" /> Best Seller
                       </span>
                     </div>
 
                     {/* BRAND & TITLE */}
-                    <div className="flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider mb-1">
-                      <span className="text-amber-600 dark:text-amber-400">{p.brand || "IONYX"}</span>
+                    <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.16em] mb-1">
+                      <span className="text-[#F4D9A0]/85">{p.brand || "IONYX"}</span>
                       {p.averageRating && (
-                        <span className="flex items-center gap-1 text-amber-500">
-                          <Star className="h-3 w-3 fill-amber-400" /> {p.averageRating}
+                        <span className="flex items-center gap-1 text-[#F4D9A0]">
+                          <Star className="h-3 w-3 fill-[#C8792C] text-[#C8792C]" /> {p.averageRating}
                         </span>
                       )}
                     </div>
 
-                    <h3 className="text-sm font-bold text-slate-900 dark:text-white line-clamp-1 group-hover:text-amber-600 dark:group-hover:text-amber-300 transition">
+                    <h3 className="font-serif text-lg font-semibold text-[#F4D9A0] line-clamp-1 group-hover:text-white transition-colors">
                       {p.title}
                     </h3>
                   </div>
 
                   {/* PRICE */}
-                  <div className="mt-3 pt-2 border-t border-slate-200/80 dark:border-white/10 flex items-baseline justify-between">
-                    <span className="text-lg font-black text-slate-900 dark:text-white">
+                  <div className="mt-4 pt-3 border-t border-[rgba(244,217,160,0.18)] flex items-baseline justify-between">
+                    <span className="text-lg font-semibold text-[#F7F1E5]">
                       {formatPrice(p.price)}
                     </span>
                     {p.mrp && p.mrp > p.price && (
-                      <span className="text-xs text-slate-400 line-through">
+                      <span className="text-xs text-[#D6C6AE]/75 line-through">
                         {formatPrice(p.mrp)}
                       </span>
                     )}

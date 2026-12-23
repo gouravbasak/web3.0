@@ -10,6 +10,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-serif);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -149,4 +150,36 @@ body {
 
 .animate-spin-slow {
   animation: spin-slow 20s linear infinite;
+}
+
+/* Liquid Glass / Mocha Luxury Theme Utilities */
+.luxury-mocha-bg {
+  background-color: #5B4632;
+  background-image:
+    radial-gradient(ellipse 75% 55% at 50% 0%, rgba(200, 121, 44, 0.24) 0%, rgba(91, 70, 50, 0) 70%),
+    radial-gradient(circle at 85% 80%, rgba(244, 217, 160, 0.1) 0%, rgba(91, 70, 50, 0) 55%);
+}
+
+.liquid-glass-card {
+  background: rgba(244, 217, 160, 0.08);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(244, 217, 160, 0.25);
+  border-radius: 20px;
+  box-shadow:
+    0 20px 45px rgba(24, 15, 7, 0.28),
+    inset 0 1px 0 rgba(244, 217, 160, 0.18);
+}
+
+.liquid-glass-nav {
+  background: rgba(91, 70, 50, 0.72);
+  background-image: linear-gradient(
+    to bottom,
+    rgba(244, 217, 160, 0.1),
+    rgba(244, 217, 160, 0.04)
+  );
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(244, 217, 160, 0.25);
+  box-shadow: 0 12px 36px rgba(24, 15, 7, 0.28);
 }

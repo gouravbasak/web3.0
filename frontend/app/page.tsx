@@ -7,9 +7,15 @@ const API = getApiBaseUrl();
 
 async function getAds() {
   try {
-    let res = await fetch(`${API}/api/products/featured`, { cache: 'no-store' });
+    let res = await fetch(`${API}/api/products/featured`, {
+      cache: "no-store",
+      signal: AbortSignal.timeout(5000),
+    });
     if (!res.ok) {
-      res = await fetch(`${API}/api/products?isFeatured=true`, { cache: 'no-store' });
+      res = await fetch(`${API}/api/products?isFeatured=true`, {
+        cache: "no-store",
+        signal: AbortSignal.timeout(5000),
+      });
     }
     if (res.ok) {
       const data = await res.json();
@@ -19,13 +25,19 @@ async function getAds() {
       }
     }
     
-    const topSellingRes = await fetch(`${API}/api/products/best-sellers`, { cache: 'no-store' });
+    const topSellingRes = await fetch(`${API}/api/products/best-sellers`, {
+      cache: "no-store",
+      signal: AbortSignal.timeout(5000),
+    });
     if (topSellingRes.ok) {
       const bestSellers = await topSellingRes.json();
       if (Array.isArray(bestSellers) && bestSellers.length > 0) return { ads: [bestSellers[0]], hasAdminSelected: false };
     }
 
-    const fallbackRes = await fetch(`${API}/api/products`, { cache: 'no-store' });
+    const fallbackRes = await fetch(`${API}/api/products`, {
+      cache: "no-store",
+      signal: AbortSignal.timeout(5000),
+    });
     if (fallbackRes.ok) {
       const fallbackData = await fallbackRes.json();
       if (Array.isArray(fallbackData) && fallbackData.length > 0) return { ads: [fallbackData[0]], hasAdminSelected: false };
@@ -40,7 +52,7 @@ export default async function HomePage() {
   const { ads, hasAdminSelected } = await getAds();
 
   return (
-    <main className="w-full bg-background text-foreground">
+    <main className="w-full luxury-mocha-bg text-[#F7F1E5] font-sans">
       {/* HERO SECTION */}
       <Landing initialAds={ads} initialHasAdminSelected={hasAdminSelected} />
       {/* OTHER SECTIONS */}
