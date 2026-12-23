@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Fraunces } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 
 import AppShell from "@/components/appShell";
+import CookieConsent from "@/components/CookieConsent";
 import { CartProvider } from "../app/context/CartContext";
 import { WishlistProvider } from "../app/context/WishlistContext";
 import { CurrencyProvider } from "../app/context/CurrencyContext";
 import { Toaster } from "react-hot-toast";
-import { Analytics } from "@vercel/analytics/react";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 
 
 const geistSans = Geist({
@@ -106,12 +104,6 @@ export default function RootLayout({
         suppressHydrationWarning
         className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} antialiased bg-[#5B4632] text-[#F7EFE3] overflow-x-clip`}
       >
-        {/* ✅ Razorpay Checkout Script */}
-        <Script
-          src="https://checkout.razorpay.com/v1/checkout.js"
-          strategy="afterInteractive"
-        />
-
         <Toaster
           position="bottom-right"
           containerStyle={{ bottom: 32, right: 24 }}
@@ -135,8 +127,7 @@ export default function RootLayout({
           <WishlistProvider>
             <CurrencyProvider>
               <AppShell>{children}</AppShell>
-              <Analytics />
-              <SpeedInsights />
+              <CookieConsent />
             </CurrencyProvider>
           </WishlistProvider>
         </CartProvider>

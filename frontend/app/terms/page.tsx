@@ -70,7 +70,7 @@ export default function TermsPage() {
               As mandated by the <strong>Consumer Protection (E-Commerce) Rules, 2020</strong>, our order fulfillment policies are detailed below:
             </p>
             <ul className="list-disc list-inside space-y-1 pl-2">
-              <li><strong>Shipping:</strong> Standard domestic delivery is typically completed within 7–14 business days across India. Free delivery applies to eligible orders above ₹10,000.</li>
+              <li><strong>Shipping:</strong> Standard domestic delivery is typically completed within 7–14 business days across India. Free delivery applies to eligible orders above ₹9,999.</li>
               <li><strong>Order Cancellation:</strong> You may cancel an order within 24 hours of placement or prior to dispatch directly from your account.</li>
               <li><strong>Returns:</strong> Returns are accepted within 7 days of delivery for defective, damaged, or incorrect items in their original packaging.</li>
               <li><strong>Refunds:</strong> Once the returned merchandise is received and verified, refunds are credited back to the original payment source within 5–7 banking days.</li>

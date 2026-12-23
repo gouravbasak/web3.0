@@ -9,6 +9,7 @@ const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
 const cookieParser = require("cookie-parser");
+const helmet = require("helmet");
 
 /* ================= MODELS ================= */
 const Product = require("./models/Product");
@@ -28,23 +29,45 @@ const authMiddleware = require("./middlewares/auth");
 
 const app = express();
 app.disable("etag");
+app.disable("x-powered-by");
+app.set("trust proxy", 1);
 
-/* ================= GLOBAL MIDDLEWARE ================= */
+/* ================= SECURITY HEADERS & CORS ================= */
+app.use(helmet());
+
+const ALLOWED_ORIGINS = [
+  process.env.FRONTEND_URL,
+  "https://shopit-lilac-rho.vercel.app",
+  ...(process.env.NODE_ENV !== "production"
+    ? ["http://localhost:3000", "http://127.0.0.1:3000"]
+    : []),
+]
+  .filter(Boolean)
+  .map((o) => o.replace(/\/+$/, ""));
+
 app.use(
   cors({
     origin: function (origin, callback) {
-      if (!origin || origin.includes("localhost") || origin.includes("127.0.0.1")) {
-        callback(null, true);
-      } else {
-        callback(null, true);
+      if (!origin) return callback(null, true); // server-to-server / curl / webhooks
+      const normalized = origin.replace(/\/+$/, "");
+      if (ALLOWED_ORIGINS.includes(normalized)) {
+        return callback(null, true);
       }
+      return callback(null, false);
     },
     credentials: true,
   })
 );
 
 app.use(cookieParser());
-app.use(express.json());
+
+// Skip JSON parsing for Razorpay webhook so express.raw() receives exact untouched bytes
+const jsonParser = express.json({ limit: "100kb" });
+app.use((req, res, next) => {
+  if (req.originalUrl === "/api/payments/webhook") return next();
+  return jsonParser(req, res, next);
+});
+
 app.use('/api/reviews', reviewRoutes);
 /* ================= ROUTES ================= */
 
@@ -109,9 +132,9 @@ app.put("/api/me", authMiddleware, async (req, res) => {
     if (phone !== undefined) updateData.phone = phone;
     
     // Handle password update
-    if (password  && password.length > 0) {
-      if (password.length < 6) {
-        return res.status(400).json({ message: 'Password must be at least 6 characters' });
+    if (password && typeof password === "string" && password.length > 0) {
+      if (password.length < 8 || password.length > 72) {
+        return res.status(400).json({ message: "Password must be between 8 and 72 characters" });
       }
       const passwordHash = await bcrypt.hash(password, 12);
       updateData.passwordHash = passwordHash;
@@ -171,6 +194,11 @@ const connectDB = async () => {
     }
   }
 
+
+  if (process.env.NODE_ENV === "production") {
+    console.error("❌ Fatal: MONGO_URI is missing or failed to connect in production.");
+    process.exit(1);
+  }
 
   try {
     console.log("🔄 Retrying with local MongoDB (mongodb://127.0.0.1:27017/webs)...");

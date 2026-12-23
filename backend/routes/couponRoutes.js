@@ -1,12 +1,19 @@
 const express = require("express");
+const rateLimit = require("express-rate-limit");
 const router = express.Router();
 const Coupon = require("../models/Coupon");
 const adminAuth = require("../middlewares/adminAuth");
 
+const validateLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 25,
+  message: { message: "Too many coupon attempts. Please try again later." },
+});
+
 /* =====================================================
    PUBLIC: VALIDATE COUPON AT CHECKOUT
 ===================================================== */
-router.post("/validate", async (req, res) => {
+router.post("/validate", validateLimiter, async (req, res) => {
   try {
     const { code, cartSubtotal } = req.body;
 
@@ -117,8 +124,22 @@ router.post("/admin", adminAuth, async (req, res) => {
       return res.status(400).json({ message: "Coupon code is required" });
     }
 
-    if (discountValue === undefined || discountValue === null || Number(discountValue) <= 0) {
+    const numDiscount = Number(discountValue);
+    if (discountValue === undefined || discountValue === null || !Number.isFinite(numDiscount) || numDiscount <= 0) {
       return res.status(400).json({ message: "A valid positive discount value is required" });
+    }
+    const normalizedType = discountType === "flat" ? "flat" : "percentage";
+    if (normalizedType === "percentage" && numDiscount > 100) {
+      return res.status(400).json({ message: "Percentage discount cannot exceed 100%" });
+    }
+    if (minOrderAmount !== undefined && Number(minOrderAmount) < 0) {
+      return res.status(400).json({ message: "Minimum order amount cannot be negative" });
+    }
+    if (maxDiscountAmount !== undefined && maxDiscountAmount !== null && maxDiscountAmount !== "" && Number(maxDiscountAmount) < 0) {
+      return res.status(400).json({ message: "Maximum discount amount cannot be negative" });
+    }
+    if (usageLimit !== undefined && usageLimit !== null && usageLimit !== "" && Number(usageLimit) < 1) {
+      return res.status(400).json({ message: "Usage limit must be at least 1" });
     }
 
     const cleanCode = code.trim().toUpperCase();

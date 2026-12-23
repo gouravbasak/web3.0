@@ -133,9 +133,9 @@ export default function CartPage() {
   };
 
   const saveAndCheckout = () => {
-    const token = localStorage.getItem("token");
+    const isLoggedIn = Boolean(localStorage.getItem("user"));
 
-    if (!token) {
+    if (!isLoggedIn) {
       toast.error("Please login to continue");
       router.push("/login?redirect=/checkout");
       return;

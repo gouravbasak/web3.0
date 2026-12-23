@@ -4,6 +4,27 @@ const nodemailer = require("nodemailer");
 const orderCancelledTemplate = require("./emailTemplates/orderCancelled");
 const baseTemplate = require("./emailTemplates/baseTemplate");
 
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function safeHttpUrl(raw) {
+  try {
+    const parsed = new URL(String(raw || ""));
+    if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+      return parsed.toString();
+    }
+    return "";
+  } catch {
+    return "";
+  }
+}
+
 /* ================= MAIL TRANSPORT ================= */
 
 function getTransporter() {
@@ -25,15 +46,18 @@ function getTransporter() {
 /* ================= ORDER CREATED ================= */
 
 async function sendOrderCreatedEmail({ to, name, orderId, total, items = [] }) {
+  const frontendUrl = (process.env.FRONTEND_URL || "https://shopit-lilac-rho.vercel.app").replace(/\/+$/, "");
+  const safeName = escapeHtml(name || "Valued Customer");
+  const safeOrderId = escapeHtml(orderId);
   const itemsHtml = items.length > 0
     ? items.map((item) => `
         <tr>
           <td style="padding:10px 0; border-bottom:1px solid #334155;">
-            <strong style="color:#ffffff;">${item.title || "Product"}</strong>
-            <div style="font-size:11px; color:#94a3b8;">Qty: ${item.qty} ${item.size ? `• Size: ${item.size}` : ""}</div>
+            <strong style="color:#ffffff;">${escapeHtml(item.title || "Product")}</strong>
+            <div style="font-size:11px; color:#94a3b8;">Qty: ${Number(item.qty || 1)} ${item.size ? `• Size: ${escapeHtml(item.size)}` : ""}</div>
           </td>
           <td align="right" style="padding:10px 0; border-bottom:1px solid #334155; color:#ffffff; font-weight:700;">
-            ₹${(item.price * item.qty).toLocaleString("en-IN")}
+            ₹${(Number(item.price || 0) * Number(item.qty || 1)).toLocaleString("en-IN")}
           </td>
         </tr>
       `).join("")
@@ -43,16 +67,16 @@ async function sendOrderCreatedEmail({ to, name, orderId, total, items = [] }) {
     title: "Order Confirmed & Processing!",
     badge: "● SHIPMENT PREPARATION IN PROGRESS",
     content: `
-      <p>Hi <strong style="color:#ffffff;">${name || "Valued Customer"}</strong>,</p>
+      <p>Hi <strong style="color:#ffffff;">${safeName}</strong>,</p>
 
-      <p>Thank you for shopping with <strong>IONYX Store</strong>! We have received your order <strong style="color:#38bdf8;">#${orderId}</strong> and our team is already preparing it for express shipment.</p>
+      <p>Thank you for shopping with <strong>IONYX Store</strong>! We have received your order <strong style="color:#38bdf8;">#${safeOrderId}</strong> and our team is already preparing it for express shipment.</p>
 
       <!-- ORDER SUMMARY CARD -->
       <div class="info-box">
         <table width="100%" cellpadding="0" cellspacing="0" style="font-size:13px; margin-bottom:12px;">
           <tr>
             <td style="color:#94a3b8;">Order Number:</td>
-            <td align="right" style="color:#38bdf8; font-weight:800;">#${orderId}</td>
+            <td align="right" style="color:#38bdf8; font-weight:800;">#${safeOrderId}</td>
           </tr>
           <tr>
             <td style="color:#94a3b8;">Order Status:</td>
@@ -66,7 +90,7 @@ async function sendOrderCreatedEmail({ to, name, orderId, total, items = [] }) {
           </table>
         ` : ""}
 
-        <table width="100%" cellpadding="0" cellspacing="0" style="font-size:14px; margin-top:16px; pt-12; border-top:1px solid #475569;">
+        <table width="100%" cellpadding="0" cellspacing="0" style="font-size:14px; margin-top:16px; border-top:1px solid #475569;">
           <tr>
             <td style="color:#ffffff; font-weight:800; padding-top:12px;">Total Paid:</td>
             <td align="right" style="color:#38bdf8; font-weight:900; font-size:18px; padding-top:12px;">
@@ -78,7 +102,7 @@ async function sendOrderCreatedEmail({ to, name, orderId, total, items = [] }) {
 
       <!-- LIVE ORDER TRACKING CTA BUTTON -->
       <div style="margin:28px 0; text-align:center;">
-        <a href="http://localhost:3000/track-order?id=${orderId}" class="btn-primary">
+        <a href="${frontendUrl}/track-order?id=${encodeURIComponent(String(orderId || ""))}" class="btn-primary">
           Track Your Shipment Live →
         </a>
       </div>
@@ -177,12 +201,16 @@ async function sendLoginOtpEmail({ to, name, otp }) {
 /* ================= LOW STOCK ALERT (ADMIN) ================= */
 
 async function sendLowStockAlertEmail({
-  to = "gouravbasak248@gmail.com",
+  to,
   productTitle,
   productId,
   remainingStock,
 }) {
-  const adminEmail = to || process.env.ADMIN_ALERT_EMAIL || "gouravbasak248@gmail.com";
+  const adminEmail = (to || process.env.ADMIN_ALERT_EMAIL || process.env.ADMIN_EMAIL || "").trim();
+  if (!adminEmail) {
+    console.warn("[LOW STOCK ALERT] ADMIN_ALERT_EMAIL / ADMIN_EMAIL not configured; skipping email.");
+    return;
+  }
   const frontendUrl = process.env.FRONTEND_URL || "https://shopit-lilac-rho.vercel.app";
 
   const isOut = remainingStock <= 0;
@@ -195,18 +223,18 @@ async function sendLowStockAlertEmail({
     content: `
       <p>Hello <strong style="color:#ffffff;">Store Administrator</strong>,</p>
 
-      <p>An order was just placed that reduced the inventory of <strong style="color:#38bdf8;">${productTitle || "a product"}</strong> to a critical level:</p>
+      <p>An order was just placed that reduced the inventory of <strong style="color:#38bdf8;">${escapeHtml(productTitle || "a product")}</strong> to a critical level:</p>
 
       <!-- PRODUCT ALERT CARD -->
       <div class="info-box" style="border-left: 4px solid ${badgeColor};">
         <table width="100%" cellpadding="0" cellspacing="0" style="font-size:14px; margin-bottom:12px;">
           <tr>
             <td style="color:#94a3b8; padding:6px 0;">Product:</td>
-            <td align="right" style="color:#ffffff; font-weight:800; padding:6px 0;">${productTitle}</td>
+            <td align="right" style="color:#ffffff; font-weight:800; padding:6px 0;">${escapeHtml(productTitle)}</td>
           </tr>
           <tr>
             <td style="color:#94a3b8; padding:6px 0;">Product ID:</td>
-            <td align="right" style="color:#94a3b8; font-family:monospace; padding:6px 0;">${productId}</td>
+            <td align="right" style="color:#94a3b8; font-family:monospace; padding:6px 0;">${escapeHtml(productId)}</td>
           </tr>
           <tr>
             <td style="color:#94a3b8; padding:6px 0;">Remaining Stock:</td>
@@ -283,22 +311,22 @@ async function sendOrderStatusUpdateEmail({
             ${courierName ? `
               <tr>
                 <td style="color:#94a3b8; padding:4px 0;">Courier Partner:</td>
-                <td align="right" style="color:#ffffff; font-weight:700; padding:4px 0;">${courierName}</td>
+                <td align="right" style="color:#ffffff; font-weight:700; padding:4px 0;">${escapeHtml(courierName)}</td>
               </tr>
             ` : ""}
             ${trackingNumber ? `
               <tr>
                 <td style="color:#94a3b8; padding:4px 0;">Tracking Number (AWB):</td>
-                <td align="right" style="color:#38bdf8; font-weight:800; font-family:monospace; padding:4px 0;">${trackingNumber}</td>
+                <td align="right" style="color:#38bdf8; font-weight:800; font-family:monospace; padding:4px 0;">${escapeHtml(trackingNumber)}</td>
               </tr>
             ` : ""}
           </table>
         </div>
       ` : ""}
 
-      ${trackingUrl ? `
+      ${safeHttpUrl(trackingUrl) ? `
         <div style="margin:16px 0; text-align:center;">
-          <a href="${trackingUrl}" target="_blank" style="color:#38bdf8; font-size:13px; font-weight:700; text-decoration:underline;">
+          <a href="${escapeHtml(safeHttpUrl(trackingUrl))}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8; font-size:13px; font-weight:700; text-decoration:underline;">
             Open Courier Tracking Portal →
           </a>
         </div>

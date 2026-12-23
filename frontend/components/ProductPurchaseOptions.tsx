@@ -50,11 +50,6 @@ export default function ProductPurchaseOptions({
 
   const [selectedOptions, setSelectedOptions] = useState<Record<string, string>>(initialSelected);
   const [quantity, setQuantity] = useState(1);
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
 
   // Update selectedOptions if initialSelected changes and selectedOptions is empty
   useEffect(() => {
@@ -63,41 +58,12 @@ export default function ProductPurchaseOptions({
     }
   }, [initialSelected, selectedOptions]);
 
-  const getRandomStockMessage = useCallback(() => {
-    const messages = [
-      "Only 3 left in stock",
-      "Hurry! Only 2 left",
-      "Almost gone! 1 left",
-      "Low stock: 4 remaining",
-      "Few left: 5 available",
-    ];
-    return messages[Math.floor(Math.random() * messages.length)];
-  }, []);
-
-  const defaultViewersCount = 28;
-  const defaultSoldToday = 15;
-  const defaultScarcityProgress = 75;
-
-  const [clientValues, setClientValues] = useState({
-    viewersCount: defaultViewersCount,
-    soldToday: defaultSoldToday,
-    scarcityProgress: defaultScarcityProgress,
-    stockMessage: "Only 3 left in stock",
-  });
-
-  useEffect(() => {
-    setClientValues({
-      viewersCount: Math.floor(Math.random() * (45 - 12 + 1)) + 12,
-      soldToday: Math.floor(Math.random() * (30 - 8 + 1)) + 8,
-      scarcityProgress: Math.floor(Math.random() * (95 - 60 + 1)) + 60,
-      stockMessage: getRandomStockMessage(),
-    });
-  }, [getRandomStockMessage]);
-
-  const viewersCount = isClient ? clientValues.viewersCount : defaultViewersCount;
-  const soldToday = isClient ? clientValues.soldToday : defaultSoldToday;
-  const scarcityProgress = isClient ? clientValues.scarcityProgress : defaultScarcityProgress;
-  const stockMessage = isClient ? clientValues.stockMessage : "Only 3 left in stock";
+  const stockLabel =
+    stock <= 0
+      ? "Out of stock"
+      : stock <= 5
+        ? `Only ${stock} left in stock`
+        : "In stock & ready to ship";
 
   /* BULLETPROOF UNIVERSAL MULTI-VARIANT PRICE RESOLVER */
   const currentPricing = useMemo(() => {
@@ -171,14 +137,6 @@ export default function ProductPurchaseOptions({
     });
   }, [currentPricing, quantity, selectedOptions, onChange]);
 
-  const progressGradient = useMemo(() => {
-    return scarcityProgress > 80
-      ? "bg-gradient-to-r from-red-500 to-red-700"
-      : scarcityProgress > 60
-        ? "bg-gradient-to-r from-orange-400 to-red-500"
-        : "bg-gradient-to-r from-yellow-400 to-orange-500";
-  }, [scarcityProgress]);
-
   const handleOptionSelect = useCallback(
     (variantName: string, value: string) => {
       setSelectedOptions((prev) => ({
@@ -198,18 +156,27 @@ export default function ProductPurchaseOptions({
 
   return (
     <div className="flex flex-col gap-5">
-      {/* Urgency Stock Banner */}
+      {/* Real Stock Availability Indicator */}
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2 text-xs font-semibold text-orange-600 dark:text-orange-400">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-orange-500"></span>
-          </span>
-          <span>{stockMessage}</span>
-        </div>
-
-        <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
-          <span className="font-bold text-slate-900 dark:text-white">{viewersCount} people</span> viewing now
+        <div
+          className={`flex items-center gap-2 text-xs font-semibold ${
+            stock <= 0
+              ? "text-rose-600 dark:text-rose-400"
+              : stock <= 5
+                ? "text-amber-600 dark:text-amber-400"
+                : "text-emerald-600 dark:text-emerald-400"
+          }`}
+        >
+          <span
+            className={`inline-flex rounded-full h-2 w-2 ${
+              stock <= 0
+                ? "bg-rose-500"
+                : stock <= 5
+                  ? "bg-amber-500"
+                  : "bg-emerald-500"
+            }`}
+          />
+          <span>{stockLabel}</span>
         </div>
       </div>
 
@@ -274,24 +241,6 @@ export default function ProductPurchaseOptions({
               +
             </Button>
           </div>
-        </div>
-      </div>
-
-      {/* Scarcity Progress Bar */}
-      <div className="space-y-1.5 pt-1">
-        <div className="flex justify-between text-[11px]">
-          <span className="text-slate-500 dark:text-slate-400 font-medium">Selling fast!</span>
-          <span className="font-bold text-orange-600 dark:text-orange-400">
-            {scarcityProgress}% claimed
-          </span>
-        </div>
-        <Progress
-          value={scarcityProgress}
-          className="h-1.5 rounded-full"
-          indicatorClassName={`${progressGradient} transition-all duration-300`}
-        />
-        <div className="text-[11px] text-slate-500 dark:text-slate-400 pt-0.5">
-          🔥 {soldToday} sold in the last 24 hours
         </div>
       </div>
 

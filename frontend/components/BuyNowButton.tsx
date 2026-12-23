@@ -54,9 +54,9 @@ export default function BuyNowButton({
       }
     }
 
-    // 🔐 Check login
-    const token = localStorage.getItem("token");
-    if (!token) {
+    // 🔐 Check login (actual authorization is enforced server-side via httpOnly cookie)
+    const isLoggedIn = Boolean(localStorage.getItem("user"));
+    if (!isLoggedIn) {
       toast.error("Please login to continue");
       router.push(`/login?redirect=/checkout?product=${productId}`);
       return;

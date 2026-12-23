@@ -5,13 +5,61 @@ const adminAuth = require("../middlewares/adminAuth");
 
 const router = express.Router();
 
+const ALLOWED_PRODUCT_FIELDS = [
+  "title",
+  "description",
+  "price",
+  "actualCost",
+  "mrp",
+  "brand",
+  "category",
+  "images",
+  "stock",
+  "status",
+  "isFeatured",
+  "variants",
+  "variantPricing",
+  "specs",
+];
+
+function sanitizeProductPayload(body) {
+  const payload = {};
+  if (!body || typeof body !== "object") return payload;
+
+  for (const field of ALLOWED_PRODUCT_FIELDS) {
+    if (body[field] !== undefined) {
+      payload[field] = body[field];
+    }
+  }
+
+  for (const numField of ["price", "actualCost", "mrp", "stock"]) {
+    if (payload[numField] !== undefined) {
+      const n = Number(payload[numField]);
+      if (!Number.isFinite(n) || n < 0) {
+        throw new Error(`Invalid numeric value for ${numField}`);
+      }
+      payload[numField] = n;
+    }
+  }
+
+  if (payload.status !== undefined && !["available", "unavailable"].includes(payload.status)) {
+    throw new Error("Invalid product status");
+  }
+
+  if (payload.isFeatured !== undefined) {
+    payload.isFeatured = Boolean(payload.isFeatured);
+  }
+
+  return payload;
+}
+
 // GET ALL PRODUCTS (ADMIN)
 router.get("/", adminAuth, async (req, res) => {
   try {
     const products = await Product.find().sort({ createdAt: -1 });
     res.json(products);
   } catch (err) {
-    console.error("ADMIN GET PRODUCTS ERROR:", err);
+    console.error("ADMIN GET PRODUCTS ERROR:", err.message);
     res.status(500).json({ message: "Server error" });
   }
 });
@@ -23,7 +71,7 @@ router.get("/:id", adminAuth, async (req, res) => {
     if (!product) return res.status(404).json({ message: "Product not found" });
     res.json(product);
   } catch (err) {
-    console.error("ADMIN GET PRODUCT ERROR:", err);
+    console.error("ADMIN GET PRODUCT ERROR:", err.message);
     res.status(500).json({ message: "Server error" });
   }
 });
@@ -31,65 +79,58 @@ router.get("/:id", adminAuth, async (req, res) => {
 // CREATE PRODUCT (ADMIN)
 router.post("/", adminAuth, async (req, res) => {
   try {
-    const payload = { ...req.body };
-
-    // sanitize numeric fields
-    if (payload.price !== undefined) payload.price = Number(payload.price);
-    if (payload.actualCost !== undefined)
-      payload.actualCost = Number(payload.actualCost);
-    if (payload.mrp !== undefined) payload.mrp = Number(payload.mrp);
-    if (payload.stock !== undefined) payload.stock = Number(payload.stock);
-
+    const payload = sanitizeProductPayload(req.body);
     const product = await Product.create(payload);
     res.json(product);
   } catch (err) {
-    console.error("ADMIN CREATE PRODUCT ERROR:", err);
+    if (err.message?.startsWith("Invalid ")) {
+      return res.status(400).json({ message: err.message });
+    }
+    console.error("ADMIN CREATE PRODUCT ERROR:", err.message);
     res.status(500).json({ message: "Server error" });
   }
 });
 
 // UPDATE PRODUCT (ADMIN)
-// Supports:
-//  - normal updates: body contains fields to replace
-//  - stock adjust: body contains { $incStock: number } to increment/decrement stock atomically
 router.put("/:id", adminAuth, async (req, res) => {
   try {
-    // Atomic stock update
-    if (typeof req.body.$incStock !== "undefined") {
+    // Atomic stock adjust (guarded against going negative)
+    if (req.body && typeof req.body.$incStock !== "undefined") {
       const incVal = Number(req.body.$incStock);
-      if (Number.isNaN(incVal)) {
-        return res.status(400).json({ message: "$incStock must be a number" });
+      if (!Number.isInteger(incVal)) {
+        return res.status(400).json({ message: "$incStock must be an integer" });
       }
 
-      const updated = await Product.findByIdAndUpdate(
-        req.params.id,
+      const query = incVal < 0
+        ? { _id: req.params.id, stock: { $gte: Math.abs(incVal) } }
+        : { _id: req.params.id };
+
+      const updated = await Product.findOneAndUpdate(
+        query,
         { $inc: { stock: incVal } },
         { new: true }
       );
 
-      if (!updated) return res.status(404).json({ message: "Product not found" });
+      if (!updated) {
+        return res.status(400).json({ message: "Product not found or insufficient stock" });
+      }
       return res.json(updated);
     }
 
-    // Normal update payload
-    const payload = { ...req.body };
-
-    // sanitize numeric fields
-    if (payload.price !== undefined) payload.price = Number(payload.price);
-    if (payload.actualCost !== undefined)
-      payload.actualCost = Number(payload.actualCost);
-    if (payload.mrp !== undefined) payload.mrp = Number(payload.mrp);
-    if (payload.stock !== undefined) payload.stock = Number(payload.stock);
-
-    const updated = await Product.findByIdAndUpdate(req.params.id, payload, {
-      new: true,
-    });
+    const payload = sanitizeProductPayload(req.body);
+    const updated = await Product.findByIdAndUpdate(
+      req.params.id,
+      { $set: payload },
+      { new: true }
+    );
 
     if (!updated) return res.status(404).json({ message: "Product not found" });
-
     res.json(updated);
   } catch (err) {
-    console.error("ADMIN UPDATE PRODUCT ERROR:", err);
+    if (err.message?.startsWith("Invalid ")) {
+      return res.status(400).json({ message: err.message });
+    }
+    console.error("ADMIN UPDATE PRODUCT ERROR:", err.message);
     res.status(500).json({ message: "Server error" });
   }
 });
@@ -105,20 +146,19 @@ router.patch("/:id/toggle-featured", adminAuth, async (req, res) => {
 
     res.json({ ok: true, isFeatured: product.isFeatured, product });
   } catch (err) {
-    console.error("ADMIN TOGGLE FEATURED ERROR:", err);
+    console.error("ADMIN TOGGLE FEATURED ERROR:", err.message);
     res.status(500).json({ message: "Server error" });
   }
 });
 
 // DELETE PRODUCT (ADMIN)
-
 router.delete("/:id", adminAuth, async (req, res) => {
   try {
     const deleted = await Product.findByIdAndDelete(req.params.id);
     if (!deleted) return res.status(404).json({ message: "Product not found" });
     res.json({ ok: true });
   } catch (err) {
-    console.error("ADMIN DELETE PRODUCT ERROR:", err);
+    console.error("ADMIN DELETE PRODUCT ERROR:", err.message);
     res.status(500).json({ message: "Server error" });
   }
 });

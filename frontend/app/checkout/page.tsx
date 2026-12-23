@@ -2,6 +2,7 @@
 "use client";
 
 import React, { useMemo, useState, useEffect } from "react";
+import Script from "next/script";
 import { useRouter } from "next/navigation";
 import { useCart } from "../context/CartContext";
 import toast from "react-hot-toast";
@@ -78,8 +79,8 @@ export default function CheckoutPage() {
   });
 
   useEffect(() => {
-    const token = localStorage.getItem("token");
-    if (!token) {
+    const hasUser = Boolean(localStorage.getItem("user"));
+    if (!hasUser) {
       localStorage.removeItem("checkoutAddress");
       localStorage.removeItem("lastOrder");
       setAddress({
@@ -346,11 +347,21 @@ export default function CheckoutPage() {
 
         const payableAmount = Math.max(1, Math.round(discountedTotal));
 
-        // Create Razorpay order
-        const res = await fetch(`${API}/api/payments/create-order`, { credentials: "include", 
+        // Create Razorpay order with items so backend computes authoritative total
+        const res = await fetch(`${API}/api/payments/create-order`, {
+          credentials: "include",
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ amount: payableAmount  }),
+          body: JSON.stringify({
+            items: cart.map((item) => ({
+              productId: item.productId,
+              qty: item.qty,
+              size: item.size || null,
+              sku: (item as any).sku || "",
+            })),
+            couponCode: appliedCoupon?.code || "",
+            voucherCode: appliedVoucher?.code || "",
+          }),
         });
 
         const razorpayOrder = await res.json();
@@ -416,6 +427,10 @@ export default function CheckoutPage() {
 
   return (
     <main className="max-w-7xl mx-auto px-4 py-8">
+      <Script
+        src="https://checkout.razorpay.com/v1/checkout.js"
+        strategy="afterInteractive"
+      />
       {/* ================= ADDRESS MODAL ================= */}
       {showAddressModal && (
         <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
@@ -805,12 +820,15 @@ export default function CheckoutPage() {
             <Separator className="my-4" />
 
             {/* Total */}
-            <div className="flex justify-between font-bold text-lg mb-4">
+            <div className="flex justify-between font-bold text-lg mb-1">
               <span>Total</span>
               <span className="text-purple-600">
                 ₹{discountedTotal.toFixed(2)}
               </span>
             </div>
+            <p className="text-[11px] text-muted-foreground text-right mb-3">
+              Inclusive of applicable GST &amp; taxes
+            </p>
 
             {/* Original Price (if discounted) */}
             {(appliedVoucher || paymentMethod === "online") && (
@@ -843,6 +861,13 @@ export default function CheckoutPage() {
                 </>
               )}
             </Button>
+
+            <p className="text-[11px] text-muted-foreground text-center mt-2.5 leading-relaxed">
+              By placing this order, you agree to our{" "}
+              <a href="/terms" className="underline hover:text-foreground">Terms of Service</a>{" "}
+              and{" "}
+              <a href="/privacy" className="underline hover:text-foreground">Privacy Policy</a>.
+            </p>
 
             {/* Trust Badges */}
             <div className="mt-4 space-y-2">

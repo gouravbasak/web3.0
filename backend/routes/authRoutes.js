@@ -1,5 +1,6 @@
 // backend/routes/authRoutes.js
 const express = require('express');
+const crypto = require('crypto');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const rateLimit = require('express-rate-limit');
@@ -7,10 +8,29 @@ const { OAuth2Client } = require('google-auth-library');
 const User = require('../models/User');
 const Otp = require('../models/Otp');
 const { sendLoginOtpEmail } = require('../utils/sendEmail');
-const userAuth = require('../middlewares/userAuth'); // ✅ Import your middleware
+const userAuth = require('../middlewares/userAuth');
 
 const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 const router = express.Router();
+
+function hashOtp(otp) {
+  return crypto.createHash('sha256').update(String(otp)).digest('hex');
+}
+
+function timingSafeHexEqual(a, b) {
+  try {
+    const bufA = Buffer.from(String(a), 'hex');
+    const bufB = Buffer.from(String(b), 'hex');
+    if (bufA.length !== bufB.length) return false;
+    return crypto.timingSafeEqual(bufA, bufB);
+  } catch {
+    return false;
+  }
+}
+
+function generateNumericOtp() {
+  return crypto.randomInt(100000, 1000000).toString();
+}
 
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
@@ -36,21 +56,28 @@ function generateToken(userId) {
 // POST /api/auth/signup
 router.post('/signup', authLimiter, async (req, res) => {
   try {
-    const { name, email, password } = req.body;
+    const { name, email, password, acceptedTerms, termsVersion, marketingConsent } = req.body || {};
 
-    if (!name || !email || !password) {
+    if (!name || typeof name !== 'string' || !email || typeof email !== 'string' || !password || typeof password !== 'string') {
       return res
         .status(400)
         .json({ message: 'Name, email and password are required' });
     }
 
-    if (password.length < 6) {
+    if (acceptedTerms !== true) {
       return res
         .status(400)
-        .json({ message: 'Password must be at least 6 characters' });
+        .json({ message: 'You must accept the Terms of Service and Privacy Policy to create an account' });
     }
 
-    const existing = await User.findOne({ email: email.toLowerCase() });
+    if (password.length < 8 || password.length > 72) {
+      return res
+        .status(400)
+        .json({ message: 'Password must be between 8 and 72 characters' });
+    }
+
+    const cleanEmail = email.toLowerCase().trim();
+    const existing = await User.findOne({ email: cleanEmail });
     if (existing) {
       return res
         .status(409)
@@ -60,14 +87,16 @@ router.post('/signup', authLimiter, async (req, res) => {
     const passwordHash = await bcrypt.hash(password, 12);
 
     const user = await User.create({
-      name,
-      email: email.toLowerCase(),
+      name: name.trim().slice(0, 120),
+      email: cleanEmail,
       passwordHash,
-      phone: "", // Initialize phone as empty string
+      phone: "",
       acceptedTerms: true,
       acceptedTermsAt: new Date(),
-      termsVersion: "v1.0",
-      vouchers: [] // Initialize empty vouchers array
+      termsVersion: typeof termsVersion === 'string' ? termsVersion.slice(0, 20) : "v1.0",
+      marketingConsent: marketingConsent === true,
+      marketingConsentAt: marketingConsent === true ? new Date() : null,
+      vouchers: []
     });
 
     const token = generateToken(user._id);
@@ -76,7 +105,6 @@ router.post('/signup', authLimiter, async (req, res) => {
 
     res.status(201).json({
       message: 'User created successfully',
-      token,
       user: {
         id: user._id,
         name: user.name,
@@ -84,7 +112,7 @@ router.post('/signup', authLimiter, async (req, res) => {
       },
     });
   } catch (err) {
-    console.error('Signup error:', err);
+    console.error('Signup error:', err.message);
     res.status(500).json({ message: 'Server error' });
   }
 });
@@ -171,12 +199,12 @@ router.post('/send-login-otp', otpSendLimiter, async (req, res) => {
       return res.status(429).json({ message: 'Please wait 60 seconds before requesting another OTP.' });
     }
 
-    // Generate 6-digit OTP
-    const otpCode = Math.floor(100000 + Math.random() * 900000).toString();
+    // Generate cryptographically secure 6-digit OTP and store SHA-256 hash
+    const otpCode = generateNumericOtp();
 
-    // Clear previous OTPs for this email and save new OTP
+    // Clear previous OTPs for this email and save hashed OTP
     await Otp.deleteMany({ email: cleanEmail });
-    await Otp.create({ email: cleanEmail, otp: otpCode });
+    await Otp.create({ email: cleanEmail, otp: hashOtp(otpCode) });
 
     // Send email
     await sendLoginOtpEmail({
@@ -204,9 +232,10 @@ router.post('/verify-login-otp', otpVerifyLimiter, async (req, res) => {
     const cleanEmail = email.toLowerCase().trim();
     const cleanOtp = otp.toString().trim();
 
-    // Verify OTP record
-    const otpRecord = await Otp.findOne({ email: cleanEmail, otp: cleanOtp });
-    if (!otpRecord) {
+    // Verify hashed OTP record using constant-time comparison
+    const otpRecord = await Otp.findOne({ email: cleanEmail });
+    const submittedHash = hashOtp(cleanOtp);
+    if (!otpRecord || !timingSafeHexEqual(otpRecord.otp, submittedHash)) {
       return res.status(400).json({ message: 'Invalid or expired OTP passcode. Please try again.' });
     }
 
@@ -239,32 +268,31 @@ router.post('/verify-login-otp', otpVerifyLimiter, async (req, res) => {
 });
 
 // POST /api/auth/google-login
-router.post('/google-login', async (req, res) => {
+router.post('/google-login', authLimiter, async (req, res) => {
   try {
-    const { credential } = req.body;
-    if (!credential) {
+    const { credential } = req.body || {};
+    if (!credential || typeof credential !== 'string') {
       return res.status(400).json({ message: 'Google authentication credential token is required' });
     }
 
-    let payload = null;
-
-    if (process.env.GOOGLE_CLIENT_ID) {
-      try {
-        const ticket = await googleClient.verifyIdToken({
-          idToken: credential,
-          audience: process.env.GOOGLE_CLIENT_ID,
-        });
-        payload = ticket.getPayload();
-      } catch (e) {
-        console.warn('Google verifyIdToken error fallback to token decode:', e.message);
-        payload = jwt.decode(credential);
-      }
-    } else {
-      payload = jwt.decode(credential);
+    if (!process.env.GOOGLE_CLIENT_ID) {
+      console.error('Google Sign-In rejected: GOOGLE_CLIENT_ID is not configured.');
+      return res.status(503).json({ message: 'Google Sign-In is temporarily unavailable' });
     }
 
-    if (!payload || !payload.email) {
-      return res.status(400).json({ message: 'Invalid Google authentication payload' });
+    let payload = null;
+    try {
+      const ticket = await googleClient.verifyIdToken({
+        idToken: credential,
+        audience: process.env.GOOGLE_CLIENT_ID,
+      });
+      payload = ticket.getPayload();
+    } catch (e) {
+      return res.status(401).json({ message: 'Invalid or expired Google credential' });
+    }
+
+    if (!payload || !payload.email || payload.email_verified !== true) {
+      return res.status(401).json({ message: 'Google account email is missing or not verified' });
     }
 
     const { email, name, picture } = payload;
@@ -273,10 +301,10 @@ router.post('/google-login', async (req, res) => {
     let user = await User.findOne({ email: cleanEmail });
 
     if (!user) {
-      const randomPassword = Math.random().toString(36).slice(-10) + Date.now().toString(36);
-      const passwordHash = await bcrypt.hash(randomPassword, 10);
+      const randomPassword = crypto.randomBytes(32).toString('hex');
+      const passwordHash = await bcrypt.hash(randomPassword, 12);
       user = await User.create({
-        name: name || cleanEmail.split('@')[0],
+        name: (name || cleanEmail.split('@')[0]).slice(0, 120),
         email: cleanEmail,
         passwordHash,
         profileImage: picture || '',
@@ -284,14 +312,12 @@ router.post('/google-login', async (req, res) => {
         acceptedTerms: true,
         acceptedTermsAt: new Date(),
         termsVersion: 'v1.0',
+        marketingConsent: false,
         vouchers: [],
       });
-      console.log(`✅ New user created via Google Sign-In: ${cleanEmail}`);
-    } else {
-      if (picture && !user.profileImage) {
-        user.profileImage = picture;
-        await user.save();
-      }
+    } else if (picture && !user.profileImage) {
+      user.profileImage = picture;
+      await user.save();
     }
 
     const token = generateToken(user._id);
@@ -299,7 +325,6 @@ router.post('/google-login', async (req, res) => {
 
     return res.json({
       message: 'Google login successful',
-      token,
       user: {
         _id: user._id,
         name: user.name,
@@ -309,7 +334,7 @@ router.post('/google-login', async (req, res) => {
       },
     });
   } catch (err) {
-    console.error('Google login route error:', err);
+    console.error('Google login route error:', err.message);
     return res.status(500).json({ message: 'Failed to complete Google Sign-In' });
   }
 });
@@ -461,11 +486,12 @@ router.put("/me", userAuth, async (req, res) => {
     if (name && name.trim()) user.name = name.trim();
     if (phone !== undefined) user.phone = phone.trim();
 
-    if (password && password.trim()) {
-      if (password.trim().length < 6) {
-        return res.status(400).json({ message: "Password must be at least 6 characters" });
+    if (password && typeof password === 'string' && password.trim()) {
+      const cleanPass = password.trim();
+      if (cleanPass.length < 8 || cleanPass.length > 72) {
+        return res.status(400).json({ message: "Password must be between 8 and 72 characters" });
       }
-      user.passwordHash = await bcrypt.hash(password.trim(), 12);
+      user.passwordHash = await bcrypt.hash(cleanPass, 12);
     }
 
     await user.save();
@@ -569,9 +595,90 @@ router.post("/wishlist/sync", userAuth, async (req, res) => {
   }
 });
 
+// GET /api/auth/export-data (DPDP Act 2023 Data Access / Portability)
+router.get("/export-data", userAuth, async (req, res) => {
+  try {
+    const user = await User.findById(req.user.id)
+      .select("-passwordHash")
+      .populate("wishlist", "title brand price category");
+
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    const orders = await Order.find({ userId: req.user.id })
+      .sort({ createdAt: -1 })
+      .lean();
+
+    res.setHeader("Content-Disposition", 'attachment; filename="ionyx-my-data.json"');
+    res.json({
+      exportedAt: new Date().toISOString(),
+      profile: user,
+      orders,
+    });
+  } catch (err) {
+    console.error("Export data error:", err.message);
+    res.status(500).json({ message: "Failed to export data" });
+  }
+});
+
+// DELETE /api/auth/me (DPDP Act 2023 Erasure — anonymizes PII while retaining tax/order ledger)
+router.delete("/me", userAuth, async (req, res) => {
+  try {
+    const user = await User.findById(req.user.id);
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    const anonId = crypto.randomBytes(8).toString("hex");
+    user.name = "Deleted User";
+    user.email = `deleted_${anonId}@deleted.invalid`;
+    user.phone = "";
+    user.passwordHash = await bcrypt.hash(crypto.randomBytes(32).toString("hex"), 12);
+    user.wishlist = [];
+    user.vouchers = [];
+    user.marketingConsent = false;
+    user.deletedAt = new Date();
+    await user.save();
+
+    // Anonymize personal identifiers on past orders while preserving invoice/tax totals
+    await Order.updateMany(
+      { userId: req.user.id },
+      {
+        $set: {
+          "billing.fullName": "Deleted User",
+          "billing.name": "Deleted User",
+          "billing.email": `deleted_${anonId}@deleted.invalid`,
+          "billing.phone": "",
+          "billing.address": "Redacted",
+          "billing.addressLine1": "Redacted",
+          "billing.addressLine2": "",
+        },
+      }
+    );
+
+    res.clearCookie("token", {
+      httpOnly: COOKIE_OPTIONS.httpOnly,
+      secure: COOKIE_OPTIONS.secure,
+      sameSite: COOKIE_OPTIONS.sameSite,
+      path: "/",
+    });
+
+    res.json({ message: "Your account and personal data have been erased." });
+  } catch (err) {
+    console.error("Delete account error:", err.message);
+    res.status(500).json({ message: "Failed to delete account" });
+  }
+});
+
 // POST /api/auth/logout
 router.post('/logout', (req, res) => {
-  res.clearCookie('token', { path: '/' });
+  res.clearCookie('token', {
+    httpOnly: COOKIE_OPTIONS.httpOnly,
+    secure: COOKIE_OPTIONS.secure,
+    sameSite: COOKIE_OPTIONS.sameSite,
+    path: '/',
+  });
   res.json({ message: 'Logout successful' });
 });
 

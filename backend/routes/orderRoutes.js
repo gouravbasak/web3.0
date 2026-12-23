@@ -1,15 +1,42 @@
 // routes/orderRoutes.js
 const express = require("express");
+const crypto = require("crypto");
+const rateLimit = require("express-rate-limit");
 const router = express.Router();
 const Order = require("../models/Order");
 const Product = require("../models/Product");
+const Coupon = require("../models/Coupon");
 const userAuth = require("../middlewares/userAuth");
+const adminAuth = require("../middlewares/adminAuth");
+const { computeOrderTotals } = require("../utils/orderPricing");
+
+function verifyRazorpaySignature(orderId, paymentId, signature) {
+  const secret = process.env.RAZORPAY_KEY_SECRET;
+  if (!secret || !orderId || !paymentId || !signature) return false;
+  const expected = crypto
+    .createHmac("sha256", secret)
+    .update(`${orderId}|${paymentId}`)
+    .digest("hex");
+  try {
+    const bufA = Buffer.from(expected, "hex");
+    const bufB = Buffer.from(String(signature), "hex");
+    return bufA.length === bufB.length && crypto.timingSafeEqual(bufA, bufB);
+  } catch {
+    return false;
+  }
+}
 const {
   sendOrderCreatedEmail,
   sendOrderCancelledEmail,
   sendLowStockAlertEmail,
   sendOrderStatusUpdateEmail,
 } = require("../utils/sendEmail");
+
+const trackLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 20,
+  message: { message: "Too many tracking requests. Please try again later." },
+});
 
 /**
  * Helper: try to decrement stock for items one-by-one using a conditional atomic update.
@@ -65,92 +92,152 @@ async function decrementStock(items) {
 ===================================================== */
 router.post("/", userAuth, async (req, res) => {
   try {
-    const payload = req.body;
+    const payload = req.body || {};
 
-    if (!payload || !Array.isArray(payload.items) || payload.items.length === 0) {
+    if (!Array.isArray(payload.items) || payload.items.length === 0) {
       return res.status(400).json({ message: "Invalid order payload" });
     }
 
-    const items = payload.items.map((i) => ({
-      productId: i.productId,
-      qty: Number(i.qty || 1),
-      size: i.size || null, 
-      title: i.title,
-      price: i.price,
-      image: i.image,
-    }));
+    const billingIn = payload.billing || {};
+    if (!billingIn.fullName && !billingIn.name) {
+      return res.status(400).json({ message: "Customer name is required" });
+    }
+    if (!billingIn.email || !billingIn.phone) {
+      return res.status(400).json({ message: "Customer email and phone are required" });
+    }
 
-    // 1️⃣ Decrement stock
-    const dec = await decrementStock(items);
+    const paymentIn = payload.payment || {};
+    const method = paymentIn.method === "razorpay" ? "razorpay" : "cod";
+
+    // 1️⃣ Verify Razorpay payment signature server-side BEFORE creating order or reserving stock
+    let verifiedPayment = { method: "cod", status: "pending" };
+    if (method === "razorpay") {
+      const { razorpayOrderId, razorpayPaymentId, razorpaySignature } = paymentIn;
+      const sigOk = verifyRazorpaySignature(
+        razorpayOrderId,
+        razorpayPaymentId,
+        razorpaySignature
+      );
+      if (!sigOk) {
+        return res.status(400).json({
+          message: "Payment signature verification failed. Order not placed.",
+        });
+      }
+      verifiedPayment = {
+        method: "razorpay",
+        status: "paid",
+        razorpayOrderId,
+        razorpayPaymentId,
+      };
+    }
+
+    // 2️⃣ Compute authoritative prices, shipping, discounts & payable total from DB
+    const voucherCode = payload.voucherCode || payload.appliedVoucher?.code || "";
+    const pricing = await computeOrderTotals({
+      items: payload.items,
+      paymentMethod: method,
+      couponCode: payload.couponCode || "",
+      voucherCode,
+      userId: req.user.id,
+    });
+
+    // 3️⃣ Decrement stock atomically
+    const dec = await decrementStock(pricing.normalizedItems);
     if (!dec.ok) {
       return res.status(400).json({ message: dec.message });
     }
 
-    // 2️⃣ Create order
+    const orderId =
+      typeof payload.orderId === "string" && /^ORD-[A-Z0-9-]{4,32}$/i.test(payload.orderId.trim())
+        ? payload.orderId.trim()
+        : `ORD-${crypto.randomBytes(4).toString("hex").toUpperCase()}`;
+
+    const sanitizedBilling = {
+      fullName: String(billingIn.fullName || billingIn.name).trim().slice(0, 120),
+      name: String(billingIn.fullName || billingIn.name).trim().slice(0, 120),
+      email: String(billingIn.email).trim().toLowerCase().slice(0, 160),
+      phone: String(billingIn.phone).trim().slice(0, 30),
+      address: String(billingIn.address || billingIn.addressLine1 || "").trim().slice(0, 300),
+      city: String(billingIn.city || "").trim().slice(0, 80),
+      state: String(billingIn.state || "").trim().slice(0, 80),
+      pincode: String(billingIn.pincode || billingIn.zip || "").trim().slice(0, 20),
+      country: String(billingIn.country || "India").trim().slice(0, 60),
+      paymentMethod: method === "razorpay" ? "Prepaid" : "COD",
+    };
+
+    // 4️⃣ Create order with whitelisted fields & server-computed totals only
     const order = await Order.create({
-      ...payload,
-       billing: {
-    ...payload.billing,
-    name: payload.billing.fullName, // ✅ THIS LINE
-  },
-      items,
-      userId: req.user.id, // ✅ linked correctly
-      createdAt: payload.createdAt || new Date(),
-      
+      orderId,
+      userId: req.user.id,
+      billing: sanitizedBilling,
+      items: pricing.normalizedItems,
+      subtotal: pricing.subtotal,
+      shipping: pricing.shipping,
+      couponCode: pricing.validCoupon ? pricing.validCoupon.code : undefined,
+      discount: pricing.couponDiscount + pricing.voucherDiscount + pricing.prepaidDiscount,
+      total: pricing.payableAmount,
+      payableAmount: pricing.payableAmount,
+      payment: verifiedPayment,
+      status: "Processing",
+      statusHistory: [{ status: "Processing", at: new Date(), by: "system" }],
+      createdAt: new Date(),
     });
-    // 2️⃣.5️⃣ Increment soldCount for products
-    for (const item of items) {
+
+    // 5️⃣ Increment soldCount for products
+    for (const item of pricing.normalizedItems) {
       await Product.findByIdAndUpdate(item.productId, {
         $inc: { soldCount: item.qty },
       });
     }
 
-    // 2️⃣.6️⃣ If coupon was used, increment coupon usage count
-    if (payload.couponCode) {
+    // 6️⃣ Atomically increment coupon usage count if a valid coupon was applied
+    if (pricing.validCoupon) {
       try {
-        const Coupon = require("../models/Coupon");
         await Coupon.findOneAndUpdate(
-          { code: payload.couponCode.trim().toUpperCase() },
+          { _id: pricing.validCoupon._id },
           { $inc: { usedCount: 1 } }
         );
       } catch (couponErr) {
-        console.error("Coupon usage update failed:", couponErr);
+        console.error("Coupon usage update failed:", couponErr.message);
       }
     }
 
-    // 3️⃣ Send confirmation email (NON-BLOCKING)
+    // 7️⃣ Send confirmation email (NON-BLOCKING)
     try {
       await sendOrderCreatedEmail({
-        to: payload.billing.email,
-        name: payload.billing.name || payload.billing.fullName,
+        to: sanitizedBilling.email,
+        name: sanitizedBilling.fullName,
         orderId: order.orderId || order._id.toString(),
-        total: order.payableAmount || order.total,
+        total: order.payableAmount,
         items: order.items || [],
       });
     } catch (emailErr) {
-      console.error("Email failed:", emailErr);
-      // ❌ do NOT fail order if email fails
+      console.error("Email failed:", emailErr.message);
     }
 
-    // 4️⃣ Send Automated Low-Inventory Alerts to Admin if stock < 3
-    if (dec.lowStockAlerts && dec.lowStockAlerts.length > 0) {
+    // 8️⃣ Send Automated Low-Inventory Alerts to Admin if stock < 3
+    const alertEmail = (process.env.ADMIN_ALERT_EMAIL || process.env.ADMIN_EMAIL || "").trim();
+    if (alertEmail && dec.lowStockAlerts && dec.lowStockAlerts.length > 0) {
       for (const alert of dec.lowStockAlerts) {
         try {
           await sendLowStockAlertEmail({
-            to: "gouravbasak248@gmail.com",
+            to: alertEmail,
             productTitle: alert.title,
             productId: alert.id,
             remainingStock: alert.remainingStock,
           });
         } catch (alertErr) {
-          console.error("Low stock alert email failed:", alertErr);
+          console.error("Low stock alert email failed:", alertErr.message);
         }
       }
     }
 
     res.json({ success: true, order });
   } catch (err) {
-    console.error("Order creation error:", err);
+    if (err.status === 400) {
+      return res.status(400).json({ message: err.message });
+    }
+    console.error("Order creation error:", err.message);
     res.status(500).json({ message: "Server error" });
   }
 });
@@ -160,39 +247,62 @@ router.post("/", userAuth, async (req, res) => {
 ===================================================== */
 router.get("/my", userAuth, async (req, res) => {
   try {
-    console.log("MY ORDERS USER:", req.user); // TEMP DEBUG
-
     const orders = await Order.find({
       userId: req.user.id,
     }).sort({ createdAt: -1 });
 
     res.json(orders);
   } catch (err) {
-    console.error("My orders error:", err);
+    console.error("My orders error:", err.message);
     res.status(500).json({ message: "Server error" });
   }
 });
 /* =====================================================
-   PUBLIC ORDER TRACKING (NO AUTH REQUIRED)
+   PUBLIC ORDER TRACKING (RATE-LIMITED + CONTACT VERIFICATION)
 ===================================================== */
-router.get("/track/:orderId", async (req, res) => {
+router.get("/track/:orderId", trackLimiter, async (req, res) => {
   try {
     const { orderId } = req.params;
+    const contactRaw = String(req.query.contact || "").trim().toLowerCase();
+
     if (!orderId) {
       return res.status(400).json({ message: "Order ID is required" });
+    }
+    if (!contactRaw) {
+      return res.status(400).json({
+        message: "Please enter the order email address or last 4 digits of your phone number to verify ownership.",
+      });
     }
 
     const query = orderId.trim();
 
-    // Find by custom orderId or MongoDB _id
     let order = await Order.findOne({ orderId: query });
     if (!order && query.match(/^[0-9a-fA-F]{24}$/)) {
       order = await Order.findById(query);
     }
 
     if (!order) {
-      return res.status(404).json({ message: "No order found matching this Order ID" });
+      return res.status(404).json({ message: "No order found matching these details" });
     }
+
+    const orderEmail = String(order.billing?.email || "").trim().toLowerCase();
+    const orderPhoneDigits = String(order.billing?.phone || "").replace(/\D/g, "");
+    const contactDigits = contactRaw.replace(/\D/g, "");
+
+    const emailMatches = orderEmail && contactRaw === orderEmail;
+    const phoneMatches =
+      orderPhoneDigits.length >= 4 &&
+      contactDigits.length >= 4 &&
+      orderPhoneDigits.endsWith(contactDigits.slice(-4));
+
+    if (!emailMatches && !phoneMatches) {
+      return res.status(404).json({ message: "No order found matching these details" });
+    }
+
+    const rawName = order.billing?.fullName || order.billing?.name || "Customer";
+    const maskedName = rawName.length > 2 ? `${rawName.slice(0, 2)}${"*".repeat(Math.min(5, rawName.length - 2))}` : rawName;
+    const rawPin = String(order.billing?.pincode || "");
+    const maskedPin = rawPin.length >= 4 ? `***${rawPin.slice(-3)}` : "";
 
     return res.json({
       success: true,
@@ -203,12 +313,19 @@ router.get("/track/:orderId", async (req, res) => {
         createdAt: order.createdAt,
         total: order.total,
         payableAmount: order.payableAmount || order.total,
-        items: order.items,
+        items: (order.items || []).map((it) => ({
+          productId: it.productId,
+          qty: it.qty,
+          size: it.size,
+          title: it.title,
+          price: it.price,
+          image: it.image,
+        })),
         statusHistory: order.statusHistory || [],
         billing: {
-          name: order.billing?.fullName || order.billing?.name || "Customer",
+          name: maskedName,
           city: order.billing?.city || "",
-          pincode: order.billing?.pincode || "",
+          pincode: maskedPin,
           paymentMethod: order.billing?.paymentMethod || "Prepaid",
         },
         courierName: order.courierName || "",
@@ -217,70 +334,66 @@ router.get("/track/:orderId", async (req, res) => {
       },
     });
   } catch (err) {
-    console.error("Public track order error:", err);
+    console.error("Public track order error:", err.message);
     res.status(500).json({ message: "Server error tracking order" });
   }
 });
 
 /* =====================================================
-   CANCEL ORDER (USER)
+   CANCEL ORDER (USER — ATOMIC TRANSITION)
 ===================================================== */
 router.put("/:id/cancel", userAuth, async (req, res) => {
   try {
-    const order = await Order.findById(req.params.id);
+    const order = await Order.findOneAndUpdate(
+      {
+        _id: req.params.id,
+        userId: req.user.id,
+        status: { $nin: ["Shipped", "Delivered", "Cancelled"] },
+      },
+      {
+        $set: { status: "Cancelled" },
+        $push: {
+          statusHistory: {
+            status: "Cancelled",
+            at: new Date(),
+            by: "user",
+          },
+        },
+      },
+      { new: true }
+    );
 
     if (!order) {
-      return res.status(404).json({ message: "Order not found" });
+      return res.status(400).json({ message: "Order not found, unauthorized, or cannot be cancelled" });
     }
 
-    // 🔒 Ownership check
-    if (order.userId.toString() !== req.user.id) {
-      return res.status(403).json({ message: "Not allowed" });
+    // 🔄 Restore stock & rollback soldCount (clamped safely)
+    for (const item of order.items) {
+      await Product.findByIdAndUpdate(item.productId, {
+        $inc: {
+          stock: item.qty,
+          soldCount: -item.qty,
+        },
+      });
     }
-
-    // ❌ Already cancelled / shipped
-    if (["Shipped", "Delivered", "Cancelled"].includes(order.status)) {
-      return res
-        .status(400)
-        .json({ message: "Order cannot be cancelled" });
-    }
-
-    // 🔄 Restore stock & rollback soldCount
-for (const item of order.items) {
-  await Product.findByIdAndUpdate(item.productId, {
-    $inc: {
-      stock: item.qty,
-      soldCount: -item.qty,
-    },
-  });
-}
-
-
-    // 🛑 Update order
-    order.status = "Cancelled";
-    order.statusHistory.push({
-      status: "Cancelled",
-      at: new Date(),
-      by: "user",
-    });
-
-    await order.save();
 
     // 📧 SEND EMAIL (NON-BLOCKING)
     try {
-      await sendOrderCancelledEmail({
-        to: order.billing.email,
-        name: order.billing.name,
-        orderId: order.orderId,
-        total: order.total,
-      });
+      if (order.billing?.email) {
+        await sendOrderCancelledEmail({
+          to: order.billing.email,
+          name: order.billing.name || order.billing.fullName,
+          orderId: order.orderId,
+          total: order.payableAmount || order.total,
+        });
+      }
     } catch (err) {
-      console.error("Cancel email failed:", err);
+      console.error("Cancel email failed:", err.message);
     }
 
     res.json({ success: true, order });
   } catch (err) {
-    console.error("Cancel order error:", err);
+    console.error("Cancel order error:", err.message);
     res.status(500).json({ message: "Server error" });
   }
 });
@@ -288,12 +401,12 @@ for (const item of order.items) {
 /* =====================================================
    ADMIN: GET ALL ORDERS
 ===================================================== */
-router.get("/", async (req, res) => {
+router.get("/", adminAuth, async (req, res) => {
   try {
     const orders = await Order.find().sort({ createdAt: -1 });
     res.json(orders);
   } catch (err) {
-    console.error("Order list error:", err);
+    console.error("Order list error:", err.message);
     res.status(500).json({ message: "Server error" });
   }
 });
@@ -301,10 +414,12 @@ router.get("/", async (req, res) => {
 /* =====================================================
    ADMIN: GET SINGLE ORDER
 ===================================================== */
-router.get("/:id", async (req, res) => {
+router.get("/:id", adminAuth, async (req, res) => {
   try {
-    let order = await Order.findById(req.params.id);
-
+    let order = null;
+    if (req.params.id.match(/^[0-9a-fA-F]{24}$/)) {
+      order = await Order.findById(req.params.id);
+    }
     if (!order) {
       order = await Order.findOne({ orderId: req.params.id });
     }
@@ -315,7 +430,7 @@ router.get("/:id", async (req, res) => {
 
     res.json(order);
   } catch (err) {
-    console.error("Order fetch error:", err);
+    console.error("Order fetch error:", err.message);
     res.status(500).json({ message: "Server error" });
   }
 });
@@ -323,7 +438,7 @@ router.get("/:id", async (req, res) => {
 /* =====================================================
    ADMIN: UPDATE ORDER STATUS & SHIPMENT DETAILS
 ===================================================== */
-router.put("/:id/status", async (req, res) => {
+router.put("/:id/status", adminAuth, async (req, res) => {
   try {
     const { status, courierName, trackingNumber, trackingUrl, note } = req.body;
 

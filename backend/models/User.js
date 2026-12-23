@@ -25,15 +25,27 @@ const userSchema = new mongoose.Schema(
     },
     acceptedTerms: {
       type: Boolean,
-      default: true,
+      default: false,
     },
     acceptedTermsAt: {
       type: Date,
-      default: Date.now,
+      default: null,
     },
     termsVersion: {
       type: String,
       default: "v1.0",
+    },
+    marketingConsent: {
+      type: Boolean,
+      default: false,
+    },
+    marketingConsentAt: {
+      type: Date,
+      default: null,
+    },
+    deletedAt: {
+      type: Date,
+      default: null,
     },
     wishlist: [{
       type: mongoose.Schema.Types.ObjectId,

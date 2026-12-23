@@ -20,6 +20,7 @@ export default function SignupPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [agreeTerms, setAgreeTerms] = useState(false);
+  const [marketingConsent, setMarketingConsent] = useState(false);
   const [showTermsModal, setShowTermsModal] = useState(false);
   const [showPrivacyModal, setShowPrivacyModal] = useState(false);
 
@@ -31,8 +32,8 @@ export default function SignupPage() {
       return;
     }
 
-    if (password.length < 6) {
-      toast.error("Password must be at least 6 characters");
+    if (password.length < 8) {
+      toast.error("Password must be at least 8 characters");
       return;
     }
 
@@ -43,14 +44,20 @@ export default function SignupPage() {
         credentials: "include",
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, password, acceptedTerms: true, termsVersion: "v1.0" }),
+        body: JSON.stringify({
+          name,
+          email,
+          password,
+          acceptedTerms: agreeTerms,
+          marketingConsent,
+          termsVersion: "v1.0",
+        }),
       });
 
       const data = await res.json().catch(() => ({}));
 
       if (res.ok) {
         toast.success("Welcome! Account created successfully!");
-        if (data.token) localStorage.setItem("token", data.token);
         if (data.user) localStorage.setItem("user", JSON.stringify(data.user));
         if (typeof window !== "undefined") {
           window.dispatchEvent(new Event("auth-change"));
@@ -98,7 +105,7 @@ export default function SignupPage() {
           
           <div>
             <h3 className="text-base font-semibold text-gray-900 dark:text-white mb-2">4. Shipping and Delivery</h3>
-            <p>Estimated delivery times are provided as guidelines and not guaranteed. We strive to deliver within 7-14 business days. Free shipping applies to orders above ₹10,000.</p>
+            <p>Estimated delivery times are provided as guidelines and not guaranteed. We strive to deliver within 7-14 business days. Free shipping applies to orders above ₹9,999.</p>
           </div>
           
           <div>
@@ -244,9 +251,9 @@ export default function SignupPage() {
               {/* Features List */}
               <div className="space-y-4">
                 {[
-                  "🎁 Get ₹500 welcome bonus",
-                  "🚚 Free shipping on orders above ₹10,000",
-                  "⭐ Early access to sales",
+                  "💳 5% instant discount on prepaid orders",
+                  "🚚 Free shipping on orders above ₹9,999",
+                  "🔄 7-day easy exchange policy",
                   "📦 Real-time order tracking"
                 ].map((feature, idx) => (
                   <div key={idx} className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
@@ -336,10 +343,12 @@ export default function SignupPage() {
                 <div className="relative">
                   <input
                     type={showPassword ? "text" : "password"}
-                    placeholder="Create a password (min. 6 characters)"
+                    placeholder="Create a password (min. 8 characters)"
                     className="w-full border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all dark:bg-gray-800 dark:text-white pr-12"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
+                    minLength={8}
+                    maxLength={72}
                     required
                   />
                   <button
@@ -351,7 +360,7 @@ export default function SignupPage() {
                   </button>
                 </div>
                 <p className="text-xs text-gray-500 dark:text-gray-400">
-                  Password must be at least 6 characters
+                  Password must be at least 8 characters
                 </p>
               </div>
 
@@ -384,6 +393,20 @@ export default function SignupPage() {
                       Privacy Policy
                     </button>
                     .
+                  </label>
+                </div>
+
+                {/* Separate Optional Marketing Consent (unticked by default — DPDP Act 2023) */}
+                <div className="flex items-start gap-3">
+                  <input
+                    type="checkbox"
+                    id="marketing"
+                    className="mt-0.5 h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500 cursor-pointer"
+                    checked={marketingConsent}
+                    onChange={(e) => setMarketingConsent(e.target.checked)}
+                  />
+                  <label htmlFor="marketing" className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
+                    (Optional) Send me product updates and promotional offers. You can withdraw this consent anytime.
                   </label>
                 </div>
               </div>

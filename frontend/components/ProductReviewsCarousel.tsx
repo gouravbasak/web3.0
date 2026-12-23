@@ -53,7 +53,7 @@ export default function ProductReviewsCarousel({
     try {
       setLoading(true);
       const response = await fetch(
-        `${getApiBaseUrl()}/api/products/${productId}/reviews`
+        `${getApiBaseUrl()}/api/reviews/product/${productId}`
       );
       
       if (response.ok) {

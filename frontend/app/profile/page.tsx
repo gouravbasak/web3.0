@@ -124,17 +124,17 @@ function ProfileContent() {
 
   /* ================= 1. AUTH & USER FETCH ================= */
   useEffect(() => {
-    const token = localStorage.getItem("token");
-    if (!token) {
+    const hasUser = Boolean(localStorage.getItem("user"));
+    if (!hasUser) {
       setLoadingUser(false);
       return;
     }
 
     const fetchMe = async () => {
       try {
-        const res = await fetch(`${API}/api/auth/me`, { credentials: "include", 
-          headers: { Authorization: `Bearer ${token}` },
-         });
+        const res = await fetch(`${API}/api/auth/me`, {
+          credentials: "include",
+        });
 
         if (res.status === 401) {
           localStorage.removeItem("token");
@@ -175,17 +175,17 @@ function ProfileContent() {
 
   /* ================= 2. FETCH ORDERS ================= */
   useEffect(() => {
-    const token = localStorage.getItem("token");
-    if (!token) {
+    const hasUser = Boolean(localStorage.getItem("user"));
+    if (!hasUser) {
       setLoadingOrders(false);
       return;
     }
 
     const fetchOrders = async () => {
       try {
-        const res = await fetch(`${API}/api/orders/my`, { credentials: "include", 
-          headers: { Authorization: `Bearer ${token}` },
-         });
+        const res = await fetch(`${API}/api/orders/my`, {
+          credentials: "include",
+        });
 
         if (res.status === 401) {
           setOrders([]);
@@ -989,6 +989,79 @@ function ProfileContent() {
 
               </div>
             )}
+
+            {/* PRIVACY & DATA RIGHTS (DPDP Act 2023) */}
+            <div className="bg-white dark:bg-zinc-900/80 border border-slate-200/80 dark:border-zinc-800 p-6 sm:p-8 rounded-3xl shadow-sm dark:shadow-xl space-y-4">
+              <div>
+                <h3 className="text-lg font-extrabold text-slate-900 dark:text-white tracking-tight">
+                  Privacy &amp; Data Rights (DPDP Act)
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  Download a copy of your account data or permanently erase your personal information. Past order totals are anonymized to preserve statutory tax records.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  onClick={async () => {
+                    try {
+                      const res = await fetch(`${API}/api/auth/export-data`, {
+                        credentials: "include",
+                      });
+                      if (!res.ok) {
+                        toast.error("Failed to export data");
+                        return;
+                      }
+                      const blob = await res.blob();
+                      const url = URL.createObjectURL(blob);
+                      const a = document.createElement("a");
+                      a.href = url;
+                      a.download = "ionyx-my-data.json";
+                      a.click();
+                      URL.revokeObjectURL(url);
+                      toast.success("Your data export has been downloaded.");
+                    } catch {
+                      toast.error("Network error exporting data");
+                    }
+                  }}
+                  className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 text-xs font-bold text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-zinc-800 transition"
+                >
+                  Download My Data (JSON)
+                </button>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    const confirmed = window.confirm(
+                      "Are you sure you want to permanently delete your account and erase your personal data? This cannot be undone."
+                    );
+                    if (!confirmed) return;
+                    try {
+                      const res = await fetch(`${API}/api/auth/me`, {
+                        method: "DELETE",
+                        credentials: "include",
+                      });
+                      const data = await res.json().catch(() => ({}));
+                      if (!res.ok) {
+                        toast.error(data.message || "Failed to delete account");
+                        return;
+                      }
+                      localStorage.removeItem("user");
+                      localStorage.removeItem("token");
+                      localStorage.removeItem("checkoutAddress");
+                      localStorage.removeItem("lastOrder");
+                      window.dispatchEvent(new Event("auth-change"));
+                      toast.success("Account erased.");
+                      router.push("/");
+                    } catch {
+                      toast.error("Network error deleting account");
+                    }
+                  }}
+                  className="px-4 py-2.5 rounded-xl border border-rose-200 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/40 text-xs font-bold text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-950/70 transition"
+                >
+                  Delete My Account
+                </button>
+              </div>
+            </div>
 
           </div>
 

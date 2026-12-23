@@ -1,5 +1,5 @@
 export default function PromoBar() {
-  const message = "Free Shipping + 40% Off on Orders over 9999";
+  const message = "Free Shipping on Orders over ₹9,999 • 5% Off Prepaid Orders";
 
   return (
     <div

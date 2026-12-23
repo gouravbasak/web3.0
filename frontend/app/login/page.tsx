@@ -152,7 +152,7 @@ export default function LoginPage() {
                 </h1>
                 
                 <p className="text-lg text-muted-foreground leading-relaxed">
-                  Access your account to track orders, manage subscriptions, and discover exclusive deals tailored just for you.
+                  Access your account to track orders, view saved addresses, and manage your wishlist.
                 </p>
 
                 {/* Feature Cards */}

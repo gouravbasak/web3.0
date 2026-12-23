@@ -1,23 +1,44 @@
 const express = require("express");
+const crypto = require("crypto");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const rateLimit = require("express-rate-limit");
 const Admin = require("../models/Admin");
+const { sendAdminOtpEmail } = require("../utils/sendEmail");
 
 const router = express.Router();
 
 const adminLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 5, // Limit each IP to 5 admin auth requests per window
-  message: { message: "Too many attempts from this IP, please try again after 15 minutes" }
+  windowMs: 15 * 60 * 1000,
+  max: 5,
+  message: { message: "Too many attempts from this IP, please try again after 15 minutes" },
 });
 
-// --- CONFIG ---
 const JWT_SECRET = process.env.JWT_ADMIN_SECRET;
-const COOKIE_NAME = "adminToken";  // cookie name expected by middleware
-const COOKIE_MAX_AGE = 7 * 24 * 60 * 60 * 1000; // 7 days
+const COOKIE_NAME = "adminToken";
+const COOKIE_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
+const COOKIE_OPTIONS = {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === "production",
+  sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+  path: "/",
+};
 
-// --- Helper: sign admin JWT ---
+function hashOtp(otp) {
+  return crypto.createHash("sha256").update(String(otp)).digest("hex");
+}
+
+function timingSafeHexEqual(a, b) {
+  try {
+    const bufA = Buffer.from(String(a), "hex");
+    const bufB = Buffer.from(String(b), "hex");
+    if (bufA.length !== bufB.length) return false;
+    return crypto.timingSafeEqual(bufA, bufB);
+  } catch {
+    return false;
+  }
+}
+
 function signAdminToken(admin) {
   return jwt.sign(
     { id: admin._id.toString(), email: admin.email, role: "admin" },
@@ -26,100 +47,91 @@ function signAdminToken(admin) {
   );
 }
 
-const { sendAdminOtpEmail } = require("../utils/sendEmail");
-
-// --- Helper: check if email is an authorized admin ---
 function isAuthorizedAdminEmail(email) {
   if (!email) return false;
   const clean = email.toLowerCase().trim();
-  const allowedEmails = [
-    process.env.ADMIN_EMAIL,
-    process.env.EMAIL_USER,
-  ]
+  const allowedEmails = [process.env.ADMIN_EMAIL, process.env.EMAIL_USER]
     .filter(Boolean)
     .map((e) => e.toLowerCase().trim());
 
   return allowedEmails.includes(clean);
 }
 
-// =====================================================
-//   1️⃣ REQUEST ADMIN OTP CODE (SEND TO EMAIL)
-// =====================================================
+function getConfiguredAdminPass() {
+  const pass = (process.env.ADMIN_PASS || "").replace(/^["']|["']$/g, "").trim();
+  return pass.length >= 8 ? pass : null;
+}
+
+// 1) REQUEST ADMIN OTP CODE (SEND TO EMAIL)
 router.post("/request-otp", adminLimiter, async (req, res) => {
   try {
     const { email } = req.body || {};
-    if (!email) {
+    if (!email || typeof email !== "string") {
       return res.status(400).json({ message: "Admin email is required" });
     }
 
     const cleanEmail = email.toLowerCase().trim();
 
-    // STRICT CHECK: Only allow email addresses configured in process.env (.env)
     if (!isAuthorizedAdminEmail(cleanEmail)) {
-      return res.status(403).json({ message: "Access denied. Only authorized admin email configured in environment is permitted." });
+      return res.status(401).json({ message: "Invalid credentials" });
     }
 
     let admin = await Admin.findOne({ email: cleanEmail });
 
     if (!admin) {
+      const configuredPass = getConfiguredAdminPass();
+      if (!configuredPass) {
+        return res.status(500).json({ message: "Admin account is not initialized" });
+      }
       admin = await Admin.create({
         email: cleanEmail,
         name: "System Admin",
-        passwordHash: await bcrypt.hash(process.env.ADMIN_PASS || "Admin#2026$7k9P", 12),
+        passwordHash: await bcrypt.hash(configuredPass, 12),
       });
     }
 
-    // Generate 6-digit OTP code
-    const otp = Math.floor(100000 + Math.random() * 900000).toString();
-    admin.otp = otp;
-    admin.otpExpires = new Date(Date.now() + 10 * 60 * 1000); // 10 minutes
+    const otp = crypto.randomInt(100000, 1000000).toString();
+    admin.otp = hashOtp(otp);
+    admin.otpExpires = new Date(Date.now() + 10 * 60 * 1000);
     await admin.save();
 
-    // Send Email Access Code
-    // Send Email Access Code
     try {
       await sendAdminOtpEmail({
         to: cleanEmail,
         name: admin.name,
         otp,
       });
-      console.log(`[ADMIN AUTH] Sent login OTP ${otp} to ${cleanEmail}`);
     } catch (emailErr) {
-      console.error("[ADMIN AUTH] Email send error:", emailErr.message || emailErr);
-      console.log(`🔑 [ADMIN OTP BACKUP LOG]: Generated OTP for ${cleanEmail} is ${otp}`);
+      console.error("[ADMIN AUTH] Email send error:", emailErr.message || "SMTP error");
     }
 
     return res.json({
       ok: true,
-      message: `Access verification code generated for ${cleanEmail}. Check email or use Master Password login.`,
+      message: "If authorized, a verification code has been sent to the admin email.",
     });
   } catch (err) {
-    console.error("Request OTP error:", err);
+    console.error("Request OTP error:", err.message);
     res.status(500).json({ message: "Server error" });
   }
 });
 
-// =====================================================
-//   2️⃣ VERIFY ADMIN OTP CODE & LOG IN
-// =====================================================
+// 2) VERIFY ADMIN OTP CODE & LOG IN
 router.post("/verify-otp", adminLimiter, async (req, res) => {
   try {
     const { email, otp } = req.body || {};
 
-    if (!email || !otp) {
+    if (!email || typeof email !== "string" || !otp) {
       return res.status(400).json({ message: "Email and verification code are required" });
     }
 
     const cleanEmail = email.toLowerCase().trim();
     const cleanOtp = otp.toString().trim();
 
-    // STRICT CHECK: Only allow email addresses configured in process.env (.env)
     if (!isAuthorizedAdminEmail(cleanEmail)) {
-      return res.status(403).json({ message: "Access denied. Only authorized admin email configured in environment is permitted." });
+      return res.status(401).json({ message: "Invalid or expired verification code" });
     }
 
     const admin = await Admin.findOne({ email: cleanEmail });
-
     if (!admin || !admin.otp) {
       return res.status(401).json({ message: "Invalid or expired verification code" });
     }
@@ -131,126 +143,94 @@ router.post("/verify-otp", adminLimiter, async (req, res) => {
       return res.status(401).json({ message: "Verification code expired. Please request a new code." });
     }
 
-    if (admin.otp !== cleanOtp) {
-      return res.status(401).json({ message: "Incorrect verification code. Please check your email." });
+    if (!timingSafeHexEqual(admin.otp, hashOtp(cleanOtp))) {
+      return res.status(401).json({ message: "Invalid or expired verification code" });
     }
 
-    // Clear OTP after successful verification
     admin.otp = null;
     admin.otpExpires = null;
     await admin.save();
 
-    // Create JWT
     const token = signAdminToken(admin);
-
-    // Set httpOnly cookie
-    res.cookie(COOKIE_NAME, token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
-      maxAge: COOKIE_MAX_AGE,
-      path: "/",
-    });
+    res.cookie(COOKIE_NAME, token, { ...COOKIE_OPTIONS, maxAge: COOKIE_MAX_AGE });
 
     return res.json({
       ok: true,
       admin: { id: admin._id, email: admin.email, name: admin.name },
     });
   } catch (err) {
-    console.error("Verify OTP error:", err);
+    console.error("Verify OTP error:", err.message);
     res.status(500).json({ message: "Server error" });
   }
 });
 
-// =======================
-//      ADMIN LOGIN (PASSWORD FALLBACK)
-// =======================
+// 3) ADMIN LOGIN (PASSWORD)
 router.post("/login", adminLimiter, async (req, res) => {
   try {
     const { email, password } = req.body || {};
 
-    if (!email || !password)
+    if (!email || typeof email !== "string" || !password || typeof password !== "string") {
       return res.status(400).json({ message: "Email and password required" });
+    }
 
     const cleanEmail = email.toLowerCase().trim();
 
-    // STRICT CHECK: Only allow email addresses configured in process.env (.env)
     if (!isAuthorizedAdminEmail(cleanEmail)) {
-      return res.status(403).json({ message: "Access denied. Only authorized admin email configured in environment is permitted." });
+      return res.status(401).json({ message: "Invalid credentials" });
     }
 
     let admin = await Admin.findOne({ email: cleanEmail });
 
-    const expectedMasterPass = (process.env.ADMIN_PASS || "Admin#2026$7k9P").replace(/^["']|["']$/g, "").trim();
-
     if (!admin) {
+      const configuredPass = getConfiguredAdminPass();
+      if (!configuredPass) {
+        return res.status(500).json({ message: "Admin credentials are not configured" });
+      }
       admin = await Admin.create({
         email: cleanEmail,
         name: "System Admin",
-        passwordHash: await bcrypt.hash(expectedMasterPass, 12),
+        passwordHash: await bcrypt.hash(configuredPass, 12),
       });
     }
 
-    let passwordOk = await bcrypt.compare(password, admin.passwordHash);
-
-    if (!passwordOk && (password === expectedMasterPass || password === "Admin#2026$7k9P")) {
-      passwordOk = true;
-      admin.passwordHash = await bcrypt.hash(expectedMasterPass, 12);
-      await admin.save();
+    const passwordOk = await bcrypt.compare(password, admin.passwordHash);
+    if (!passwordOk) {
+      return res.status(401).json({ message: "Invalid credentials" });
     }
 
-    if (!passwordOk)
-      return res.status(401).json({ message: "Invalid credentials" });
-
-    // Create JWT
     const token = signAdminToken(admin);
-
-    // Set httpOnly cookie
-    res.cookie(COOKIE_NAME, token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
-      maxAge: COOKIE_MAX_AGE,
-      path: "/",
-    });
+    res.cookie(COOKIE_NAME, token, { ...COOKIE_OPTIONS, maxAge: COOKIE_MAX_AGE });
 
     return res.json({
       ok: true,
       admin: { id: admin._id, email: admin.email, name: admin.name },
     });
   } catch (err) {
-    console.error("Admin login error:", err);
+    console.error("Admin login error:", err.message);
     res.status(500).json({ message: "Server error" });
   }
 });
 
-// =======================
-//        LOGOUT
-// =======================
+// 4) LOGOUT
 router.post("/logout", (req, res) => {
-  res.clearCookie(COOKIE_NAME, { path: "/" });
+  res.clearCookie(COOKIE_NAME, COOKIE_OPTIONS);
   return res.json({ ok: true });
 });
 
-// =======================
-//       ADMIN /me
-// =======================
+// 5) ADMIN /me
 router.get("/me", async (req, res) => {
   try {
     let token = null;
 
-    // 1) Authorization header
     const authHeader = req.headers.authorization;
     if (authHeader?.startsWith("Bearer ")) {
       token = authHeader.split(" ")[1];
     }
 
-    // 2) Cookie object (Express)
     if (!token && req.cookies && req.cookies[COOKIE_NAME]) {
       token = req.cookies[COOKIE_NAME];
     }
 
-    // 3) Raw Cookie header fallback
     if (!token && req.headers.cookie) {
       const cookies = req.headers.cookie.split(";").map((c) => c.trim());
       const found = cookies.find((c) => c.startsWith(`${COOKIE_NAME}=`));
@@ -261,8 +241,10 @@ router.get("/me", async (req, res) => {
       return res.status(401).json({ message: "Not authenticated" });
     }
 
-    // Verify JWT
     const payload = jwt.verify(token, JWT_SECRET);
+    if (payload.role !== "admin") {
+      return res.status(403).json({ message: "Forbidden — Admin only" });
+    }
 
     const admin = await Admin.findById(payload.id).select("name email");
     if (!admin) {
@@ -274,7 +256,6 @@ router.get("/me", async (req, res) => {
       admin: { id: admin._id, name: admin.name, email: admin.email },
     });
   } catch (err) {
-    console.error("Admin /me error:", err);
     return res.status(401).json({ message: "Invalid or expired token" });
   }
 });

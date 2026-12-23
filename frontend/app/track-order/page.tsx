@@ -62,12 +62,13 @@ function TrackOrderContent() {
   const initialId = searchParams.get("id") || "";
 
   const [inputOrderId, setInputOrderId] = useState(initialId);
+  const [inputContact, setInputContact] = useState("");
   const [loading, setLoading] = useState(false);
   const [order, setOrder] = useState<TrackedOrder | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const fetchTrackOrder = async (queryId: string) => {
-    if (!queryId || !queryId.trim()) return;
+  const fetchTrackOrder = async (queryId: string, contact: string) => {
+    if (!queryId || !queryId.trim() || !contact || !contact.trim()) return;
 
     setLoading(true);
     setError(null);
@@ -75,9 +76,13 @@ function TrackOrderContent() {
     const baseUrl = API;
 
     try {
-      const res = await fetch(`${baseUrl}/api/orders/track/${encodeURIComponent(queryId.trim())}`, { credentials: "include", 
-        headers: { "Accept": "application/json" },
-       });
+      const res = await fetch(
+        `${baseUrl}/api/orders/track/${encodeURIComponent(queryId.trim())}?contact=${encodeURIComponent(contact.trim())}`,
+        {
+          credentials: "include",
+          headers: { Accept: "application/json" },
+        }
+      );
       
       const data = await res.json().catch(() => null);
 
@@ -98,8 +103,8 @@ function TrackOrderContent() {
   };
 
   useEffect(() => {
-    if (initialId) {
-      fetchTrackOrder(initialId);
+    if (initialId && inputContact.trim()) {
+      fetchTrackOrder(initialId, inputContact);
     }
   }, [initialId]);
 
@@ -109,8 +114,12 @@ function TrackOrderContent() {
       toast.error("Please enter a valid Order ID");
       return;
     }
+    if (!inputContact.trim()) {
+      toast.error("Please enter your order email or last 4 digits of phone");
+      return;
+    }
     router.push(`/track-order?id=${encodeURIComponent(inputOrderId.trim())}`);
-    fetchTrackOrder(inputOrderId);
+    fetchTrackOrder(inputOrderId, inputContact);
   };
 
   return (
@@ -129,26 +138,36 @@ function TrackOrderContent() {
             Track Your Package Live
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">
-            No login required! Enter your Order ID below to track real-time delivery status and shipment progress.
+            No login required! Enter your Order ID and order email (or last 4 digits of phone) to verify ownership and track live progress.
           </p>
         </div>
 
         {/* SEARCH FORM BAR */}
-        <form onSubmit={handleSearch} className="relative max-w-xl mx-auto">
+        <form onSubmit={handleSearch} className="max-w-xl mx-auto space-y-3">
           <div className="relative flex items-center">
             <Search className="absolute left-4 h-5 w-5 text-slate-400" />
             <input
               type="text"
               value={inputOrderId}
               onChange={(e) => setInputOrderId(e.target.value)}
-              placeholder="Enter Order ID (e.g. ORD-1723456789 or 6989ef5f...)"
-              className="w-full pl-12 pr-32 py-4 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-xs sm:text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-md"
+              placeholder="Order ID (e.g. ORD-1723456789)"
+              className="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-xs sm:text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-sm"
+              required
+            />
+          </div>
+          <div className="relative flex items-center gap-2">
+            <input
+              type="text"
+              value={inputContact}
+              onChange={(e) => setInputContact(e.target.value)}
+              placeholder="Order email OR last 4 digits of phone"
+              className="flex-1 px-4 py-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-xs sm:text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-sm"
               required
             />
             <button
               type="submit"
               disabled={loading}
-              className="absolute right-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-5 py-2.5 rounded-xl shadow-md transition flex items-center gap-1.5 disabled:opacity-50"
+              className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-6 py-3.5 rounded-2xl shadow-md transition flex items-center gap-1.5 disabled:opacity-50 shrink-0"
             >
               {loading ? (
                 <>

@@ -73,7 +73,6 @@ export default function GoogleSignInButton() {
 
       if (res.ok) {
         toast.success("Welcome! Logged in with Google 🎉");
-        if (data.token) localStorage.setItem("token", data.token);
         if (data.user) localStorage.setItem("user", JSON.stringify(data.user));
         if (typeof window !== "undefined") {
           window.dispatchEvent(new Event("auth-change"));

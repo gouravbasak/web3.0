@@ -15,15 +15,15 @@ router.get("/", async (req, res) => {
       filter.isFeatured = true;
     }
 
-    if (search && search.trim()) {
-      const q = search.trim();
+    if (search && typeof search === "string" && search.trim()) {
+      const escaped = search.trim().slice(0, 80).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       filter = {
         ...filter,
         $or: [
-          { title: { $regex: q, $options: "i" } },
-          { brand: { $regex: q, $options: "i" } },
-          { category: { $regex: q, $options: "i" } },
-          { description: { $regex: q, $options: "i" } },
+          { title: { $regex: escaped, $options: "i" } },
+          { brand: { $regex: escaped, $options: "i" } },
+          { category: { $regex: escaped, $options: "i" } },
+          { description: { $regex: escaped, $options: "i" } },
         ],
       };
     }
