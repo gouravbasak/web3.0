@@ -31,8 +31,9 @@ export default function RecentlyAddedCarousel() {
 
   return (
     <section className="w-full py-20 lg:py-24 text-[#F7F1E5] border-b border-[rgba(244,217,160,0.16)] relative overflow-hidden">
-      {/* Soft Amber Radial Glow */}
-      <div className="absolute top-0 right-1/4 w-[28rem] h-[28rem] bg-[#C8792C]/15 rounded-full blur-[120px] pointer-events-none" />
+      {/* Soft Amber Radial Glow Behind Panels */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[52rem] h-[24rem] bg-[#C8792C]/18 rounded-full blur-[130px] pointer-events-none" />
+      <div className="absolute top-0 right-1/4 w-[28rem] h-[28rem] bg-[#F4D9A0]/8 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
         {/* HEADER */}

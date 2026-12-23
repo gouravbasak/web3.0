@@ -247,8 +247,10 @@ export default function UniversalLanding({ initialAds = [], initialHasAdminSelec
       </section>
 
       {/* ================= CURATED EDITORIAL DEPARTMENT CARDS ================= */}
-      <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-12 border-b border-[rgba(244,217,160,0.16)] text-[#F7F1E5] relative">
-        <div className="max-w-7xl mx-auto">
+      <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-12 border-b border-[rgba(244,217,160,0.16)] text-[#F7F1E5] relative overflow-hidden">
+        {/* Soft Amber Glow Behind Panels */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[54rem] h-[24rem] bg-[#C8792C]/18 rounded-full blur-[130px] pointer-events-none" />
+        <div className="max-w-7xl mx-auto relative z-10">
           
           <div className="mb-12 text-center max-w-2xl mx-auto space-y-3">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[rgba(244,217,160,0.08)] border border-[rgba(244,217,160,0.25)] text-xs font-semibold uppercase tracking-[0.18em] text-[#F4D9A0] backdrop-blur-[20px]">
@@ -323,7 +325,7 @@ export default function UniversalLanding({ initialAds = [], initialHasAdminSelec
             >
               <div className="absolute inset-0 bg-gradient-to-t from-[#24190F] via-[#24190F]/65 to-transparent z-10" />
               <img
-                src="https://images.unsplash.com/photo-1517649763962-0c623266010b?auto=format&fit=crop&w=800&q=80"
+                src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=800&q=80"
                 alt="Sports & Equipment"
                 className="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)]"
               />
@@ -373,8 +375,9 @@ export default function UniversalLanding({ initialAds = [], initialHasAdminSelec
       </section>
 
       {/* ================= SERVICE & TRUST BLOCKS ================= */}
-      <section className="py-16 lg:py-20 px-4 sm:px-6 lg:px-12 border-b border-[rgba(244,217,160,0.16)] text-[#F7F1E5]">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-7">
+      <section className="py-16 lg:py-20 px-4 sm:px-6 lg:px-12 border-b border-[rgba(244,217,160,0.16)] text-[#F7F1E5] relative overflow-hidden">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[48rem] h-[16rem] bg-[#C8792C]/15 rounded-full blur-[120px] pointer-events-none" />
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-7 relative z-10">
           
           <div className="liquid-glass-card p-6 hover:border-[rgba(244,217,160,0.45)] transition duration-300 space-y-3 group">
             <div className="w-12 h-12 rounded-2xl bg-[rgba(200,121,44,0.22)] border border-[rgba(244,217,160,0.25)] text-[#F4D9A0] flex items-center justify-center group-hover:scale-105 transition">

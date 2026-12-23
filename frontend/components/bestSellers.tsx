@@ -23,10 +23,30 @@ export default function BestSellers() {
   const API = getApiBaseUrl();
 
   useEffect(() => {
-    fetch(`${API}/api/products/best-sellers`)
-      .then((res) => res.json())
-      .then((data) => setProducts(Array.isArray(data) ? data.slice(0, 4) : []))
-      .catch(() => setProducts([]));
+    const loadBestSellers = async () => {
+      try {
+        const res = await fetch(`${API}/api/products/best-sellers`);
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) {
+          setProducts(data.slice(0, 4));
+          return;
+        }
+        // Fallback to top catalog items if no sales-ranked best sellers exist yet
+        const fallbackRes = await fetch(`${API}/api/products`);
+        const fallbackData = await fallbackRes.json();
+        if (Array.isArray(fallbackData) && fallbackData.length > 0) {
+          const ranked = [...fallbackData].sort(
+            (a, b) => (b.averageRating || 0) - (a.averageRating || 0)
+          );
+          setProducts(ranked.slice(0, 4));
+          return;
+        }
+        setProducts([]);
+      } catch {
+        setProducts([]);
+      }
+    };
+    loadBestSellers();
   }, [API]);
 
   if (products.length === 0) {
@@ -46,8 +66,9 @@ export default function BestSellers() {
 
   return (
     <section className="w-full py-20 lg:py-28 text-[#F7F1E5] relative overflow-hidden">
-      {/* Soft Amber Radial Glow */}
-      <div className="absolute bottom-0 left-1/4 w-[28rem] h-[28rem] bg-[#C8792C]/15 rounded-full blur-[120px] pointer-events-none" />
+      {/* Soft Amber Radial Glow Behind Panels */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[52rem] h-[24rem] bg-[#C8792C]/18 rounded-full blur-[130px] pointer-events-none" />
+      <div className="absolute bottom-0 left-1/4 w-[28rem] h-[28rem] bg-[#F4D9A0]/8 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
         

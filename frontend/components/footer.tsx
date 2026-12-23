@@ -5,111 +5,113 @@ import { ShieldCheck, Lock, MapPin, Mail, Phone, Scale } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-slate-950 dark:bg-[#03040a] text-slate-300 border-t border-slate-800/80 dark:border-zinc-800/80 transition-colors duration-300">
-      
+    <footer className="w-full bg-[#4A3828] text-[#F7F1E5] border-t border-[rgba(244,217,160,0.22)] relative overflow-hidden">
+      {/* Subtle Amber Radial Glow */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[48rem] h-48 bg-[#C8792C]/12 rounded-full blur-[110px] pointer-events-none" />
+
       {/* ================= MAIN ESSENTIAL FOOTER CONTENT ================= */}
-      <div className="py-12 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+      <div className="py-16 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto relative z-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10">
           
           {/* COLUMN 1: BRAND & REGISTERED ENTITY */}
-          <div className="space-y-3">
+          <div className="space-y-4">
             <Link href="/" className="inline-block">
-              <span className="text-2xl font-black tracking-widest text-white">
+              <span className="font-serif text-3xl font-semibold tracking-wider text-[#F4D9A0]">
                 IONYX
               </span>
             </Link>
-            <p className="text-xs text-slate-400 leading-relaxed">
+            <p className="text-xs text-[#E8DCC8] leading-relaxed">
               Premium consumer gear, electronics, and lifestyle apparel designed for supreme performance.
             </p>
             
-            <div className="pt-2 text-xs text-slate-400 space-y-1.5 border-t border-slate-900 dark:border-zinc-900">
-              <p className="font-semibold text-white">IONYX Technologies &amp; Retail</p>
-              <p className="flex items-start gap-1.5 text-[11px] text-slate-400">
-                <MapPin className="h-3.5 w-3.5 mt-0.5 text-emerald-400 shrink-0" />
+            <div className="pt-3 text-xs text-[#E8DCC8] space-y-2 border-t border-[rgba(244,217,160,0.18)]">
+              <p className="font-semibold text-[#F4D9A0]">IONYX Technologies &amp; Retail</p>
+              <p className="flex items-start gap-2 text-[11px] text-[#E8DCC8]">
+                <MapPin className="h-3.5 w-3.5 mt-0.5 text-[#C8792C] shrink-0" />
                 <span>Registered Office: West Bengal, India</span>
               </p>
-              <p className="flex items-center gap-1.5 text-[11px] text-slate-400">
-                <Mail className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+              <p className="flex items-center gap-2 text-[11px] text-[#E8DCC8]">
+                <Mail className="h-3.5 w-3.5 text-[#C8792C] shrink-0" />
                 <span>support@ionyx.com</span>
               </p>
-              <p className="flex items-center gap-1.5 text-[11px] text-slate-400">
-                <Phone className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+              <p className="flex items-center gap-2 text-[11px] text-[#E8DCC8]">
+                <Phone className="h-3.5 w-3.5 text-[#C8792C] shrink-0" />
                 <span>+91 7583998120 (Mon–Sat, 10 AM–6 PM)</span>
               </p>
             </div>
           </div>
 
           {/* COLUMN 2: STORE DEPARTMENTS */}
-          <div className="space-y-2.5">
-            <h4 className="text-xs font-black uppercase tracking-wider text-white">Store Catalog</h4>
-            <ul className="space-y-2 text-xs text-slate-400">
+          <div className="space-y-3">
+            <h4 className="font-serif text-base font-semibold tracking-wide text-[#F4D9A0]">Store Catalog</h4>
+            <ul className="space-y-2.5 text-xs text-[#E8DCC8]">
               <li>
-                <Link href="/products" className="hover:text-white transition">All Products Catalog</Link>
+                <Link href="/products" className="hover:text-[#F4D9A0] transition">All Products Catalog</Link>
               </li>
               <li>
-                <Link href="/products?category=Footwear" className="hover:text-white transition">Footwear &amp; Apparel</Link>
+                <Link href="/products?category=Footwear" className="hover:text-[#F4D9A0] transition">Footwear &amp; Apparel</Link>
               </li>
               <li>
-                <Link href="/products?category=Powerbank" className="hover:text-white transition">Power &amp; Electronics</Link>
+                <Link href="/products?category=Powerbank" className="hover:text-[#F4D9A0] transition">Power &amp; Electronics</Link>
               </li>
               <li>
-                <Link href="/products?category=Mousepad" className="hover:text-white transition">Gaming &amp; Accessories</Link>
+                <Link href="/products?category=Mousepad" className="hover:text-[#F4D9A0] transition">Gaming &amp; Accessories</Link>
               </li>
               <li>
-                <Link href="/products?category=Cricket" className="hover:text-white transition">Sports Equipment</Link>
+                <Link href="/products?category=Cricket" className="hover:text-[#F4D9A0] transition">Sports Equipment</Link>
               </li>
             </ul>
           </div>
 
           {/* COLUMN 3: CUSTOMER SUPPORT */}
-          <div className="space-y-2.5">
-            <h4 className="text-xs font-black uppercase tracking-wider text-white">Customer Support</h4>
-            <ul className="space-y-2 text-xs text-slate-400">
+          <div className="space-y-3">
+            <h4 className="font-serif text-base font-semibold tracking-wide text-[#F4D9A0]">Customer Support</h4>
+            <ul className="space-y-2.5 text-xs text-[#E8DCC8]">
               <li>
-                <Link href="/track-order" className="hover:text-white transition">Track Your Order</Link>
+                <Link href="/track-order" className="hover:text-[#F4D9A0] transition">Track Your Order</Link>
               </li>
               <li>
-                <Link href="/profile" className="hover:text-white transition">Customer Account</Link>
+                <Link href="/profile" className="hover:text-[#F4D9A0] transition">Customer Account</Link>
               </li>
               <li>
-                <Link href="/cart" className="hover:text-white transition">Shopping Cart &amp; Checkout</Link>
+                <Link href="/cart" className="hover:text-[#F4D9A0] transition">Shopping Cart &amp; Checkout</Link>
               </li>
               <li>
-                <Link href="/terms#refund" className="hover:text-white transition">Return &amp; Refund Policy</Link>
+                <Link href="/terms#refund" className="hover:text-[#F4D9A0] transition">Return &amp; Refund Policy</Link>
               </li>
               <li>
-                <Link href="/terms#shipping" className="hover:text-white transition">Shipping &amp; Delivery Terms</Link>
+                <Link href="/terms#shipping" className="hover:text-[#F4D9A0] transition">Shipping &amp; Delivery Terms</Link>
               </li>
             </ul>
           </div>
 
           {/* COLUMN 4: LEGAL, CONSUMER & GRIEVANCE */}
-          <div className="space-y-2.5">
-            <h4 className="text-xs font-black uppercase tracking-wider text-white">Legal &amp; Policies</h4>
-            <ul className="space-y-2 text-xs text-slate-400">
+          <div className="space-y-3">
+            <h4 className="font-serif text-base font-semibold tracking-wide text-[#F4D9A0]">Legal &amp; Policies</h4>
+            <ul className="space-y-2.5 text-xs text-[#E8DCC8]">
               <li>
-                <Link href="/terms" className="hover:text-white transition">Terms of Service</Link>
+                <Link href="/terms" className="hover:text-[#F4D9A0] transition">Terms of Service</Link>
               </li>
               <li>
-                <Link href="/privacy" className="hover:text-white transition">Privacy Policy (DPDP Act)</Link>
+                <Link href="/privacy" className="hover:text-[#F4D9A0] transition">Privacy Policy (DPDP Act)</Link>
               </li>
               <li>
-                <Link href="/privacy#grievance" className="hover:text-white transition flex items-center gap-1">
-                  <Scale className="h-3 w-3 text-emerald-400" />
+                <Link href="/privacy#grievance" className="hover:text-[#F4D9A0] transition flex items-center gap-1.5">
+                  <Scale className="h-3.5 w-3.5 text-[#C8792C]" />
                   Grievance Officer (IT Rules)
                 </Link>
               </li>
               <li>
-                <Link href="/admin/login" className="hover:text-white transition text-slate-500">Staff &amp; Admin Portal</Link>
+                <Link href="/admin/login" className="hover:text-[#F4D9A0] transition text-[#D6C6AE]">Staff &amp; Admin Portal</Link>
               </li>
             </ul>
 
-            <div className="pt-3 space-y-1 text-[11px] text-slate-400">
-              <span className="flex items-center gap-1 font-semibold text-emerald-400">
-                <ShieldCheck className="h-3.5 w-3.5" /> 100% Genuine Products
+            <div className="pt-3 space-y-1.5 text-[11px] text-[#E8DCC8] border-t border-[rgba(244,217,160,0.18)]">
+              <span className="flex items-center gap-1.5 font-semibold text-[#F4D9A0]">
+                <ShieldCheck className="h-3.5 w-3.5 text-[#C8792C]" /> 100% Genuine Products
               </span>
-              <span className="flex items-center gap-1">
-                <Lock className="h-3.5 w-3.5 text-emerald-400" /> RBI &amp; SSL Compliant Payments
+              <span className="flex items-center gap-1.5">
+                <Lock className="h-3.5 w-3.5 text-[#C8792C]" /> RBI &amp; SSL Compliant Payments
               </span>
             </div>
           </div>
@@ -118,14 +120,14 @@ export default function Footer() {
       </div>
 
       {/* ================= BOTTOM COPYRIGHT BAR ================= */}
-      <div className="border-t border-slate-900 dark:border-zinc-900 py-6 px-4 sm:px-6 lg:px-12 bg-black/60">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div className="border-t border-[rgba(244,217,160,0.18)] py-6 px-4 sm:px-6 lg:px-12 bg-[#3B2C1E]/85 relative z-10">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#E8DCC8]">
           
           <div>
-            © {new Date().getFullYear()} <span className="font-bold text-white">IONYX Store</span>. All prices are in INR and inclusive of applicable taxes.
+            © {new Date().getFullYear()} <span className="font-semibold text-[#F4D9A0]">IONYX Store</span>. All prices are in INR and inclusive of applicable taxes.
           </div>
 
-          <div className="flex items-center gap-4 opacity-80">
+          <div className="flex items-center gap-4 opacity-90">
             <img src="/visa.svg" alt="Visa" className="h-5" />
             <img src="/mastercard.svg" alt="Mastercard" className="h-5" />
             <img src="/americanexpress.svg" alt="American Express" className="h-5" />
