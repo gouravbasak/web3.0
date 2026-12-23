@@ -211,7 +211,7 @@ export default function Footer() {
             All prices are in INR and inclusive of applicable taxes.
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
             {[
               { src: "/visa.svg", alt: "Visa" },
               { src: "/mastercard.svg", alt: "Mastercard" },

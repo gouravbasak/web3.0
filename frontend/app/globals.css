@@ -57,6 +57,11 @@
   --radius-4xl: calc(var(--radius) + 16px);
 }
 
+html,
+body {
+  overflow-x: clip;
+}
+
 body {
   background: var(--mocha);
 }

@@ -2,15 +2,36 @@
 
 import React, { useEffect, useState } from "react";
 
+const CONSENT_KEY = "ionyx_cookie_consent";
+
 export default function WhatsAppButton() {
   const [showTooltip, setShowTooltip] = useState(false);
   const [isShrunk, setIsShrunk] = useState(false);
+  const [consentBannerOpen, setConsentBannerOpen] = useState(false);
 
   const phoneNumber = "917583998120";
   const defaultMessage = encodeURIComponent(
     "Hi IONYX Store! I am browsing your website and have a question about placing an order."
   );
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${defaultMessage}`;
+
+  useEffect(() => {
+    const syncConsent = () => {
+      try {
+        const stored = localStorage.getItem(CONSENT_KEY);
+        setConsentBannerOpen(stored !== "accepted" && stored !== "essential");
+      } catch {
+        setConsentBannerOpen(false);
+      }
+    };
+    syncConsent();
+    window.addEventListener("cookie-consent-change", syncConsent);
+    window.addEventListener("storage", syncConsent);
+    return () => {
+      window.removeEventListener("cookie-consent-change", syncConsent);
+      window.removeEventListener("storage", syncConsent);
+    };
+  }, []);
 
   useEffect(() => {
     let lastY = window.scrollY;
@@ -26,6 +47,11 @@ export default function WhatsAppButton() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // Avoid overlapping the Cookie Consent dialog on small mobile screens
+  if (consentBannerOpen) {
+    return null;
+  }
 
   return (
     <aside
@@ -61,7 +87,7 @@ export default function WhatsAppButton() {
         className={`amber-shine-btn group relative flex items-center justify-center rounded-full bg-[#C8792C] hover:bg-[#D68536] text-[#23170D] border border-[rgba(244,217,160,0.42)] shadow-[0_14px_32px_rgba(24,15,7,0.45)] transition-all duration-300 hover:scale-105 active:scale-95 ${
           isShrunk
             ? "w-11 h-11 sm:w-14 sm:h-14"
-            : "w-13 h-13 sm:w-14 sm:h-14"
+            : "w-12 h-12 sm:w-14 sm:h-14"
         }`}
       >
         {/* Subtle ambient amber pulse */}
@@ -75,7 +101,7 @@ export default function WhatsAppButton() {
           viewBox="0 0 24 24"
           fill="currentColor"
           className={`relative z-10 transition-all duration-300 ${
-            isShrunk ? "w-5 h-5 sm:w-7 sm:h-7" : "w-7 h-7"
+            isShrunk ? "w-5 h-5 sm:w-7 sm:h-7" : "w-6 h-6 sm:w-7 sm:h-7"
           }`}
           aria-hidden="true"
         >

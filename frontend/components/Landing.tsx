@@ -166,35 +166,35 @@ export default function UniversalLanding({
       {/* ================= HERO SHOWCASE ================= */}
       <section
         ref={heroRef}
-        className="relative w-full min-h-[88vh] text-[#F7EFE3] overflow-x-clip flex items-center pt-12 pb-20 lg:py-24 px-4 sm:px-6 lg:px-12 border-b border-[rgba(244,217,160,0.16)]"
+        className="relative w-full min-h-0 lg:min-h-[88vh] text-[#F7EFE3] overflow-x-clip flex items-center pt-8 pb-14 sm:pt-12 sm:pb-20 lg:py-24 px-4 sm:px-6 lg:px-12 border-b border-[rgba(244,217,160,0.16)]"
       >
         {/* DRIFTING AMBIENT ORBS WITH SCROLL PARALLAX */}
         <motion.div
           aria-hidden="true"
           style={{ y: orbParallaxY }}
-          className="pointer-events-none absolute -top-20 left-1/4 w-[38rem] h-[38rem] rounded-full bg-[#C8792C]/22 blur-[140px] orb-drift-a"
+          className="pointer-events-none absolute -top-20 left-1/4 w-[20rem] h-[20rem] sm:w-[38rem] sm:h-[38rem] rounded-full bg-[#C8792C]/22 blur-[90px] sm:blur-[140px] orb-drift-a"
         />
         <motion.div
           aria-hidden="true"
           style={{ y: orbParallaxSlowY }}
-          className="pointer-events-none absolute top-24 -right-24 w-[34rem] h-[34rem] rounded-full bg-[#F4D9A0]/16 blur-[140px] orb-drift-b"
+          className="pointer-events-none absolute top-24 -right-24 w-[18rem] h-[18rem] sm:w-[34rem] sm:h-[34rem] rounded-full bg-[#F4D9A0]/16 blur-[90px] sm:blur-[140px] orb-drift-b"
         />
         <motion.div
           aria-hidden="true"
           style={{ y: orbParallaxY }}
-          className="pointer-events-none absolute -bottom-24 left-8 w-[28rem] h-[28rem] rounded-full bg-[#C8792C]/16 blur-[130px] orb-drift-b"
+          className="pointer-events-none absolute -bottom-24 left-8 w-[16rem] h-[16rem] sm:w-[28rem] sm:h-[28rem] rounded-full bg-[#C8792C]/16 blur-[80px] sm:blur-[130px] orb-drift-b"
         />
 
-        <div className="max-w-7xl mx-auto relative z-10 w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+        <div className="max-w-7xl mx-auto relative z-10 w-full min-w-0">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             {/* HERO LEFT CONTENT */}
-            <div className="lg:col-span-7 space-y-7">
+            <div className="lg:col-span-7 space-y-5 sm:space-y-7 min-w-0">
               {/* Eyebrow Chip */}
               <motion.div
                 initial={{ opacity: 0, y: 16, filter: "blur(6px)" }}
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 transition={{ duration: 0.65, ease: EASE_LUXE }}
-                className="liquid-glass-pill inline-flex items-center gap-2.5 px-4 py-2 rounded-full text-[#F4D9A0]/90 text-[11px] font-semibold uppercase tracking-[0.2em]"
+                className="liquid-glass-pill inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-2xl sm:rounded-full text-[#F4D9A0]/90 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.1em] sm:tracking-[0.2em] leading-snug max-w-full"
               >
                 <Sparkles className="h-3.5 w-3.5 text-[#C8792C] shrink-0" />
                 <span>Certified Fast Power • Pro Audio • Curated Gear</span>
@@ -202,8 +202,8 @@ export default function UniversalLanding({
 
               {/* Main Word-by-Word Serif Headline */}
               <h1
-                className="font-serif font-semibold tracking-tight leading-[1.06] text-[#F4D9A0]"
-                style={{ fontSize: "clamp(2.45rem, 5.4vw, 4.75rem)" }}
+                className="font-serif font-semibold tracking-tight leading-[1.08] text-[#F4D9A0]"
+                style={{ fontSize: "clamp(2rem, 6vw, 4.75rem)" }}
               >
                 <span className="flex flex-wrap gap-x-[0.24em]">
                   {HEADLINE_LINE_1.map((word, idx) => (
@@ -304,7 +304,7 @@ export default function UniversalLanding({
 
             {/* HERO RIGHT SHOWCASE: FEATURED LIQUID GLASS CARD */}
             {currentAd && (
-              <div className="lg:col-span-5 flex justify-center">
+              <div className="lg:col-span-5 flex justify-center min-w-0">
                 <motion.div
                   initial={{ opacity: 0, y: 36, scale: 0.94, filter: "blur(10px)" }}
                   animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
@@ -315,15 +315,15 @@ export default function UniversalLanding({
                     mass: 0.95,
                     delay: 0.25,
                   }}
-                  className="w-full max-w-md relative group"
+                  className="w-full max-w-md relative group min-w-0"
                 >
                   {/* Intense Soft Amber + Champagne Glow directly behind the glass card */}
                   <div
                     aria-hidden="true"
-                    className="absolute -inset-6 rounded-[36px] bg-[radial-gradient(circle_at_35%_25%,rgba(200,121,44,0.42),transparent_62%),radial-gradient(circle_at_75%_80%,rgba(244,217,160,0.28),transparent_58%)] blur-2xl opacity-80 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+                    className="absolute -inset-3 sm:-inset-6 rounded-[28px] sm:rounded-[36px] bg-[radial-gradient(circle_at_35%_25%,rgba(200,121,44,0.42),transparent_62%),radial-gradient(circle_at_75%_80%,rgba(244,217,160,0.28),transparent_58%)] blur-xl sm:blur-2xl opacity-80 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
                   />
 
-                  <GlassCard className="p-6 sm:p-7 hover:-translate-y-1.5 min-h-[468px] flex flex-col justify-between">
+                  <GlassCard className="p-4 sm:p-7 hover:-translate-y-1.5 min-h-0 sm:min-h-[468px] flex flex-col justify-between">
                     <AnimatePresence mode="wait">
                       <motion.div
                         key={currentAd._id}
@@ -334,7 +334,7 @@ export default function UniversalLanding({
                         className="relative z-10 flex flex-col justify-between h-full"
                       >
                         {/* Top Badge & Rating */}
-                        <div className="flex items-center justify-between gap-3 mb-5">
+                        <div className="flex flex-wrap items-center justify-between gap-2 mb-4 sm:mb-5">
                           <span className="liquid-glass-pill px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] rounded-full text-[#F4D9A0] flex items-center gap-1.5">
                             <span className="relative flex h-2 w-2">
                               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C8792C] opacity-75" />
@@ -367,7 +367,7 @@ export default function UniversalLanding({
                         </div>
 
                         {/* Warm Mocha Glass Image Frame (no white box) */}
-                        <div className="w-full h-60 rounded-[16px] overflow-hidden mb-5 relative bg-[rgba(59,44,30,0.48)] border border-[rgba(244,217,160,0.16)]">
+                        <div className="w-full h-52 sm:h-60 rounded-[16px] overflow-hidden mb-4 sm:mb-5 relative bg-[rgba(59,44,30,0.48)] border border-[rgba(244,217,160,0.16)]">
                           <motion.div
                             style={{ y: featuredImageY }}
                             className="relative w-full h-[112%] -top-[6%]"
@@ -414,7 +414,7 @@ export default function UniversalLanding({
                         </div>
 
                         {/* Bottom Price & CTA */}
-                        <div className="mt-5 pt-4 border-t border-[rgba(244,217,160,0.2)] flex items-center justify-between gap-4">
+                        <div className="mt-4 sm:mt-5 pt-4 border-t border-[rgba(244,217,160,0.2)] flex flex-wrap items-center justify-between gap-3">
                           <div>
                             <span className="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#F4D9A0]/74 block">
                               Special Offer
@@ -523,7 +523,7 @@ export default function UniversalLanding({
                 }}
               >
                 <Link href={col.href} className="group block h-full">
-                  <GlassCard className="p-6 flex flex-col justify-between h-80 hover:-translate-y-1.5">
+                  <GlassCard className="p-5 sm:p-6 flex flex-col justify-between h-64 sm:h-80 hover:-translate-y-1.5">
                     {/* Warm-graded Photo with Scroll Scale */}
                     <motion.div
                       style={{ scale: collectionImageScale }}
@@ -584,7 +584,7 @@ export default function UniversalLanding({
           className="pointer-events-none absolute top-1/2 right-1/4 -translate-y-1/2 w-[26rem] h-[18rem] rounded-full bg-[#F4D9A0]/14 blur-[120px] orb-drift-a"
         />
 
-        <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7 relative z-10">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-7 relative z-10">
           {TRUST_ITEMS.map((item, idx) => {
             const Icon = item.icon;
             return (

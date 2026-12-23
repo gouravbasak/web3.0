@@ -148,9 +148,9 @@ export default function BestSellers() {
                 className="max-w-4xl mx-auto"
               >
                 <Link href={`/products/${p._id}`} className="group block">
-                  <GlassCard className="p-6 sm:p-8 hover:-translate-y-1.5 grid grid-cols-1 md:grid-cols-12 gap-7 items-center">
+                  <GlassCard className="p-4 sm:p-7 md:p-8 hover:-translate-y-1.5 grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-7 items-center">
                     {/* Warm Photo Frame */}
-                    <div className="relative z-10 md:col-span-6 w-full h-64 sm:h-72 bg-[rgba(59,44,30,0.5)] rounded-[16px] overflow-hidden border border-[rgba(244,217,160,0.18)]">
+                    <div className="relative z-10 md:col-span-6 w-full h-52 sm:h-64 md:h-72 bg-[rgba(59,44,30,0.5)] rounded-[16px] overflow-hidden border border-[rgba(244,217,160,0.18)]">
                       <Image
                         src={image}
                         alt={p.title}

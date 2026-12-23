@@ -134,9 +134,9 @@ export default function Navbar() {
           >
             <Link
               href="/"
-              className="flex items-center group min-h-[44px] px-1 focus-visible:outline-2 focus-visible:outline-[#C8792C] rounded-lg"
+              className="flex items-center group min-h-[44px] px-1 focus-visible:outline-2 focus-visible:outline-[#C8792C] rounded-lg shrink-0"
             >
-              <span className="font-serif text-3xl font-semibold tracking-wide text-[#F4D9A0] group-hover:text-[#F7EFE3] transition-colors duration-300">
+              <span className="font-serif text-2xl sm:text-3xl font-semibold tracking-wide text-[#F4D9A0] group-hover:text-[#F7EFE3] transition-colors duration-300">
                 IONYX
               </span>
             </Link>
@@ -199,12 +199,12 @@ export default function Navbar() {
             </button>
           )}
 
-          {/* USER / LOGIN */}
+          {/* USER / LOGIN (kept in hamburger menu on <md to prevent mobile overflow) */}
           {isLoggedIn ? (
             <>
               <button
                 onClick={() => router.push("/profile")}
-                className="liquid-glass-pill hidden sm:flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full text-[#F7EFE3] hover:border-[#C8792C]/65 hover:bg-[rgba(244,217,160,0.14)] transition-all duration-300 active:scale-95 group"
+                className="liquid-glass-pill hidden md:flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full text-[#F7EFE3] hover:border-[#C8792C]/65 hover:bg-[rgba(244,217,160,0.14)] transition-all duration-300 active:scale-95 group"
               >
                 <div className="w-4 h-4 opacity-85 group-hover:opacity-100 transition-opacity">
                   <img src="/user.png" alt="" aria-hidden="true" className="w-full h-full object-contain brightness-0 invert" />
@@ -215,7 +215,7 @@ export default function Navbar() {
               </button>
               <button
                 onClick={handleLogout}
-                className="liquid-glass-pill h-11 w-11 min-h-[44px] min-w-[44px] rounded-full flex items-center justify-center hover:border-[#C8792C]/65 hover:bg-[rgba(244,217,160,0.14)] transition-all duration-300 active:scale-95 group"
+                className="liquid-glass-pill hidden md:flex h-11 w-11 min-h-[44px] min-w-[44px] rounded-full items-center justify-center hover:border-[#C8792C]/65 hover:bg-[rgba(244,217,160,0.14)] transition-all duration-300 active:scale-95 group"
                 aria-label="Logout"
               >
                 <img src="/logout.png" alt="" aria-hidden="true" className="w-4 h-4 brightness-0 invert opacity-85 group-hover:opacity-100 transition-opacity" />
@@ -224,16 +224,16 @@ export default function Navbar() {
           ) : (
             <button
               onClick={() => router.push("/login")}
-              className="liquid-glass-pill min-h-[44px] px-6 py-2.5 rounded-full text-sm font-semibold text-[#F4D9A0] hover:bg-[#C8792C] hover:text-[#23170D] hover:border-[#C8792C] transition-all duration-300 active:scale-95"
+              className="liquid-glass-pill hidden md:inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-full text-sm font-semibold text-[#F4D9A0] hover:bg-[#C8792C] hover:text-[#23170D] hover:border-[#C8792C] transition-all duration-300 active:scale-95"
             >
               Login
             </button>
           )}
 
-          {/* WISHLIST */}
+          {/* WISHLIST (kept in hamburger menu on <md to prevent mobile overflow) */}
           <button
             onClick={() => router.push("/wishlist")}
-            className="liquid-glass-pill relative h-11 w-11 min-h-[44px] min-w-[44px] rounded-full flex items-center justify-center hover:border-[#C8792C]/65 hover:bg-[rgba(244,217,160,0.14)] transition-all duration-300 active:scale-95 group"
+            className="liquid-glass-pill hidden md:flex relative h-11 w-11 min-h-[44px] min-w-[44px] rounded-full items-center justify-center hover:border-[#C8792C]/65 hover:bg-[rgba(244,217,160,0.14)] transition-all duration-300 active:scale-95 group"
             aria-label="Wishlist"
             title="Wishlist"
           >
