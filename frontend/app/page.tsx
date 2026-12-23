@@ -52,7 +52,7 @@ export default async function HomePage() {
   const { ads, hasAdminSelected } = await getAds();
 
   return (
-    <main className="w-full luxury-mocha-bg text-[#F7F1E5] font-sans">
+    <main className="w-full luxury-mocha-bg text-[#F7EFE3] font-sans overflow-x-clip">
       {/* HERO SECTION */}
       <Landing initialAds={ads} initialHasAdminSelected={hasAdminSelected} />
       {/* OTHER SECTIONS */}

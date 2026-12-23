@@ -5,6 +5,7 @@ import Navbar from "@/components/navbar";
 import PromoBar from "@/components/promoBar";
 import Footer from "@/components/footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import SmoothScrollProvider from "@/components/motion/SmoothScrollProvider";
 
 type Props = {
   children: React.ReactNode;
@@ -24,27 +25,37 @@ export default function AppShell({ children }: Props) {
     HIDDEN_ROUTES.includes(pathname) ||
     pathname.startsWith("/admin");
 
+  const isHome = pathname === "/";
+
   return (
-    <div className="min-h-screen bg-background text-foreground transition-colors duration-300 flex flex-col justify-between">
-      <div>
+    <SmoothScrollProvider>
+      <div
+        className={`min-h-screen transition-colors duration-300 flex flex-col justify-between ${
+          isHome
+            ? "luxury-mocha-bg text-[#F7EFE3]"
+            : "bg-background text-foreground"
+        }`}
+      >
+        <div>
+          {!hideChrome && (
+            <>
+              <Navbar />
+              <PromoBar />
+            </>
+          )}
+
+          <main className="min-h-[calc(100vh-64px)]">
+            {children}
+          </main>
+        </div>
+
         {!hideChrome && (
           <>
-            <Navbar />
-            <PromoBar />
+            <WhatsAppButton />
+            <Footer />
           </>
         )}
-
-        <main className="min-h-[calc(100vh-64px)]">
-          {children}
-        </main>
       </div>
-
-      {!hideChrome && (
-        <>
-          <WhatsAppButton />
-          <Footer />
-        </>
-      )}
-    </div>
+    </SmoothScrollProvider>
   );
 }

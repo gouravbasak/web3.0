@@ -1,30 +1,56 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 export default function WhatsAppButton() {
   const [showTooltip, setShowTooltip] = useState(false);
+  const [isShrunk, setIsShrunk] = useState(false);
+
   const phoneNumber = "917583998120";
   const defaultMessage = encodeURIComponent(
     "Hi IONYX Store! I am browsing your website and have a question about placing an order."
   );
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${defaultMessage}`;
 
+  useEffect(() => {
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const currentY = window.scrollY;
+      if (currentY > 120 && currentY > lastY + 4) {
+        setIsShrunk(true);
+      } else if (currentY < lastY - 4 || currentY <= 120) {
+        setIsShrunk(false);
+      }
+      lastY = currentY;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <aside aria-label="WhatsApp Support" className="fixed bottom-6 right-6 z-40 flex items-center gap-3">
-      {/* Tooltip badge on desktop hover */}
+    <aside
+      aria-label="WhatsApp Support"
+      className="fixed z-40 flex items-center gap-3"
+      style={{
+        bottom: "max(1.25rem, env(safe-area-inset-bottom))",
+        right: "max(1.25rem, env(safe-area-inset-right))",
+      }}
+    >
+      {/* Frosted Mocha Glass Tooltip on Desktop Hover */}
       <div
         className={`hidden sm:block transition-all duration-300 origin-right ${
-          showTooltip ? "opacity-100 scale-100" : "opacity-0 scale-95 pointer-events-none"
+          showTooltip
+            ? "opacity-100 scale-100"
+            : "opacity-0 scale-95 pointer-events-none"
         }`}
       >
-        <div className="bg-slate-900 dark:bg-zinc-800 text-white text-xs font-semibold py-2 px-3.5 rounded-xl shadow-xl border border-slate-800 dark:border-zinc-700 whitespace-nowrap flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+        <div className="liquid-glass-pill text-[#F7EFE3] text-xs font-medium py-2.5 px-4 rounded-[14px] shadow-[0_14px_30px_rgba(35,23,13,0.42)] whitespace-nowrap flex items-center gap-2">
+          <span className="w-2 h-2 rounded-full bg-[#C8792C] animate-pulse" />
           <span>Need help? Chat with us on WhatsApp</span>
         </div>
       </div>
 
-      {/* Main Floating WhatsApp Bubble */}
+      {/* Floating WhatsApp Button in Burnt Amber (zero green) */}
       <a
         href={whatsappUrl}
         target="_blank"
@@ -32,17 +58,26 @@ export default function WhatsAppButton() {
         onMouseEnter={() => setShowTooltip(true)}
         onMouseLeave={() => setShowTooltip(false)}
         aria-label="Chat with IONYX Store on WhatsApp"
-        className="group relative flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-white shadow-2xl hover:shadow-[0_10px_25px_-5px_rgba(37,211,102,0.5)] transform hover:scale-110 active:scale-95 transition-all duration-300"
+        className={`amber-shine-btn group relative flex items-center justify-center rounded-full bg-[#C8792C] hover:bg-[#D68536] text-[#23170D] border border-[rgba(244,217,160,0.42)] shadow-[0_14px_32px_rgba(24,15,7,0.45)] transition-all duration-300 hover:scale-105 active:scale-95 ${
+          isShrunk
+            ? "w-11 h-11 sm:w-14 sm:h-14"
+            : "w-13 h-13 sm:w-14 sm:h-14"
+        }`}
       >
-        {/* Subtle animated ambient ripple */}
-        <span className="absolute -inset-1 rounded-full bg-[#25D366]/30 animate-ping -z-10 group-hover:opacity-0" />
+        {/* Subtle ambient amber pulse */}
+        <span
+          aria-hidden="true"
+          className="absolute -inset-1.5 rounded-full bg-[#C8792C]/28 animate-ping -z-10 group-hover:opacity-0 [animation-duration:2.8s]"
+        />
 
-        {/* Official WhatsApp SVG Icon */}
         <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 24 24"
           fill="currentColor"
-          className="w-8 h-8"
+          className={`relative z-10 transition-all duration-300 ${
+            isShrunk ? "w-5 h-5 sm:w-7 sm:h-7" : "w-7 h-7"
+          }`}
+          aria-hidden="true"
         >
           <path
             fillRule="evenodd"

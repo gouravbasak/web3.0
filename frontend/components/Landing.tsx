@@ -1,11 +1,16 @@
 "use client";
 
-import { useState, useEffect } from "react";
-
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  AnimatePresence,
+} from "framer-motion";
 import {
   Sparkles,
-  Zap,
   ShieldCheck,
   Truck,
   RotateCcw,
@@ -13,16 +18,14 @@ import {
   ArrowRight,
   BadgeCheck,
   ShoppingBag,
-  Layers,
   Flame,
-  Award,
-  ChevronRight
+  ChevronRight,
 } from "lucide-react";
-import { getApiBaseUrl } from "@/lib/apiBase";
 import { getValidImageUrl } from "@/lib/getImageUrl";
 import { useCurrency } from "@/app/context/CurrencyContext";
-
-const API = getApiBaseUrl();
+import GlassCard from "@/components/motion/GlassCard";
+import MagneticButton from "@/components/motion/MagneticButton";
+import { WARM_BLUR_DATA_URL } from "@/components/motion/blurPlaceholder";
 
 type AdProduct = {
   _id: string;
@@ -37,381 +40,579 @@ type AdProduct = {
   reviewCount?: number;
 };
 
-export default function UniversalLanding({ initialAds = [], initialHasAdminSelected = false }: { initialAds?: AdProduct[], initialHasAdminSelected?: boolean }) {
+const EASE_LUXE = [0.22, 1, 0.36, 1] as const;
+
+const COLLECTIONS = [
+  {
+    href: "/products?category=Footwear",
+    image:
+      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80",
+    alt: "Apparel & Footwear collection",
+    chip: "Fashion & Footwear",
+    title: "Streetwear & Kicks",
+    cta: "Shop Apparel",
+  },
+  {
+    href: "/products?category=Powerbank",
+    image:
+      "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",
+    alt: "Tech & Electronics collection",
+    chip: "Tech & Innovation",
+    title: "Next-Gen Devices",
+    cta: "Shop Tech",
+  },
+  {
+    href: "/products?category=Cricket",
+    image:
+      "https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=800&q=80",
+    alt: "Sports & Equipment collection",
+    chip: "Sports & Active",
+    title: "Pro Athletic Gear",
+    cta: "Shop Sports",
+  },
+  {
+    href: "/products?category=Fitness",
+    image:
+      "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80",
+    alt: "Fitness & Accessories collection",
+    chip: "Lifestyle & Fitness",
+    title: "Daily Essentials",
+    cta: "Shop Lifestyle",
+  },
+];
+
+const TRUST_ITEMS = [
+  {
+    icon: Truck,
+    title: "24-Hour Express Dispatch",
+    copy: "Shipped within 24h with live SMS tracking",
+  },
+  {
+    icon: ShieldCheck,
+    title: "1-Year Official Warranty",
+    copy: "100% authentic tech with brand coverage",
+  },
+  {
+    icon: RotateCcw,
+    title: "7-Day Easy Exchange",
+    copy: "Hassle-free return policy & instant refunds",
+  },
+  {
+    icon: BadgeCheck,
+    title: "256-Bit Encrypted Payments",
+    copy: "PCI-DSS compliant via Razorpay, UPI & COD",
+  },
+];
+
+const HEADLINE_LINE_1 = ["Certified", "Fast", "Power"];
+const HEADLINE_LINE_2 = ["&", "Pro", "Audio", "Gear."];
+
+export default function UniversalLanding({
+  initialAds = [],
+  initialHasAdminSelected = false,
+}: {
+  initialAds?: AdProduct[];
+  initialHasAdminSelected?: boolean;
+}) {
   const { formatPrice } = useCurrency();
   const [ads, setAds] = useState<AdProduct[]>(initialAds);
   const [activeAdIndex, setActiveAdIndex] = useState(0);
-  const [hasAdminSelectedAds, setHasAdminSelectedAds] = useState(initialHasAdminSelected);
+  const [hasAdminSelectedAds, setHasAdminSelectedAds] = useState(
+    initialHasAdminSelected
+  );
 
-  // If props change (e.g. client side navigation), update state
+  const heroRef = useRef<HTMLElement>(null);
+  const collectionsRef = useRef<HTMLElement>(null);
+
+  const { scrollYProgress: heroScroll } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const orbParallaxY = useTransform(heroScroll, [0, 1], [0, -90]);
+  const orbParallaxSlowY = useTransform(heroScroll, [0, 1], [0, 65]);
+  const featuredImageY = useTransform(heroScroll, [0, 1], [0, -28]);
+
+  const { scrollYProgress: collectionsScroll } = useScroll({
+    target: collectionsRef,
+    offset: ["start end", "end start"],
+  });
+  const collectionImageScale = useTransform(
+    collectionsScroll,
+    [0, 0.5, 1],
+    [1.08, 1.02, 1.08]
+  );
+
   useEffect(() => {
     setAds(initialAds);
     setHasAdminSelectedAds(initialHasAdminSelected);
   }, [initialAds, initialHasAdminSelected]);
 
-
-
-  // 🔁 1-BY-1 AUTO SLIDESHOW FOR ADS
   useEffect(() => {
     if (ads.length <= 1) return;
-
     const timer = setInterval(() => {
       setActiveAdIndex((prev) => (prev + 1) % ads.length);
-    }, 4500);
-
+    }, 4800);
     return () => clearInterval(timer);
   }, [ads.length]);
 
+  const currentAd = ads.length > 0 ? ads[activeAdIndex % ads.length] : null;
+  const discount =
+    currentAd && currentAd.mrp && currentAd.mrp > currentAd.price
+      ? Math.round(((currentAd.mrp - currentAd.price) / currentAd.mrp) * 100)
+      : 0;
+
   return (
     <>
-      {/* ================= LIQUID GLASS LUXURY HERO SHOWCASE ================= */}
-      <section className="relative w-full min-h-[88vh] text-[#F7F1E5] overflow-hidden flex items-center pt-12 pb-20 px-4 sm:px-6 lg:px-12 border-b border-[rgba(244,217,160,0.16)]">
-        
-        {/* SOFT AMBER RADIAL GLOWS (NO BRIGHT / PURPLE / BLUE GRADIENTS) */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[680px] h-[680px] bg-[#C8792C]/18 rounded-full blur-[150px] pointer-events-none" />
-        <div className="absolute -top-24 right-10 w-96 h-96 bg-[#F4D9A0]/10 rounded-full blur-[130px] pointer-events-none" />
-        <div className="absolute bottom-10 left-10 w-96 h-96 bg-[#C8792C]/12 rounded-full blur-[130px] pointer-events-none" />
+      {/* ================= HERO SHOWCASE ================= */}
+      <section
+        ref={heroRef}
+        className="relative w-full min-h-[88vh] text-[#F7EFE3] overflow-x-clip flex items-center pt-12 pb-20 lg:py-24 px-4 sm:px-6 lg:px-12 border-b border-[rgba(244,217,160,0.16)]"
+      >
+        {/* DRIFTING AMBIENT ORBS WITH SCROLL PARALLAX */}
+        <motion.div
+          aria-hidden="true"
+          style={{ y: orbParallaxY }}
+          className="pointer-events-none absolute -top-20 left-1/4 w-[38rem] h-[38rem] rounded-full bg-[#C8792C]/22 blur-[140px] orb-drift-a"
+        />
+        <motion.div
+          aria-hidden="true"
+          style={{ y: orbParallaxSlowY }}
+          className="pointer-events-none absolute top-24 -right-24 w-[34rem] h-[34rem] rounded-full bg-[#F4D9A0]/16 blur-[140px] orb-drift-b"
+        />
+        <motion.div
+          aria-hidden="true"
+          style={{ y: orbParallaxY }}
+          className="pointer-events-none absolute -bottom-24 left-8 w-[28rem] h-[28rem] rounded-full bg-[#C8792C]/16 blur-[130px] orb-drift-b"
+        />
 
         <div className="max-w-7xl mx-auto relative z-10 w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
-            
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
             {/* HERO LEFT CONTENT */}
             <div className="lg:col-span-7 space-y-7">
-              
-              {/* Category Pill Badge */}
-              <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[rgba(244,217,160,0.08)] border border-[rgba(244,217,160,0.25)] text-[#F4D9A0] text-xs font-semibold uppercase tracking-[0.2em] backdrop-blur-[20px]">
-                <Sparkles className="h-3.5 w-3.5 text-[#C8792C]" />
+              {/* Eyebrow Chip */}
+              <motion.div
+                initial={{ opacity: 0, y: 16, filter: "blur(6px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                transition={{ duration: 0.65, ease: EASE_LUXE }}
+                className="liquid-glass-pill inline-flex items-center gap-2.5 px-4 py-2 rounded-full text-[#F4D9A0]/90 text-[11px] font-semibold uppercase tracking-[0.2em]"
+              >
+                <Sparkles className="h-3.5 w-3.5 text-[#C8792C] shrink-0" />
                 <span>Certified Fast Power • Pro Audio • Curated Gear</span>
-              </div>
+              </motion.div>
 
-              {/* Main Headline */}
-              <h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tight text-[#F4D9A0] leading-[1.08]">
-                Certified Fast Power <br />
-                <span className="text-[#F7F1E5]">
-                  &amp; Pro Audio Gear.
+              {/* Main Word-by-Word Serif Headline */}
+              <h1
+                className="font-serif font-semibold tracking-tight leading-[1.06] text-[#F4D9A0]"
+                style={{ fontSize: "clamp(2.45rem, 5.4vw, 4.75rem)" }}
+              >
+                <span className="flex flex-wrap gap-x-[0.24em]">
+                  {HEADLINE_LINE_1.map((word, idx) => (
+                    <motion.span
+                      key={word}
+                      initial={{ opacity: 0, y: 22, filter: "blur(8px)" }}
+                      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                      transition={{
+                        duration: 0.72,
+                        delay: 0.1 + idx * 0.08,
+                        ease: EASE_LUXE,
+                      }}
+                      className="inline-block"
+                    >
+                      {word}
+                    </motion.span>
+                  ))}
+                </span>
+                <span className="flex flex-wrap gap-x-[0.24em] text-[#F7EFE3]">
+                  {HEADLINE_LINE_2.map((word, idx) => (
+                    <motion.span
+                      key={word}
+                      initial={{ opacity: 0, y: 22, filter: "blur(8px)" }}
+                      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                      transition={{
+                        duration: 0.72,
+                        delay: 0.34 + idx * 0.08,
+                        ease: EASE_LUXE,
+                      }}
+                      className="inline-block"
+                    >
+                      {word}
+                    </motion.span>
+                  ))}
                 </span>
               </h1>
 
-              {/* Description */}
-              <p className="text-[#E8DCC8] text-base sm:text-lg max-w-xl leading-relaxed">
-                Elevate your daily ritual with high-speed MagSafe power banks, 240W fast-charging cables, ergonomic gear, and high-fidelity audio equipment.
-              </p>
+              {/* Subtext */}
+              <motion.p
+                initial={{ opacity: 0, y: 18, filter: "blur(6px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                transition={{ duration: 0.7, delay: 0.56, ease: EASE_LUXE }}
+                className="text-[#F7EFE3]/92 text-base sm:text-lg max-w-xl leading-relaxed"
+              >
+                Elevate your daily setup with high-speed MagSafe power banks,
+                240W fast-charging cables, ergonomic gear, and high-fidelity
+                audio equipment.
+              </motion.p>
 
-              {/* Action Buttons */}
-              <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-                <Link
-                  href="/products"
-                  className="group relative inline-flex items-center justify-center gap-3 bg-[#C8792C] hover:bg-[#D68638] text-[#1E140A] font-bold text-base px-8 py-4 rounded-[20px] shadow-[0_14px_32px_rgba(200,121,44,0.32)] transition-all duration-300 hover:-translate-y-0.5"
-                >
-                  <ShoppingBag className="h-5 w-5" />
-                  Explore Catalog
-                  <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
-                </Link>
+              {/* CTAs */}
+              <motion.div
+                initial={{ opacity: 0, y: 18, filter: "blur(6px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                transition={{ duration: 0.7, delay: 0.68, ease: EASE_LUXE }}
+                className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4"
+              >
+                <MagneticButton>
+                  <Link
+                    href="/products"
+                    className="amber-shine-btn group w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-[#C8792C] hover:bg-[#D68536] text-[#23170D] font-bold text-base min-h-[52px] px-8 py-4 rounded-[20px] shadow-[0_14px_34px_rgba(200,121,44,0.34)] transition-all duration-300 hover:-translate-y-0.5"
+                  >
+                    <ShoppingBag className="h-5 w-5 relative z-10" />
+                    <span className="relative z-10">Explore Catalog</span>
+                    <ArrowRight className="h-5 w-5 relative z-10 group-hover:translate-x-1 transition-transform duration-300" />
+                  </Link>
+                </MagneticButton>
 
                 <Link
                   href="/products?sort=newest"
-                  className="inline-flex items-center justify-center gap-2 bg-[rgba(244,217,160,0.08)] hover:bg-[rgba(244,217,160,0.14)] backdrop-blur-[20px] border border-[rgba(244,217,160,0.25)] text-[#F7F1E5] font-semibold text-base px-7 py-4 rounded-[20px] transition-all duration-300"
+                  className="liquid-glass-pill group inline-flex items-center justify-center gap-2.5 hover:border-[#C8792C]/65 hover:bg-[rgba(244,217,160,0.12)] text-[#F7EFE3] font-semibold text-base min-h-[52px] px-7 py-4 rounded-[20px] transition-all duration-300 hover:-translate-y-0.5"
                 >
-                  <Flame className="h-5 w-5 text-[#C8792C]" /> New Arrivals
+                  <Flame className="h-5 w-5 text-[#C8792C]" />
+                  <span>New Arrivals</span>
                 </Link>
-              </div>
+              </motion.div>
 
-              {/* Value proposition badges */}
-              <div className="pt-5 flex flex-wrap items-center gap-6 text-xs text-[#E8DCC8] border-t border-[rgba(244,217,160,0.18)]">
+              {/* Trust Strip */}
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.8, ease: EASE_LUXE }}
+                className="pt-5 flex flex-wrap items-center gap-x-7 gap-y-3 text-xs text-[#F4D9A0]/82 border-t border-[rgba(244,217,160,0.18)]"
+              >
                 <span className="flex items-center gap-2 font-medium">
-                  <Truck className="h-4 w-4 text-[#F4D9A0]" /> Express 24h Shipping
+                  <Truck className="h-4 w-4 text-[#C8792C]" /> Express 24h
+                  Shipping
                 </span>
                 <span className="flex items-center gap-2 font-medium">
-                  <ShieldCheck className="h-4 w-4 text-[#F4D9A0]" /> 1-Year Official Warranty
+                  <ShieldCheck className="h-4 w-4 text-[#C8792C]" /> 1-Year
+                  Official Warranty
                 </span>
                 <span className="flex items-center gap-2 font-medium">
-                  <RotateCcw className="h-4 w-4 text-[#C8792C]" /> 7-Day Easy Exchange
+                  <RotateCcw className="h-4 w-4 text-[#C8792C]" /> 7-Day Easy
+                  Exchange
                 </span>
-              </div>
-
-
+              </motion.div>
             </div>
 
-            {/* HERO RIGHT SHOWCASE: DYNAMIC 1-BY-1 ADMIN AD CAROUSEL */}
-            <div className="lg:col-span-5 flex justify-center">
-              <div className="w-full max-w-md relative group">
-                
-                {/* Soft Amber Glow Behind Card */}
-                <div className="absolute -inset-2 bg-[#C8792C]/25 rounded-[24px] blur-2xl opacity-45 group-hover:opacity-65 transition duration-500 pointer-events-none" />
+            {/* HERO RIGHT SHOWCASE: FEATURED LIQUID GLASS CARD */}
+            {currentAd && (
+              <div className="lg:col-span-5 flex justify-center">
+                <motion.div
+                  initial={{ opacity: 0, y: 36, scale: 0.94, filter: "blur(10px)" }}
+                  animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+                  transition={{
+                    type: "spring",
+                    stiffness: 115,
+                    damping: 19,
+                    mass: 0.95,
+                    delay: 0.25,
+                  }}
+                  className="w-full max-w-md relative group"
+                >
+                  {/* Intense Soft Amber + Champagne Glow directly behind the glass card */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute -inset-6 rounded-[36px] bg-[radial-gradient(circle_at_35%_25%,rgba(200,121,44,0.42),transparent_62%),radial-gradient(circle_at_75%_80%,rgba(244,217,160,0.28),transparent_58%)] blur-2xl opacity-80 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+                  />
 
-                {/* Main Frosted Glass Card Container */}
-                <div className="relative liquid-glass-card p-6 sm:p-7 overflow-hidden transition-all duration-300 min-h-[450px]">
-                  
-                  {ads.length > 0 ? (
-                    (() => {
-                      const currentAd = ads[activeAdIndex];
-                      const discount = currentAd.mrp && currentAd.mrp > currentAd.price
-                        ? Math.round(((currentAd.mrp - currentAd.price) / currentAd.mrp) * 100)
-                        : 0;
-
-                      return (
-                        <div key={currentAd._id} className="animate-in fade-in duration-500 flex flex-col justify-between h-full">
-                          {/* Top Badge & Slide Indicator */}
-                          <div className="flex items-center justify-between mb-4">
-                            <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] rounded-full bg-[rgba(244,217,160,0.12)] text-[#F4D9A0] border border-[rgba(244,217,160,0.28)] flex items-center gap-1.5">
-                              <span className="relative flex h-2 w-2">
-                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C8792C] opacity-75" />
-                                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#C8792C]" />
-                              </span>
-                              {hasAdminSelectedAds 
-                                ? `★ Featured Ad ${ads.length > 1 ? `(${activeAdIndex + 1}/${ads.length})` : ""}`
-                                : "★ Top Selling Product"}
+                  <GlassCard className="p-6 sm:p-7 hover:-translate-y-1.5 min-h-[468px] flex flex-col justify-between">
+                    <AnimatePresence mode="wait">
+                      <motion.div
+                        key={currentAd._id}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -10 }}
+                        transition={{ duration: 0.35, ease: EASE_LUXE }}
+                        className="relative z-10 flex flex-col justify-between h-full"
+                      >
+                        {/* Top Badge & Rating */}
+                        <div className="flex items-center justify-between gap-3 mb-5">
+                          <span className="liquid-glass-pill px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] rounded-full text-[#F4D9A0] flex items-center gap-1.5">
+                            <span className="relative flex h-2 w-2">
+                              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C8792C] opacity-75" />
+                              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#C8792C]" />
                             </span>
+                            {hasAdminSelectedAds
+                              ? `Featured ${
+                                  ads.length > 1
+                                    ? `(${activeAdIndex + 1}/${ads.length})`
+                                    : ""
+                                }`
+                              : "Top Selling Product"}
+                          </span>
 
-                            <span className="flex items-center gap-1 text-xs font-semibold text-[#F4D9A0]">
-                              <Star className="h-3.5 w-3.5 fill-[#C8792C] text-[#C8792C]" /> {currentAd.averageRating || "4.9"} ({currentAd.reviewCount || 12}+ Reviews)
+                          {currentAd.averageRating != null &&
+                          currentAd.averageRating > 0 ? (
+                            <span className="flex items-center gap-1 text-xs font-semibold text-[#F4D9A0] shrink-0">
+                              <Star className="h-3.5 w-3.5 fill-[#C8792C] text-[#C8792C]" />
+                              {currentAd.averageRating}
+                              {currentAd.reviewCount
+                                ? ` (${currentAd.reviewCount})`
+                                : ""}
                             </span>
-                          </div>
+                          ) : (
+                            <span className="flex items-center gap-1 text-[11px] font-medium text-[#F4D9A0]/78 shrink-0">
+                              <Star className="h-3.5 w-3.5 fill-[#C8792C] text-[#C8792C]" />
+                              Verified
+                            </span>
+                          )}
+                        </div>
 
-                          {/* Image Container with Fixed Bounds */}
-                          <div className="w-full h-60 rounded-[14px] overflow-hidden mb-4 relative bg-[#3D2E20]/70 border border-[rgba(244,217,160,0.14)] flex items-center justify-center p-4">
-                            <img
-                              src={getValidImageUrl(currentAd.images?.[0], currentAd.category)}
+                        {/* Warm Mocha Glass Image Frame (no white box) */}
+                        <div className="w-full h-60 rounded-[16px] overflow-hidden mb-5 relative bg-[rgba(59,44,30,0.48)] border border-[rgba(244,217,160,0.16)]">
+                          <motion.div
+                            style={{ y: featuredImageY }}
+                            className="relative w-full h-[112%] -top-[6%]"
+                          >
+                            <Image
+                              src={getValidImageUrl(
+                                currentAd.images?.[0],
+                                currentAd.category
+                              )}
                               alt={currentAd.title}
-                              className="w-full h-full object-contain p-2 transform group-hover:scale-105 transition-transform duration-700 ease-out"
+                              fill
+                              priority
+                              sizes="(max-width: 1024px) 92vw, 420px"
+                              placeholder="blur"
+                              blurDataURL={WARM_BLUR_DATA_URL}
+                              className="object-cover warm-photo transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
                             />
-                            {discount > 0 && (
-                              <span className="absolute top-3 left-3 bg-[#C8792C] text-[#1E140A] font-bold text-[10px] px-2.5 py-1 rounded-full uppercase tracking-wider shadow-md">
-                                {discount}% OFF
-                              </span>
-                            )}
-                          </div>
-
-                          {/* Editorial Copy */}
-                          <div className="space-y-1.5">
-                            <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#F4D9A0]/85 block">
-                              {currentAd.brand || "IONYX Select"} • {currentAd.category}
+                          </motion.div>
+                          <div
+                            aria-hidden="true"
+                            className="absolute inset-0 bg-gradient-to-t from-[#3B2C1E]/85 via-[#5B4632]/25 to-transparent pointer-events-none"
+                          />
+                          {discount > 0 && (
+                            <span className="absolute top-3 left-3 bg-[#C8792C] text-[#23170D] font-bold text-[10px] px-3 py-1 rounded-full uppercase tracking-[0.14em] shadow-md">
+                              {discount}% OFF
                             </span>
-                            <h3 className="font-serif text-2xl font-semibold text-[#F4D9A0] leading-tight truncate">
-                              {currentAd.title}
-                            </h3>
-                            <p className="text-xs text-[#E8DCC8] line-clamp-2 leading-relaxed h-8">
+                          )}
+                        </div>
+
+                        {/* Editorial Copy (2-line title, no ellipsis cut-off) */}
+                        <div className="space-y-2">
+                          <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F4D9A0]/80 block">
+                            {currentAd.brand || "IONYX Select"} •{" "}
+                            {currentAd.category}
+                          </span>
+                          <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#F4D9A0] leading-snug line-clamp-2 min-h-[2.6em]">
+                            {currentAd.title}
+                          </h2>
+                          {currentAd.description && (
+                            <p className="text-xs sm:text-sm text-[#F7EFE3]/82 line-clamp-2 leading-relaxed">
                               {currentAd.description}
                             </p>
-                          </div>
-
-                          {/* Bottom Price & Call To Action */}
-                          <div className="mt-4 pt-3 border-t border-[rgba(244,217,160,0.18)] flex items-center justify-between">
-                            <div>
-                              <span className="text-[10px] uppercase tracking-wider font-semibold text-[#D6C6AE] block">Special Offer</span>
-                              <div className="flex items-baseline gap-2">
-                                <span className="text-2xl font-semibold text-[#F7F1E5] tracking-tight">{formatPrice(currentAd.price)}</span>
-                                {currentAd.mrp && currentAd.mrp > currentAd.price && (
-                                  <span className="text-xs text-[#D6C6AE]/75 line-through">{formatPrice(currentAd.mrp)}</span>
-                                )}
-                              </div>
-                            </div>
-
-                            <Link
-                              href={`/products/${currentAd._id}`}
-                              className="inline-flex items-center gap-1 bg-[#C8792C] hover:bg-[#D68638] text-[#1E140A] font-bold text-xs px-4 py-2.5 rounded-[14px] transition shadow-md hover:scale-105"
-                            >
-                              Shop Now <ChevronRight className="h-4 w-4" />
-                            </Link>
-                          </div>
-
-                          {/* CAROUSEL PROGRESS DOTS */}
-                          {ads.length > 1 && (
-                            <div className="flex items-center justify-center gap-2 mt-3 pt-1">
-                              {ads.map((_, i) => (
-                                <button
-                                  key={i}
-                                  onClick={() => setActiveAdIndex(i)}
-                                  className={`h-1.5 rounded-full transition-all duration-300 ${
-                                    i === activeAdIndex ? "w-6 bg-[#C8792C]" : "w-1.5 bg-[rgba(244,217,160,0.3)]"
-                                  }`}
-                                  aria-label={`Go to slide ${i + 1}`}
-                                />
-                              ))}
-                            </div>
                           )}
-
                         </div>
-                      );
-                    })()
-                  ) : null}
 
-                </div>
+                        {/* Bottom Price & CTA */}
+                        <div className="mt-5 pt-4 border-t border-[rgba(244,217,160,0.2)] flex items-center justify-between gap-4">
+                          <div>
+                            <span className="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#F4D9A0]/74 block">
+                              Special Offer
+                            </span>
+                            <div className="flex items-baseline gap-2.5">
+                              <span className="text-2xl font-semibold text-[#F4D9A0] tracking-tight">
+                                {formatPrice(currentAd.price)}
+                              </span>
+                              {currentAd.mrp &&
+                                currentAd.mrp > currentAd.price && (
+                                  <span className="text-xs text-[#F4D9A0]/70 line-through">
+                                    {formatPrice(currentAd.mrp)}
+                                  </span>
+                                )}
+                            </div>
+                          </div>
 
+                          <Link
+                            href={`/products/${currentAd._id}`}
+                            className="amber-shine-btn group/cta inline-flex items-center justify-center gap-1.5 bg-[#C8792C] hover:bg-[#D68536] text-[#23170D] font-bold text-xs min-h-[44px] px-5 py-2.5 rounded-[14px] transition-all duration-300 shadow-[0_10px_24px_rgba(200,121,44,0.3)] hover:-translate-y-0.5 shrink-0"
+                          >
+                            <span className="relative z-10">Shop Now</span>
+                            <ChevronRight className="h-4 w-4 relative z-10 group-hover/cta:translate-x-0.5 transition-transform" />
+                          </Link>
+                        </div>
+
+                        {/* Carousel Dots */}
+                        {ads.length > 1 && (
+                          <div className="flex items-center justify-center gap-1 mt-4">
+                            {ads.map((ad, i) => (
+                              <button
+                                key={ad._id}
+                                type="button"
+                                onClick={() => setActiveAdIndex(i)}
+                                className="min-w-[28px] min-h-[28px] flex items-center justify-center rounded-full"
+                                aria-label={`Show featured product ${i + 1}`}
+                                aria-current={i === activeAdIndex}
+                              >
+                                <span
+                                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                                    i === activeAdIndex
+                                      ? "w-6 bg-[#C8792C]"
+                                      : "w-1.5 bg-[#F4D9A0]/35"
+                                  }`}
+                                />
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                      </motion.div>
+                    </AnimatePresence>
+                  </GlassCard>
+                </motion.div>
               </div>
-            </div>
-
-
+            )}
           </div>
         </div>
       </section>
 
-      {/* ================= CURATED EDITORIAL DEPARTMENT CARDS ================= */}
-      <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-12 border-b border-[rgba(244,217,160,0.16)] text-[#F7F1E5] relative overflow-hidden">
-        {/* Soft Amber Glow Behind Panels */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[54rem] h-[24rem] bg-[#C8792C]/18 rounded-full blur-[130px] pointer-events-none" />
+      {/* ================= CURATED COLLECTIONS ================= */}
+      <section
+        ref={collectionsRef}
+        className="py-20 lg:py-28 px-4 sm:px-6 lg:px-12 border-b border-[rgba(244,217,160,0.16)] text-[#F7EFE3] relative overflow-x-clip"
+      >
+        {/* Ambient Glow behind collection panels */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[56rem] h-[28rem] rounded-full bg-[radial-gradient(circle,rgba(200,121,44,0.2),rgba(244,217,160,0.08)_50%,transparent_72%)] blur-[120px] orb-drift-a"
+        />
+
         <div className="max-w-7xl mx-auto relative z-10">
-          
-          <div className="mb-12 text-center max-w-2xl mx-auto space-y-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[rgba(244,217,160,0.08)] border border-[rgba(244,217,160,0.25)] text-xs font-semibold uppercase tracking-[0.18em] text-[#F4D9A0] backdrop-blur-[20px]">
-              <Sparkles className="h-3.5 w-3.5 text-[#C8792C]" /> Curated Departments
+          <motion.div
+            initial={{ opacity: 0, y: 20, filter: "blur(6px)" }}
+            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.65, ease: EASE_LUXE }}
+            className="mb-12 text-center max-w-2xl mx-auto space-y-3"
+          >
+            <div className="liquid-glass-pill inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F4D9A0]">
+              <Sparkles className="h-3.5 w-3.5 text-[#C8792C]" />
+              <span>Curated Departments</span>
             </div>
-            <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#F4D9A0] tracking-tight">
+            <h2
+              className="font-serif font-semibold text-[#F4D9A0] tracking-tight"
+              style={{ fontSize: "clamp(2rem, 3.8vw, 3.1rem)" }}
+            >
               Explore Our Store Collections
             </h2>
-            <p className="text-sm sm:text-base text-[#E8DCC8] leading-relaxed">
-              From athletic footwear and sportswear to next-generation gadgets and daily accessories.
+            <p className="text-sm sm:text-base text-[#F7EFE3]/88 leading-relaxed">
+              From athletic footwear and sportswear to next-generation gadgets
+              and daily accessories.
             </p>
-          </div>
+          </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-7">
-            
-            {/* Category Card 1: Apparel & Footwear */}
-            <Link
-              href="/products?category=Footwear"
-              className="group relative liquid-glass-card overflow-hidden p-6 flex flex-col justify-between h-76 hover:border-[rgba(244,217,160,0.45)] transition duration-500 hover:-translate-y-1.5"
-            >
-              <div className="absolute inset-0 bg-gradient-to-t from-[#24190F] via-[#24190F]/65 to-transparent z-10" />
-              <img
-                src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80"
-                alt="Apparel & Footwear"
-                className="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)]"
-              />
-              <div className="relative z-20">
-                <span className="px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] rounded-full bg-[rgba(91,70,50,0.75)] border border-[rgba(244,217,160,0.3)] text-[#F4D9A0] backdrop-blur-[20px]">
-                  Fashion &amp; Footwear
-                </span>
-              </div>
-              <div className="relative z-20 space-y-1.5">
-                <h3 className="font-serif text-2xl font-semibold text-[#F4D9A0] group-hover:text-white transition">
-                  Streetwear &amp; Kicks
-                </h3>
-                <p className="text-xs text-[#F7F1E5] flex items-center gap-1.5 font-medium">
-                  Shop Apparel <ArrowRight className="h-3.5 w-3.5 text-[#C8792C] group-hover:translate-x-1 transition-transform" />
-                </p>
-              </div>
-            </Link>
+            {COLLECTIONS.map((col, idx) => (
+              <motion.div
+                key={col.href}
+                initial={{ opacity: 0, y: 26, filter: "blur(8px)" }}
+                whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                viewport={{ once: true, amount: "some" }}
+                transition={{
+                  duration: 0.65,
+                  delay: idx * 0.08,
+                  ease: EASE_LUXE,
+                }}
+              >
+                <Link href={col.href} className="group block h-full">
+                  <GlassCard className="p-6 flex flex-col justify-between h-80 hover:-translate-y-1.5">
+                    {/* Warm-graded Photo with Scroll Scale */}
+                    <motion.div
+                      style={{ scale: collectionImageScale }}
+                      className="absolute inset-0 z-0"
+                    >
+                      <Image
+                        src={col.image}
+                        alt={col.alt}
+                        fill
+                        loading="lazy"
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+                        placeholder="blur"
+                        blurDataURL={WARM_BLUR_DATA_URL}
+                        className="object-cover warm-photo transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
+                      />
+                    </motion.div>
 
-            {/* Category Card 2: Tech & Electronics */}
-            <Link
-              href="/products?category=Powerbank"
-              className="group relative liquid-glass-card overflow-hidden p-6 flex flex-col justify-between h-76 hover:border-[rgba(244,217,160,0.45)] transition duration-500 hover:-translate-y-1.5"
-            >
-              <div className="absolute inset-0 bg-gradient-to-t from-[#24190F] via-[#24190F]/65 to-transparent z-10" />
-              <img
-                src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80"
-                alt="Tech & Electronics"
-                className="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)]"
-              />
-              <div className="relative z-20">
-                <span className="px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] rounded-full bg-[rgba(91,70,50,0.75)] border border-[rgba(244,217,160,0.3)] text-[#F4D9A0] backdrop-blur-[20px]">
-                  Tech &amp; Innovation
-                </span>
-              </div>
-              <div className="relative z-20 space-y-1.5">
-                <h3 className="font-serif text-2xl font-semibold text-[#F4D9A0] group-hover:text-white transition">
-                  Next-Gen Devices
-                </h3>
-                <p className="text-xs text-[#F7F1E5] flex items-center gap-1.5 font-medium">
-                  Shop Tech <ArrowRight className="h-3.5 w-3.5 text-[#C8792C] group-hover:translate-x-1 transition-transform" />
-                </p>
-              </div>
-            </Link>
+                    {/* Mocha Bottom-to-Transparent Overlay */}
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-gradient-to-t from-[#3B2C1E]/95 via-[#5B4632]/52 to-[#3B2C1E]/22 z-[1]"
+                    />
 
-            {/* Category Card 3: Sports & Athletics */}
-            <Link
-              href="/products?category=Cricket"
-              className="group relative liquid-glass-card overflow-hidden p-6 flex flex-col justify-between h-76 hover:border-[rgba(244,217,160,0.45)] transition duration-500 hover:-translate-y-1.5"
-            >
-              <div className="absolute inset-0 bg-gradient-to-t from-[#24190F] via-[#24190F]/65 to-transparent z-10" />
-              <img
-                src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=800&q=80"
-                alt="Sports & Equipment"
-                className="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)]"
-              />
-              <div className="relative z-20">
-                <span className="px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] rounded-full bg-[rgba(91,70,50,0.75)] border border-[rgba(244,217,160,0.3)] text-[#F4D9A0] backdrop-blur-[20px]">
-                  Sports &amp; Active
-                </span>
-              </div>
-              <div className="relative z-20 space-y-1.5">
-                <h3 className="font-serif text-2xl font-semibold text-[#F4D9A0] group-hover:text-white transition">
-                  Pro Athletic Gear
-                </h3>
-                <p className="text-xs text-[#F7F1E5] flex items-center gap-1.5 font-medium">
-                  Shop Sports <ArrowRight className="h-3.5 w-3.5 text-[#C8792C] group-hover:translate-x-1 transition-transform" />
-                </p>
-              </div>
-            </Link>
+                    {/* Top Frosted Glass Label Chip */}
+                    <div className="relative z-10">
+                      <span className="liquid-glass-pill inline-flex px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] rounded-full text-[#F4D9A0]">
+                        {col.chip}
+                      </span>
+                    </div>
 
-            {/* Category Card 4: Essentials & Accessories */}
-            <Link
-              href="/products?category=Fitness"
-              className="group relative liquid-glass-card overflow-hidden p-6 flex flex-col justify-between h-76 hover:border-[rgba(244,217,160,0.45)] transition duration-500 hover:-translate-y-1.5"
-            >
-              <div className="absolute inset-0 bg-gradient-to-t from-[#24190F] via-[#24190F]/65 to-transparent z-10" />
-              <img
-                src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80"
-                alt="Fitness & Accessories"
-                className="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)]"
-              />
-              <div className="relative z-20">
-                <span className="px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] rounded-full bg-[rgba(91,70,50,0.75)] border border-[rgba(244,217,160,0.3)] text-[#F4D9A0] backdrop-blur-[20px]">
-                  Lifestyle &amp; Fitness
-                </span>
-              </div>
-              <div className="relative z-20 space-y-1.5">
-                <h3 className="font-serif text-2xl font-semibold text-[#F4D9A0] group-hover:text-white transition">
-                  Daily Essentials
-                </h3>
-                <p className="text-xs text-[#F7F1E5] flex items-center gap-1.5 font-medium">
-                  Shop Lifestyle <ArrowRight className="h-3.5 w-3.5 text-[#C8792C] group-hover:translate-x-1 transition-transform" />
-                </p>
-              </div>
-            </Link>
-
+                    {/* Bottom Heading + Action */}
+                    <div className="relative z-10 space-y-1.5">
+                      <h3 className="font-serif text-2xl font-semibold text-[#F4D9A0] group-hover:text-[#F7EFE3] transition-colors">
+                        {col.title}
+                      </h3>
+                      <p className="text-xs text-[#F7EFE3]/92 flex items-center gap-1.5 font-medium">
+                        <span>{col.cta}</span>
+                        <ArrowRight className="h-3.5 w-3.5 text-[#C8792C] group-hover:translate-x-1 transition-transform duration-300" />
+                      </p>
+                    </div>
+                  </GlassCard>
+                </Link>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* ================= SERVICE & TRUST BLOCKS ================= */}
-      <section className="py-16 lg:py-20 px-4 sm:px-6 lg:px-12 border-b border-[rgba(244,217,160,0.16)] text-[#F7F1E5] relative overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[48rem] h-[16rem] bg-[#C8792C]/15 rounded-full blur-[120px] pointer-events-none" />
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-7 relative z-10">
-          
-          <div className="liquid-glass-card p-6 hover:border-[rgba(244,217,160,0.45)] transition duration-300 space-y-3 group">
-            <div className="w-12 h-12 rounded-2xl bg-[rgba(200,121,44,0.22)] border border-[rgba(244,217,160,0.25)] text-[#F4D9A0] flex items-center justify-center group-hover:scale-105 transition">
-              <Truck className="h-5 w-5" />
-            </div>
-            <h3 className="font-serif font-semibold text-lg text-[#F4D9A0]">24-Hour Express Dispatch</h3>
-            <p className="text-xs text-[#E8DCC8] leading-relaxed">Shipped within 24h with live SMS tracking</p>
-          </div>
+      {/* ================= TRUST CARDS ================= */}
+      <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-12 border-b border-[rgba(244,217,160,0.16)] text-[#F7EFE3] relative overflow-x-clip">
+        {/* Drifting Ambient Orbs behind Trust Glass */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 left-1/4 -translate-y-1/2 w-[30rem] h-[20rem] rounded-full bg-[#C8792C]/22 blur-[120px] orb-drift-b"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 right-1/4 -translate-y-1/2 w-[26rem] h-[18rem] rounded-full bg-[#F4D9A0]/14 blur-[120px] orb-drift-a"
+        />
 
-          <div className="liquid-glass-card p-6 hover:border-[rgba(244,217,160,0.45)] transition duration-300 space-y-3 group">
-            <div className="w-12 h-12 rounded-2xl bg-[rgba(200,121,44,0.22)] border border-[rgba(244,217,160,0.25)] text-[#F4D9A0] flex items-center justify-center group-hover:scale-105 transition">
-              <ShieldCheck className="h-5 w-5" />
-            </div>
-            <h3 className="font-serif font-semibold text-lg text-[#F4D9A0]">1-Year Official Warranty</h3>
-            <p className="text-xs text-[#E8DCC8] leading-relaxed">100% authentic tech with brand coverage</p>
-          </div>
-
-          <div className="liquid-glass-card p-6 hover:border-[rgba(244,217,160,0.45)] transition duration-300 space-y-3 group">
-            <div className="w-12 h-12 rounded-2xl bg-[rgba(200,121,44,0.22)] border border-[rgba(244,217,160,0.25)] text-[#F4D9A0] flex items-center justify-center group-hover:scale-105 transition">
-              <RotateCcw className="h-5 w-5" />
-            </div>
-            <h3 className="font-serif font-semibold text-lg text-[#F4D9A0]">7-Day Easy Exchange</h3>
-            <p className="text-xs text-[#E8DCC8] leading-relaxed">Hassle-free return policy &amp; instant refunds</p>
-          </div>
-
-          <div className="liquid-glass-card p-6 hover:border-[rgba(244,217,160,0.45)] transition duration-300 space-y-3 group">
-            <div className="w-12 h-12 rounded-2xl bg-[rgba(200,121,44,0.22)] border border-[rgba(244,217,160,0.25)] text-[#F4D9A0] flex items-center justify-center group-hover:scale-105 transition">
-              <BadgeCheck className="h-5 w-5" />
-            </div>
-            <h3 className="font-serif font-semibold text-lg text-[#F4D9A0]">256-Bit Encrypted Payments</h3>
-            <p className="text-xs text-[#E8DCC8] leading-relaxed">PCI-DSS compliant via Razorpay, UPI &amp; COD</p>
-          </div>
-
-
+        <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7 relative z-10">
+          {TRUST_ITEMS.map((item, idx) => {
+            const Icon = item.icon;
+            return (
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, y: 24, filter: "blur(8px)" }}
+                whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                viewport={{ once: true, amount: "some" }}
+                transition={{
+                  duration: 0.65,
+                  delay: idx * 0.08,
+                  ease: EASE_LUXE,
+                }}
+              >
+                <GlassCard className="p-6 sm:p-7 h-full hover:-translate-y-1.5 space-y-3.5 group">
+                  <div className="relative z-10 w-12 h-12 rounded-[14px] bg-[rgba(200,121,44,0.22)] border border-[rgba(244,217,160,0.28)] text-[#C8792C] flex items-center justify-center group-hover:bg-[#C8792C] group-hover:text-[#23170D] transition-colors duration-300">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <h3 className="relative z-10 font-serif font-semibold text-lg text-[#F4D9A0]">
+                    {item.title}
+                  </h3>
+                  <p className="relative z-10 text-xs sm:text-sm text-[#F7EFE3]/85 leading-relaxed">
+                    {item.copy}
+                  </p>
+                </GlassCard>
+              </motion.div>
+            );
+          })}
         </div>
       </section>
     </>

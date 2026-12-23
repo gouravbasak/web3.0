@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Cormorant_Garamond } from "next/font/google";
+import { Geist, Geist_Mono, Fraunces } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 
@@ -15,17 +15,22 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+  display: "swap",
+  preload: true,
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  display: "swap",
 });
 
-const cormorant = Cormorant_Garamond({
+const fraunces = Fraunces({
   variable: "--font-serif",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  preload: true,
 });
 
 export const metadata: Metadata = {
@@ -99,7 +104,7 @@ export default function RootLayout({
 
       <body
         suppressHydrationWarning
-        className={`${geistSans.variable} ${geistMono.variable} ${cormorant.variable} antialiased bg-background text-foreground`}
+        className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} antialiased bg-[#5B4632] text-[#F7EFE3] overflow-x-clip`}
       >
         {/* ✅ Razorpay Checkout Script */}
         <Script
@@ -113,14 +118,15 @@ export default function RootLayout({
           toastOptions={{
             duration: 2500,
             style: {
-              borderRadius: "14px",
-              background: "#18181b",
-              color: "#ffffff",
-              boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3)",
+              borderRadius: "16px",
+              background: "rgba(59, 44, 30, 0.92)",
+              color: "#F7EFE3",
+              boxShadow: "0 20px 35px rgba(35, 23, 13, 0.45)",
               fontSize: "13px",
               fontWeight: "600",
               padding: "12px 18px",
-              border: "1px solid rgba(255, 255, 255, 0.1)",
+              border: "1px solid rgba(244, 217, 160, 0.28)",
+              backdropFilter: "blur(16px)",
             },
           }}
         />
