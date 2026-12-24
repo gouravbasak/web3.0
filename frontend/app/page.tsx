@@ -1,4 +1,5 @@
 import Landing from "@/components/Landing";
+import ExplodedShowcase from "@/components/ExplodedShowcase";
 import RecentlyAdded from "@/components/RecentlyAdded";
 import BestSellers from "../components/bestSellers";
 import { getApiBaseUrl } from "@/lib/apiBase";
@@ -55,6 +56,8 @@ export default async function HomePage() {
     <main className="w-full luxury-mocha-bg text-[#F7EFE3] font-sans overflow-x-clip">
       {/* HERO SECTION */}
       <Landing initialAds={ads} initialHasAdminSelected={hasAdminSelected} />
+      {/* EXPLODED-VIEW ENGINEERING SHOWCASE */}
+      <ExplodedShowcase product={ads[0] || null} />
       {/* OTHER SECTIONS */}
       <RecentlyAdded />
       <BestSellers />
