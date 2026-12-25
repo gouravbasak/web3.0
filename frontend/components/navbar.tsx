@@ -13,7 +13,7 @@ import { API_BASE } from "@/lib/apiBase";
 
 export default function Navbar() {
   const [search, setSearch] = useState("");
-  const [debouncedSearch, setDebouncedSearch] = useState("");
+  const [hasTypedSearch, setHasTypedSearch] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [userName, setUserName] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -27,12 +27,14 @@ export default function Navbar() {
 
   const productCount = cart.reduce((sum, item) => sum + item.qty, 0);
 
-  /* ---------- SCROLL EFFECT ---------- */
+  /* ---------- SCROLL EFFECT (passive + boolean-gated to avoid per-pixel re-renders) ---------- */
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      const next = window.scrollY > 20;
+      setScrolled((prev) => (prev === next ? prev : next));
     };
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -69,25 +71,21 @@ export default function Navbar() {
     };
   }, []);
 
-  /* ---------- SEARCH DEBOUNCE ---------- */
+  /* ---------- SEARCH DEBOUNCE (only navigates when user actually typed, never wipes ?category/?sort) ---------- */
   useEffect(() => {
+    if (!hasTypedSearch || pathname !== "/products") return;
+
     const timer = setTimeout(() => {
-      setDebouncedSearch(search.trim());
-    }, 400);
+      const trimmed = search.trim();
+      if (trimmed === "") {
+        router.replace("/products");
+      } else {
+        router.replace(`/products?q=${encodeURIComponent(trimmed)}`);
+      }
+    }, 350);
 
     return () => clearTimeout(timer);
-  }, [search]);
-
-  useEffect(() => {
-    if (pathname !== "/products") return;
-
-    if (debouncedSearch === "") {
-      router.push("/products");
-      return;
-    }
-
-    router.push(`/products?q=${encodeURIComponent(debouncedSearch)}`);
-  }, [debouncedSearch, pathname, router]);
+  }, [search, hasTypedSearch, pathname, router]);
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -161,7 +159,10 @@ export default function Navbar() {
               <input
                 type="text"
                 value={search}
-                onChange={(e) => setSearch(e.target.value)}
+                onChange={(e) => {
+                  setHasTypedSearch(true);
+                  setSearch(e.target.value);
+                }}
                 placeholder="Search products..."
                 aria-label="Search products"
                 className="liquid-glass-pill w-64 min-h-[44px] pl-11 pr-4 py-2.5 rounded-full text-sm text-text placeholder:text-heading/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus:border-accent/65 transition-all duration-300"
@@ -181,11 +182,11 @@ export default function Navbar() {
             <img src="/search.png" alt="" aria-hidden="true" className="w-4 h-4 brightness-0 invert" />
           </button>
 
-          {/* USER / LOGIN (kept in hamburger menu on <md to prevent mobile overflow) */}
+          {/* USER / LOGIN (prefetched Links for instant first-click response) */}
           {isLoggedIn ? (
             <>
-              <button
-                onClick={() => router.push("/profile")}
+              <Link
+                href="/profile"
                 className="liquid-glass-pill hidden md:flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full text-text hover:border-accent/65 hover:bg-surface-glass-mid transition-all duration-300 active:scale-95 group"
               >
                 <div className="w-4 h-4 opacity-85 group-hover:opacity-100 transition-opacity">
@@ -194,27 +195,28 @@ export default function Navbar() {
                 <span className="text-sm font-medium max-w-[100px] truncate">
                   {userName?.split(' ')[0] || "Profile"}
                 </span>
-              </button>
+              </Link>
               <button
+                type="button"
                 onClick={handleLogout}
-                className="liquid-glass-pill hidden md:flex h-11 w-11 min-h-[44px] min-w-[44px] rounded-full items-center justify-center hover:border-accent/65 hover:bg-surface-glass-mid transition-all duration-300 active:scale-95 group"
+                className="liquid-glass-pill hidden md:flex h-11 w-11 min-h-[44px] min-w-[44px] rounded-full items-center justify-center hover:border-accent/65 hover:bg-surface-glass-mid transition-all duration-300 active:scale-95 group cursor-pointer"
                 aria-label="Logout"
               >
                 <img src="/logout.png" alt="" aria-hidden="true" className="w-4 h-4 brightness-0 invert opacity-85 group-hover:opacity-100 transition-opacity" />
               </button>
             </>
           ) : (
-            <button
-              onClick={() => router.push("/login")}
+            <Link
+              href="/login"
               className="liquid-glass-pill hidden md:inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-full text-sm font-semibold text-heading hover:bg-accent hover:text-on-accent hover:border-accent transition-all duration-300 active:scale-95"
             >
               Login
-            </button>
+            </Link>
           )}
 
           {/* WISHLIST (kept in hamburger menu on <md to prevent mobile overflow) */}
-          <button
-            onClick={() => router.push("/wishlist")}
+          <Link
+            href="/wishlist"
             className="liquid-glass-pill hidden md:flex relative h-11 w-11 min-h-[44px] min-w-[44px] rounded-full items-center justify-center hover:border-accent/65 hover:bg-surface-glass-mid transition-all duration-300 active:scale-95 group"
             aria-label="Wishlist"
             title="Wishlist"
@@ -225,11 +227,11 @@ export default function Navbar() {
                 {wishlistCount > 9 ? "9+" : wishlistCount}
               </span>
             )}
-          </button>
+          </Link>
 
           {/* CART */}
-          <button
-            onClick={() => router.push("/cart")}
+          <Link
+            href="/cart"
             className="liquid-glass-pill relative h-11 w-11 min-h-[44px] min-w-[44px] rounded-full flex items-center justify-center hover:border-accent/65 hover:bg-surface-glass-mid transition-all duration-300 active:scale-95 group"
             aria-label="Cart"
           >
@@ -239,7 +241,7 @@ export default function Navbar() {
                 {productCount > 9 ? '9+' : productCount}
               </span>
             )}
-          </button>
+          </Link>
 
           {/* MOBILE MENU TOGGLE */}
           <button
@@ -264,7 +266,10 @@ export default function Navbar() {
             <input
               type="text"
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              onChange={(e) => {
+                setHasTypedSearch(true);
+                setSearch(e.target.value);
+              }}
               placeholder="Search products..."
               aria-label="Search products"
               className="liquid-glass-pill w-full min-h-[44px] pl-11 pr-4 py-3 rounded-full text-sm text-text placeholder:text-heading/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-all"

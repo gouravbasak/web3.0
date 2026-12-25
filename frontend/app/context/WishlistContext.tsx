@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
+import React, { createContext, useContext, useState, useEffect, useCallback, useMemo, useRef } from "react";
 import toast from "react-hot-toast";
 import { getApiBaseUrl } from "@/lib/apiBase";
 
@@ -20,6 +20,8 @@ const LOCAL_STORAGE_KEY = "ionyx_wishlist";
 
 export function WishlistProvider({ children }: { children: React.ReactNode }) {
   const [wishlist, setWishlist] = useState<string[]>([]);
+  const wishlistRef = useRef<string[]>([]);
+  wishlistRef.current = wishlist;
 
   // Load wishlist on initial mount
   useEffect(() => {
@@ -92,12 +94,13 @@ export function WishlistProvider({ children }: { children: React.ReactNode }) {
     async (productId: string, productTitle?: string) => {
       if (!productId) return;
       const pid = productId.toString();
-      const alreadyIn = wishlist.includes(pid);
+      const current = wishlistRef.current;
+      const alreadyIn = current.includes(pid);
 
       // Optimistic update
       const updated = alreadyIn
-        ? wishlist.filter((id) => id !== pid)
-        : [...wishlist, pid];
+        ? current.filter((id) => id !== pid)
+        : [...current, pid];
 
       setWishlist(updated);
       try {
@@ -131,7 +134,7 @@ export function WishlistProvider({ children }: { children: React.ReactNode }) {
         }
       } catch (_) {}
     },
-    [wishlist]
+    []
   );
 
   const clearWishlist = useCallback(() => {
@@ -141,16 +144,19 @@ export function WishlistProvider({ children }: { children: React.ReactNode }) {
     } catch (_) {}
   }, []);
 
+  const contextValue = useMemo(
+    () => ({
+      wishlist,
+      wishlistCount: wishlist.length,
+      isInWishlist,
+      toggleWishlist,
+      clearWishlist,
+    }),
+    [wishlist, isInWishlist, toggleWishlist, clearWishlist]
+  );
+
   return (
-    <WishlistContext.Provider
-      value={{
-        wishlist,
-        wishlistCount: wishlist.length,
-        isInWishlist,
-        toggleWishlist,
-        clearWishlist,
-      }}
-    >
+    <WishlistContext.Provider value={contextValue}>
       {children}
     </WishlistContext.Provider>
   );

@@ -51,7 +51,7 @@ export default function RecentlyAddedCarousel() {
       {/* Ambient Orbs */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[52rem] h-[24rem] rounded-full bg-bestseller-glow blur-[120px] orb-drift-b"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[52rem] h-[24rem] rounded-full bg-bestseller-glow opacity-80 orb-drift-b"
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">

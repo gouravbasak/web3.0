@@ -208,21 +208,21 @@ export default function UniversalLanding({
           className="pointer-events-none absolute inset-0 opacity-[0.06] bg-hero-grid"
         />
 
-        {/* Drifting Ambient Orbs with Scroll Parallax */}
+        {/* Drifting Ambient Orbs with Scroll Parallax (pre-feathered radial gradients, zero heavy GPU Gaussian blur) */}
         <motion.div
           aria-hidden="true"
           style={{ y: orbParallaxY }}
-          className="pointer-events-none absolute -top-20 left-1/4 w-[20rem] h-[20rem] sm:w-[38rem] sm:h-[38rem] rounded-full bg-accent/22 blur-[90px] sm:blur-[140px] orb-drift-a"
+          className="pointer-events-none absolute -top-20 left-1/4 w-[20rem] h-[20rem] sm:w-[38rem] sm:h-[38rem] rounded-full bg-hero-orb-amber opacity-70 orb-drift-a"
         />
         <motion.div
           aria-hidden="true"
           style={{ y: orbParallaxSlowY }}
-          className="pointer-events-none absolute top-24 -right-24 w-[18rem] h-[18rem] sm:w-[34rem] sm:h-[34rem] rounded-full bg-heading/16 blur-[90px] sm:blur-[140px] orb-drift-b"
+          className="pointer-events-none absolute top-24 -right-24 w-[18rem] h-[18rem] sm:w-[34rem] sm:h-[34rem] rounded-full bg-hero-orb-champagne opacity-70 orb-drift-b"
         />
         <motion.div
           aria-hidden="true"
           style={{ y: orbParallaxY }}
-          className="pointer-events-none absolute -bottom-24 left-8 w-[16rem] h-[16rem] sm:w-[28rem] sm:h-[28rem] rounded-full bg-accent/16 blur-[80px] sm:blur-[130px] orb-drift-b"
+          className="pointer-events-none absolute -bottom-24 left-8 w-[16rem] h-[16rem] sm:w-[28rem] sm:h-[28rem] rounded-full bg-hero-orb-amber opacity-55 orb-drift-b"
         />
 
         <div className="max-w-7xl mx-auto relative z-10 w-full min-w-0">
@@ -613,7 +613,7 @@ export default function UniversalLanding({
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[56rem] h-[28rem] rounded-full bg-bestseller-glow blur-[120px] orb-drift-a"
+          className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[56rem] h-[28rem] rounded-full bg-bestseller-glow opacity-80 orb-drift-a"
         />
 
         <div className="max-w-7xl mx-auto relative z-10">
@@ -739,11 +739,11 @@ export default function UniversalLanding({
       <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-12 border-b border-border-subtle text-text relative overflow-x-clip">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-1/4 -translate-y-1/2 w-[30rem] h-[20rem] rounded-full bg-accent/22 blur-[120px] orb-drift-b"
+          className="pointer-events-none absolute top-1/2 left-1/4 -translate-y-1/2 w-[30rem] h-[20rem] rounded-full bg-hero-orb-amber opacity-65 orb-drift-b"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 right-1/4 -translate-y-1/2 w-[26rem] h-[18rem] rounded-full bg-heading/14 blur-[120px] orb-drift-a"
+          className="pointer-events-none absolute top-1/2 right-1/4 -translate-y-1/2 w-[26rem] h-[18rem] rounded-full bg-hero-orb-champagne opacity-65 orb-drift-a"
         />
 
         <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-7 relative z-10">

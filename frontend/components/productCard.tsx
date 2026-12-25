@@ -46,13 +46,15 @@ export default function ProductCard({ product }: any) {
       "
     >
       {/* TOP IMAGE & OVERLAY BADGES */}
-      <div>
+      <div className="relative z-10">
         <div className="relative w-full h-60 rounded-xl overflow-hidden bg-surface-glass-tint mb-3">
           <Link href={`/products/${product._id}`} className="block w-full h-full relative overflow-hidden">
             <img
               src={primaryImage}
               alt={product.title}
-              className={`w-full h-full object-cover transform transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-110 ${
+              loading="lazy"
+              decoding="async"
+              className={`w-full h-full object-cover transform transition-all duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-105 ${
                 product.images?.[1] ? "group-hover:opacity-0" : ""
               }`}
             />
@@ -60,7 +62,9 @@ export default function ProductCard({ product }: any) {
               <img
                 src={product.images[1]}
                 alt={product.title}
-                className="absolute inset-0 w-full h-full object-cover transform transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] scale-100 opacity-0 group-hover:opacity-100 group-hover:scale-110"
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 w-full h-full object-cover transform transition-all duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] scale-100 opacity-0 group-hover:opacity-100 group-hover:scale-105"
               />
             )}
           </Link>
@@ -150,7 +154,7 @@ export default function ProductCard({ product }: any) {
       </div>
 
       {/* BOTTOM PRICE & CART BUTTON */}
-      <div className="pt-2 border-t border-border-subtle">
+      <div className="relative z-10 pt-2 border-t border-border-subtle">
         <div className="flex items-baseline gap-2 mb-1">
           <span className="text-xl font-extrabold text-heading">
             {formatPrice(product.price)}

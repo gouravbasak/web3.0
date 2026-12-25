@@ -1,23 +1,27 @@
+import dynamic from "next/dynamic";
 import Landing from "@/components/Landing";
-import EditorialRibbon from "@/components/EditorialRibbon";
-import ExplodedShowcase from "@/components/ExplodedShowcase";
-import RecentlyAdded from "@/components/RecentlyAdded";
-import BestSellers from "../components/bestSellers";
 import ScrollProgressHairline from "@/components/motion/ScrollProgressHairline";
 import { getApiBaseUrl } from "@/lib/apiBase";
 
+// Code-split below-the-fold sections (defers GSAP + ScrollTrigger out of initial hero bundle)
+const EditorialRibbon = dynamic(() => import("@/components/EditorialRibbon"));
+const ExplodedShowcase = dynamic(() => import("@/components/ExplodedShowcase"));
+const RecentlyAdded = dynamic(() => import("@/components/RecentlyAdded"));
+const BestSellers = dynamic(() => import("@/components/bestSellers"));
+
 const API = getApiBaseUrl();
 
+// ISR: cache homepage product data for 60s instead of hitting Render+MongoDB on every single request
 async function getAds() {
   try {
     let res = await fetch(`${API}/api/products/featured`, {
-      cache: "no-store",
-      signal: AbortSignal.timeout(5000),
+      next: { revalidate: 60 },
+      signal: AbortSignal.timeout(4000),
     });
     if (!res.ok) {
       res = await fetch(`${API}/api/products?isFeatured=true`, {
-        cache: "no-store",
-        signal: AbortSignal.timeout(5000),
+        next: { revalidate: 60 },
+        signal: AbortSignal.timeout(4000),
       });
     }
     if (res.ok) {
@@ -29,8 +33,8 @@ async function getAds() {
     }
     
     const topSellingRes = await fetch(`${API}/api/products/best-sellers`, {
-      cache: "no-store",
-      signal: AbortSignal.timeout(5000),
+      next: { revalidate: 60 },
+      signal: AbortSignal.timeout(4000),
     });
     if (topSellingRes.ok) {
       const bestSellers = await topSellingRes.json();
@@ -38,8 +42,8 @@ async function getAds() {
     }
 
     const fallbackRes = await fetch(`${API}/api/products`, {
-      cache: "no-store",
-      signal: AbortSignal.timeout(5000),
+      next: { revalidate: 60 },
+      signal: AbortSignal.timeout(4000),
     });
     if (fallbackRes.ok) {
       const fallbackData = await fallbackRes.json();

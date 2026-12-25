@@ -109,9 +109,9 @@ function EnterpriseProductListContent() {
   useEffect(() => {
     async function fetchAds() {
       try {
-        let res = await fetch(`${API}/api/products/featured`, { credentials: "include",  cache: "no-store"  });
+        let res = await fetch(`${API}/api/products/featured`, { credentials: "include" });
         if (!res.ok) {
-          res = await fetch(`${API}/api/products?isFeatured=true`, { credentials: "include",  cache: "no-store"  });
+          res = await fetch(`${API}/api/products?isFeatured=true`, { credentials: "include" });
         }
 
         if (res.ok) {
@@ -128,7 +128,7 @@ function EnterpriseProductListContent() {
 
         // Fallback if no admin ads: Top selling product
         setHasAdminSelectedAds(false);
-        const topSellingRes = await fetch(`${API}/api/products/best-sellers`, { credentials: "include",  cache: "no-store"  });
+        const topSellingRes = await fetch(`${API}/api/products/best-sellers`, { credentials: "include" });
         if (topSellingRes.ok) {
           const bestSellers = await topSellingRes.json();
           if (Array.isArray(bestSellers) && bestSellers.length > 0) {
@@ -137,7 +137,7 @@ function EnterpriseProductListContent() {
           }
         }
 
-        const fallbackRes = await fetch(`${API}/api/products`, { credentials: "include",  cache: "no-store"  });
+        const fallbackRes = await fetch(`${API}/api/products`, { credentials: "include" });
         if (fallbackRes.ok) {
           const fallbackData = await fallbackRes.json();
           if (Array.isArray(fallbackData) && fallbackData.length > 0) {
@@ -362,7 +362,7 @@ function EnterpriseProductListContent() {
               <div className="w-full max-w-md relative group">
                 
                 {/* Background Shadow Glow */}
-                <div className="absolute -inset-2 bg-gradient-to-r from-accent to-accent-hover rounded-3xl blur-2xl opacity-25 group-hover:opacity-40 transition duration-500" />
+                <div aria-hidden="true" className="pointer-events-none absolute -inset-2 bg-gradient-to-r from-accent to-accent-hover rounded-3xl blur-2xl opacity-25 group-hover:opacity-40 transition duration-500" />
 
                 {/* Main Editorial Card Container */}
                 <div className="relative bg-surface border border-border/80 rounded-3xl p-6 shadow-xl dark:shadow-2xl overflow-hidden transition-all duration-300 min-h-[440px]">
@@ -474,7 +474,7 @@ function EnterpriseProductListContent() {
       </section>
 
       {/* ================= APPLE-STYLE STORE CATEGORY BAR ================= */}
-      <section className="sticky top-0 z-30 bg-surface/80 backdrop-blur-xl border-b border-border/80 shadow-sm transition">
+      <section className="sticky top-16 md:top-20 z-30 bg-surface/88 backdrop-blur-md border-b border-border/80 shadow-sm transition">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex items-center gap-3 overflow-x-auto py-3.5 scrollbar-none">
             {categories.map((cat) => {
@@ -797,6 +797,8 @@ function EnterpriseProductListContent() {
                         <img
                           src={p.images?.[0] || "/placeholder.png"}
                           alt={p.title}
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-contain p-2 group-hover:scale-105 transition-transform duration-500 ease-out"
                         />
                       </Link>

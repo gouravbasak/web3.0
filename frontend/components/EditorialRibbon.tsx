@@ -33,7 +33,7 @@ export default function EditorialRibbon() {
       {/* Subtle amber ambient band */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 h-24 bg-glow-soft blur-2xl rounded-full"
+        className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 h-24 bg-bestseller-glow opacity-75 rounded-full"
       />
 
       <div className="space-y-3 relative z-10 select-none">

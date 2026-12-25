@@ -88,11 +88,11 @@ export default function BestSellers() {
       {/* Drifting Ambient Orbs behind Best Seller Glass */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[54rem] h-[26rem] rounded-full bg-bestseller-glow blur-[125px] orb-drift-a"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[54rem] h-[26rem] rounded-full bg-bestseller-glow opacity-80 orb-drift-a"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-1/4 w-[28rem] h-[22rem] bg-heading/10 rounded-full blur-[120px] orb-drift-b"
+        className="pointer-events-none absolute bottom-0 left-1/4 w-[28rem] h-[22rem] bg-hero-orb-champagne opacity-55 rounded-full orb-drift-b"
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">

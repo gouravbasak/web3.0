@@ -96,10 +96,10 @@ export default function BuyNowButton({
       disabled={outOfStock}
       size="lg"
       variant="outline"
-      className={`w-full font-semibold text-sm${
+      className={`w-full font-semibold text-sm cursor-pointer ${
           outOfStock
             ? "bg-muted text-muted-foreground cursor-not-allowed"
-            : "hover:bg-accent"
+            : "hover:bg-accent hover:text-on-accent"
         }
         ${className}
       `}

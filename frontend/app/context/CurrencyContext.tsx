@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useState } from "react";
+import React, { createContext, useContext, useState, useCallback, useMemo } from "react";
 
 type CurrencyConfig = {
   code: string;
@@ -35,7 +35,7 @@ export function CurrencyProvider({ children }: { children: React.ReactNode }) {
   // Default to INR without transmitting visitor IP to third-party geolocation APIs
   const [currency] = useState<CurrencyConfig>(DEFAULT_RATES.INR);
 
-  const formatPrice = (amountInINR?: number) => {
+  const formatPrice = useCallback((amountInINR?: number) => {
     const val = Number(amountInINR || 0);
     const converted = val * currency.rate;
     try {
@@ -45,10 +45,15 @@ export function CurrencyProvider({ children }: { children: React.ReactNode }) {
     } catch {
       return `₹${val.toLocaleString("en-IN")}`;
     }
-  };
+  }, [currency]);
+
+  const contextValue = useMemo(
+    () => ({ currency, formatPrice, loading: false }),
+    [currency, formatPrice]
+  );
 
   return (
-    <CurrencyContext.Provider value={{ currency, formatPrice, loading: false }}>
+    <CurrencyContext.Provider value={contextValue}>
       {children}
     </CurrencyContext.Provider>
   );

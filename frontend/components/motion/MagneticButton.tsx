@@ -12,14 +12,14 @@ type MagneticButtonProps = {
 export default function MagneticButton({
   children,
   className = "",
-  strength = 0.22,
+  strength = 0.08,
 }: MagneticButtonProps) {
   const ref = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
   const [canHover, setCanHover] = useState(false);
 
-  const x = useSpring(0, { stiffness: 260, damping: 20, mass: 0.4 });
-  const y = useSpring(0, { stiffness: 260, damping: 20, mass: 0.4 });
+  const x = useSpring(0, { stiffness: 360, damping: 28, mass: 0.3 });
+  const y = useSpring(0, { stiffness: 360, damping: 28, mass: 0.3 });
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -41,11 +41,18 @@ export default function MagneticButton({
     y.set(0);
   };
 
+  // Snap hitbox to origin immediately on press so clicks always land on the first tap
+  const handlePointerDown = () => {
+    x.set(0);
+    y.set(0);
+  };
+
   return (
     <motion.div
       ref={ref}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
+      onPointerDown={handlePointerDown}
       style={shouldReduceMotion ? undefined : { x, y }}
       className={`inline-flex ${className}`}
     >

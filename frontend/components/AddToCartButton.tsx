@@ -88,7 +88,7 @@ export default function AddToCartButton({
       disabled={loading || outOfStock}
       size="lg"
       variant="outline"
-      className={`w-full font-semibold text-sm text-heading hover:text-heading${
+      className={`w-full font-semibold text-sm text-heading hover:text-heading cursor-pointer ${
           outOfStock
             ? "bg-surface-glass-strong text-text cursor-not-allowed"
             : "bg-bg-deep/75 text-heading hover:bg-bg-deep/80"

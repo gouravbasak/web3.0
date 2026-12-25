@@ -7,6 +7,9 @@ import React, {
   useState,
   ReactNode,
   useEffect,
+  useCallback,
+  useMemo,
+  useRef,
 } from "react";
 
 type CartItem = {
@@ -34,20 +37,26 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [cart, setCart] = useState<CartItem[]>([]);
+  const hydratedRef = useRef(false);
 
   /* ================= LOAD FROM STORAGE ================= */
   useEffect(() => {
     try {
       const stored = localStorage.getItem("cart");
       if (stored) {
-        setCart(JSON.parse(stored));
+        const parsed = JSON.parse(stored);
+        if (Array.isArray(parsed)) setCart(parsed);
       }
     } catch {}
+    hydratedRef.current = true;
   }, []);
 
-  /* ================= SAVE TO STORAGE ================= */
+  /* ================= SAVE TO STORAGE (skip pre-hydration empty write) ================= */
   useEffect(() => {
-    localStorage.setItem("cart", JSON.stringify(cart));
+    if (!hydratedRef.current) return;
+    try {
+      localStorage.setItem("cart", JSON.stringify(cart));
+    } catch {}
   }, [cart]);
 
   // Helper function to generate a unique key for cart items
@@ -80,44 +89,44 @@ export function CartProvider({ children }: { children: ReactNode }) {
   };
 
   /* ---------- ADD ---------- */
-  const addToCart = (item: CartItem) => {
-    // Create a display string for the variant if not provided
-    if (!item.variantDisplay && item.selectedOptions && Object.keys(item.selectedOptions).length > 0) {
-      item.variantDisplay = Object.values(item.selectedOptions).join(" / ");
+  const addToCart = useCallback((item: CartItem) => {
+    const nextItem: CartItem = { ...item };
+    if (!nextItem.variantDisplay && nextItem.selectedOptions && Object.keys(nextItem.selectedOptions).length > 0) {
+      nextItem.variantDisplay = Object.values(nextItem.selectedOptions).join(" / ");
     }
 
     setCart((prev) => {
       const exists = findMatchingItem(
         prev,
-        item.productId,
-        item.size,
-        item.selectedOptions
+        nextItem.productId,
+        nextItem.size,
+        nextItem.selectedOptions
       );
 
       if (exists) {
         return prev.map((p) => {
-          if (p.productId !== item.productId) return p;
+          if (p.productId !== nextItem.productId) return p;
 
-          const itemHasOptions = item.selectedOptions && Object.keys(item.selectedOptions).length > 0;
+          const itemHasOptions = nextItem.selectedOptions && Object.keys(nextItem.selectedOptions).length > 0;
           const pHasOptions = p.selectedOptions && Object.keys(p.selectedOptions).length > 0;
 
           let matches = false;
           if (itemHasOptions || pHasOptions) {
-            matches = JSON.stringify(p.selectedOptions || {}) === JSON.stringify(item.selectedOptions || {});
+            matches = JSON.stringify(p.selectedOptions || {}) === JSON.stringify(nextItem.selectedOptions || {});
           } else {
-            matches = (p.size || "") === (item.size || "");
+            matches = (p.size || "") === (nextItem.size || "");
           }
 
-          return matches ? { ...p, qty: p.qty + item.qty } : p;
+          return matches ? { ...p, qty: p.qty + nextItem.qty } : p;
         });
       }
 
-      return [...prev, item];
+      return [...prev, nextItem];
     });
-  };
+  }, []);
 
   /* ---------- UPDATE QTY ---------- */
-  const updateQty = (
+  const updateQty = useCallback((
     productId: string,
     qty: number,
     size?: string,
@@ -147,10 +156,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
             return matches ? { ...item, qty } : item;
           })
     );
-  };
+  }, []);
 
   /* ---------- REMOVE ---------- */
-  const removeItem = (
+  const removeItem = useCallback((
     productId: string,
     size?: string,
     selectedOptions?: Record<string, string>
@@ -166,27 +175,35 @@ export function CartProvider({ children }: { children: ReactNode }) {
         return (item.size || "") !== (size || "");
       })
     );
-  };
+  }, []);
 
   /* ---------- CLEAR ---------- */
-  const clearCart = () => {
+  const clearCart = useCallback(() => {
     setCart([]);
-    localStorage.removeItem("cart");
-  };
+    try {
+      localStorage.removeItem("cart");
+    } catch {}
+  }, []);
 
-  const cartCount = cart.reduce((sum, i) => sum + i.qty, 0);
+  const cartCount = useMemo(
+    () => cart.reduce((sum, i) => sum + i.qty, 0),
+    [cart]
+  );
+
+  const contextValue = useMemo(
+    () => ({
+      cart,
+      cartCount,
+      addToCart,
+      updateQty,
+      removeItem,
+      clearCart,
+    }),
+    [cart, cartCount, addToCart, updateQty, removeItem, clearCart]
+  );
 
   return (
-    <CartContext.Provider
-      value={{
-        cart,
-        cartCount,
-        addToCart,
-        updateQty,
-        removeItem,
-        clearCart,
-      }}
-    >
+    <CartContext.Provider value={contextValue}>
       {children}
     </CartContext.Provider>
   );

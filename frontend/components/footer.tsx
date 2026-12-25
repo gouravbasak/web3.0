@@ -9,7 +9,7 @@ export default function Footer() {
       {/* Subtle Ambient Amber Glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[50rem] h-48 bg-accent/14 rounded-full blur-[110px]"
+        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[50rem] h-48 bg-bestseller-glow opacity-60 rounded-full"
       />
 
       {/* ================= MAIN FOOTER CONTENT ================= */}
