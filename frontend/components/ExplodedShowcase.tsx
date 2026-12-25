@@ -11,6 +11,7 @@ import { useCurrency } from "@/app/context/CurrencyContext";
 import { WARM_BLUR_DATA_URL } from "@/components/motion/blurPlaceholder";
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 /* ============================================================================
  * FRAME SEQUENCE CONFIGURATION
@@ -212,20 +213,26 @@ export default function ExplodedShowcase({
     };
   }, [reducedMotion]);
 
-  // GSAP ScrollTrigger + lerped rAF render loop
+  // GSAP ScrollTrigger + viewport-gated, frame-rate-independent rAF render loop
   useEffect(() => {
     if (reducedMotion || typeof window === "undefined") return;
     const runway = runwayRef.current;
     if (!runway) return;
+
+    let isVisible = true;
+    let isCompact = window.innerWidth < 768;
+    const onResize = () => {
+      isCompact = window.innerWidth < 768;
+    };
+    window.addEventListener("resize", onResize, { passive: true });
 
     const trigger = ScrollTrigger.create({
       trigger: runway,
       start: "top top",
       end: "bottom bottom",
       scrub: 0,
-      invalidateOnRefresh: true,
       onUpdate: (self) => {
-        targetProgressRef.current = self.progress;
+        targetProgressRef.current = clamp01(self.progress);
       },
     });
 
@@ -292,13 +299,10 @@ export default function ExplodedShowcase({
     };
 
     let rafId = 0;
-    const tick = () => {
-      const target = targetProgressRef.current;
-      const current = currentProgressRef.current;
-      const next = current + (target - current) * 0.12;
-      const p = Math.abs(target - next) < 0.0004 ? target : next;
-      currentProgressRef.current = p;
+    let lastTime = performance.now();
+    let lastRenderedP = -1;
 
+    const render = (p: number) => {
       // Bottom amber progress line
       if (progressBarRef.current) {
         progressBarRef.current.style.transform = `scaleX(${p.toFixed(4)})`;
@@ -306,21 +310,22 @@ export default function ExplodedShowcase({
 
       const explode = explodeFactor(p);
       const tilt = tiltAngleDeg(p);
-      const isCompact = window.innerWidth < 768;
-      const spread = isCompact ? 54 : 84;
+      const spread = isCompact ? 50 : 84;
 
       // Canvas sequence update when frames are available
       if (useCanvasMode && framesReady) {
         drawCanvasFrame(p);
       }
 
-      // 4-layer GSAP cutaway update
+      // 4-layer GSAP cutaway update (no rotateZ wobble on mobile to prevent shimmering)
       if (stackRef.current) {
-        const rotateX = 10 + tilt * 0.65; // max ~24deg
-        const rotateZ = Math.sin(p * Math.PI) * -5;
-        stackRef.current.style.transform = `perspective(1200px) rotateX(${rotateX.toFixed(
-          2
-        )}deg) rotateZ(${rotateZ.toFixed(2)}deg)`;
+        const rotateX = isCompact ? 8 + tilt * 0.45 : 10 + tilt * 0.65;
+        const rotateZ = isCompact ? 0 : Math.sin(p * Math.PI) * -5;
+        stackRef.current.style.transform = isCompact
+          ? `perspective(1200px) rotateX(${rotateX.toFixed(2)}deg)`
+          : `perspective(1200px) rotateX(${rotateX.toFixed(
+              2
+            )}deg) rotateZ(${rotateZ.toFixed(2)}deg)`;
       }
       if (layerShellRef.current) {
         const y = -explode * spread * 1.48;
@@ -404,14 +409,55 @@ export default function ExplodedShowcase({
       if (posterWrapRef.current && useCanvasMode && framesReady) {
         posterWrapRef.current.style.opacity = "0";
       }
-
-      rafId = requestAnimationFrame(tick);
     };
 
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+      lastTime = now;
+
+      const target = targetProgressRef.current;
+      const current = currentProgressRef.current;
+      // Frame-rate-independent smoothing: direct-tight on mobile touch, silky on desktop
+      const alpha = isCompact ? 1 : 1 - Math.exp(-9.5 * dt);
+      const next = current + (target - current) * alpha;
+      const p = Math.abs(target - next) < 0.0004 ? target : next;
+      currentProgressRef.current = p;
+
+      if (Math.abs(p - lastRenderedP) >= 0.0004) {
+        lastRenderedP = p;
+        render(p);
+      }
+
+      if (isVisible) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
+      }
+    };
+
+    // Draw initial frame immediately
+    render(currentProgressRef.current);
+    lastRenderedP = currentProgressRef.current;
+
+    const visibilityObserver = new IntersectionObserver(
+      (entries) => {
+        const nextVisible = entries.some((e) => e.isIntersecting);
+        isVisible = nextVisible;
+        if (nextVisible && !rafId) {
+          lastTime = performance.now();
+          rafId = requestAnimationFrame(tick);
+        }
+      },
+      { rootMargin: "200px 0px" }
+    );
+    visibilityObserver.observe(runway);
     rafId = requestAnimationFrame(tick);
 
     return () => {
-      cancelAnimationFrame(rafId);
+      isVisible = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      visibilityObserver.disconnect();
+      window.removeEventListener("resize", onResize);
       trigger.kill();
     };
   }, [reducedMotion, useCanvasMode, framesReady]);
@@ -524,11 +570,11 @@ export default function ExplodedShowcase({
     >
       {/* STICKY 100SVH STAGE */}
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden flex flex-col items-center justify-center px-4 sm:px-6 lg:px-12 pb-20 md:pb-0">
-        {/* Ambient radial amber glow behind product */}
+        {/* Ambient radial amber glow behind product (soft radial on mobile, extra blur on md+) */}
         <div
           ref={stageHaloRef}
           aria-hidden="true"
-          className="pointer-events-none absolute w-[22rem] h-[22rem] sm:w-[34rem] sm:h-[34rem] rounded-full bg-showcase-halo blur-[90px] sm:blur-[120px] opacity-60 will-change-transform"
+          className="pointer-events-none absolute w-[22rem] h-[22rem] sm:w-[34rem] sm:h-[34rem] rounded-full bg-showcase-halo md:blur-[120px] opacity-60 will-change-transform"
         />
 
         {/* Subtle corner watermark label */}
@@ -582,21 +628,21 @@ export default function ExplodedShowcase({
               className="relative w-full h-full flex items-center justify-center will-change-transform"
               style={{ transform: "perspective(1200px) rotateX(10deg)" }}
             >
-              {/* INTERLAYER AMBER GLOWS */}
+              {/* INTERLAYER AMBER GLOWS (pre-feathered radial gradients; Gaussian blur desktop-only to avoid mobile GPU stall) */}
               <div
                 ref={interlayerGlow1Ref}
                 aria-hidden="true"
-                className="pointer-events-none absolute w-[88%] h-14 rounded-full bg-showcase-glow-1 blur-xl opacity-0"
+                className="pointer-events-none absolute w-[88%] h-14 rounded-full bg-showcase-glow-1 md:blur-xl opacity-0"
               />
               <div
                 ref={interlayerGlow2Ref}
                 aria-hidden="true"
-                className="pointer-events-none absolute w-[92%] h-16 rounded-full bg-showcase-glow-2 blur-xl opacity-0"
+                className="pointer-events-none absolute w-[92%] h-16 rounded-full bg-showcase-glow-2 md:blur-xl opacity-0"
               />
               <div
                 ref={interlayerGlow3Ref}
                 aria-hidden="true"
-                className="pointer-events-none absolute w-[86%] h-14 rounded-full bg-showcase-glow-3 blur-xl opacity-0"
+                className="pointer-events-none absolute w-[86%] h-14 rounded-full bg-showcase-glow-3 md:blur-xl opacity-0"
               />
 
               {/* LAYER 4 (BOTTOM): BASE CHASSIS & PORTS */}
@@ -660,10 +706,10 @@ export default function ExplodedShowcase({
                 </svg>
               </div>
 
-              {/* LAYER 1 (TOP): FIRE-RETARDANT FROSTED OUTER SHELL */}
+              {/* LAYER 1 (TOP): FIRE-RETARDANT FROSTED OUTER SHELL (no backdrop-blur inside 3D-rotated stack on mobile) */}
               <div
                 ref={layerShellRef}
-                className="absolute w-[84%] sm:w-[88%] h-24 sm:h-28 rounded-[22px] overflow-hidden bg-surface-glass-subtle backdrop-blur-[18px] border border-border-highlight shadow-stage-shell flex items-center justify-center will-change-transform"
+                className="absolute w-[84%] sm:w-[88%] h-24 sm:h-28 rounded-[22px] overflow-hidden bg-surface/82 md:bg-surface-glass-subtle md:backdrop-blur-[18px] border border-border-highlight shadow-stage-shell flex items-center justify-center will-change-transform backface-hidden"
               >
                 <Image
                   src={posterSrc}
@@ -747,14 +793,14 @@ export default function ExplodedShowcase({
         </div>
 
         {/* ============================================================
-         * MOBILE LABELS (BELOW PRODUCT, NO LEADER LINES)
+         * MOBILE LABELS (BELOW PRODUCT, NO LEADER LINES, NO BACKDROP-BLUR STACKING)
          * ========================================================== */}
         <div className="md:hidden relative w-full max-w-sm h-24 mt-6 z-20">
           <div
             ref={mobileLabelShellRef}
             className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 will-change-transform"
           >
-            <div className="liquid-glass-card px-5 py-3.5 w-full text-center rounded-[18px]">
+            <div className="bg-surface-elevated border border-border shadow-pill px-5 py-3.5 w-full text-center rounded-[18px]">
               <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-heading/78 mb-0.5">
                 01 • Outer Shell
               </span>
@@ -768,7 +814,7 @@ export default function ExplodedShowcase({
             ref={mobileLabelChipRef}
             className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 will-change-transform"
           >
-            <div className="liquid-glass-card px-5 py-3.5 w-full text-center rounded-[18px]">
+            <div className="bg-surface-elevated border border-border shadow-pill px-5 py-3.5 w-full text-center rounded-[18px]">
               <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-heading/78 mb-0.5">
                 02 • Smart IC
               </span>
@@ -782,7 +828,7 @@ export default function ExplodedShowcase({
             ref={mobileLabelCoilRef}
             className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 will-change-transform"
           >
-            <div className="liquid-glass-card px-5 py-3.5 w-full text-center rounded-[18px]">
+            <div className="bg-surface-elevated border border-border shadow-pill px-5 py-3.5 w-full text-center rounded-[18px]">
               <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-heading/78 mb-0.5">
                 03 • Certified Core
               </span>
@@ -800,7 +846,7 @@ export default function ExplodedShowcase({
           ref={beatOutroRef}
           className="absolute bottom-24 md:bottom-14 inset-x-4 z-30 flex justify-center opacity-0 pointer-events-none will-change-transform"
         >
-          <div className="liquid-glass-card px-6 py-4 sm:px-8 sm:py-5 rounded-[20px] flex flex-wrap items-center justify-center gap-4 sm:gap-6 max-w-xl">
+          <div className="bg-surface-elevated border border-border shadow-pill md:bg-surface-glass md:backdrop-blur-[20px] px-6 py-4 sm:px-8 sm:py-5 rounded-[20px] flex flex-wrap items-center justify-center gap-4 sm:gap-6 max-w-xl">
             <div className="text-center sm:text-left">
               <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-heading/76">
                 Ready to Experience

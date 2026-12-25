@@ -7,6 +7,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 export default function SmoothScrollProvider({
   children,
@@ -19,10 +20,10 @@ export default function SmoothScrollProvider({
     if (reduced) return;
 
     const lenis = new Lenis({
-      duration: 1.08,
+      duration: 1.05,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      touchMultiplier: 1.5,
+      syncTouch: false,
     });
 
     // Keep GSAP ScrollTrigger synced with the single Lenis instance
@@ -32,7 +33,7 @@ export default function SmoothScrollProvider({
       lenis.raf(time * 1000);
     };
     gsap.ticker.add(raf);
-    gsap.ticker.lagSmoothing(0);
+    gsap.ticker.lagSmoothing(500, 33);
 
     return () => {
       gsap.ticker.remove(raf);
