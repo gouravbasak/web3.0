@@ -1,7 +1,9 @@
 import Landing from "@/components/Landing";
+import EditorialRibbon from "@/components/EditorialRibbon";
 import ExplodedShowcase from "@/components/ExplodedShowcase";
 import RecentlyAdded from "@/components/RecentlyAdded";
 import BestSellers from "../components/bestSellers";
+import ScrollProgressHairline from "@/components/motion/ScrollProgressHairline";
 import { getApiBaseUrl } from "@/lib/apiBase";
 
 const API = getApiBaseUrl();
@@ -54,8 +56,11 @@ export default async function HomePage() {
 
   return (
     <main className="w-full luxury-mocha-bg text-[#F7EFE3] font-sans overflow-x-clip">
-      {/* HERO SECTION */}
+      <ScrollProgressHairline />
+      {/* HERO + ASYMMETRIC BENTO COLLECTIONS + TRUST */}
       <Landing initialAds={ads} initialHasAdminSelected={hasAdminSelected} />
+      {/* KINETIC EDITORIAL RIBBON */}
+      <EditorialRibbon />
       {/* EXPLODED-VIEW ENGINEERING SHOWCASE */}
       <ExplodedShowcase product={ads[0] || null} />
       {/* OTHER SECTIONS */}
