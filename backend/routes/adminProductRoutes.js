@@ -6,6 +6,7 @@ const adminAuth = require("../middlewares/adminAuth");
 const router = express.Router();
 
 const ALLOWED_PRODUCT_FIELDS = [
+  "sku",
   "title",
   "description",
   "price",
@@ -13,13 +14,17 @@ const ALLOWED_PRODUCT_FIELDS = [
   "mrp",
   "brand",
   "category",
+  "countryOfOrigin",
+  "netQuantity",
+  "manufacturer",
+  "hsnCode",
   "images",
   "stock",
+  "soldCount",
   "status",
   "isFeatured",
   "variants",
   "variantPricing",
-  "specs",
 ];
 
 function sanitizeProductPayload(body) {

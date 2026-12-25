@@ -1,6 +1,13 @@
 const mongoose = require("mongoose");
 
 const productSchema = new mongoose.Schema({
+  sku: {
+    type: String,
+    trim: true,
+    unique: true,
+    sparse: true,
+  },
+
   title: {
     type: String,
     required: true,

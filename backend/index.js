@@ -19,6 +19,7 @@ const authRoutes = require("./routes/authRoutes");
 const adminAuthRoutes = require("./routes/adminAuth");
 const orderRoutes = require("./routes/orderRoutes");
 const adminProductRoutes = require("./routes/adminProductRoutes");
+const adminBulkProductRoutes = require("./routes/adminBulkProductRoutes");
 const adminStatsRoutes = require("./routes/adminStatsRoutes");
 const productRoutes = require("./routes/productRoutes"); // public + search
 const paymentRoutes = require("./routes/paymentRoutes"); // Razorpay
@@ -61,10 +62,15 @@ app.use(
 
 app.use(cookieParser());
 
-// Skip JSON parsing for Razorpay webhook so express.raw() receives exact untouched bytes
+// Skip JSON parsing for Razorpay webhook & bulk product upload (route has its own 5mb parser / multer)
 const jsonParser = express.json({ limit: "100kb" });
 app.use((req, res, next) => {
-  if (req.originalUrl === "/api/payments/webhook") return next();
+  if (
+    req.originalUrl === "/api/payments/webhook" ||
+    req.originalUrl.startsWith("/api/admin/products/bulk")
+  ) {
+    return next();
+  }
   return jsonParser(req, res, next);
 });
 
@@ -87,6 +93,9 @@ app.use("/api/orders", orderRoutes);
 
 // Public products (list + search)
 app.use("/api/products", productRoutes);
+
+// Admin bulk product upload (mounted BEFORE /api/admin/products so :id never catches /bulk)
+app.use("/api/admin/products/bulk", adminBulkProductRoutes);
 
 // Admin products
 app.use("/api/admin/products", adminProductRoutes);

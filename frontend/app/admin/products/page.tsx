@@ -183,8 +183,15 @@ export default function AdminProductsPage() {
           />
 
           <Link
+            href="/admin/products/bulk"
+            className="px-4 py-2 bg-admin-emerald-600 hover:bg-admin-emerald-700 text-admin-white rounded-md text-center transition whitespace-nowrap"
+          >
+            Bulk Upload
+          </Link>
+
+          <Link
             href="/admin/products/new"
-            className="px-4 py-2 bg-admin-blue-500 hover:bg-admin-blue-600 text-admin-white rounded-md text-center transition"
+            className="px-4 py-2 bg-admin-blue-500 hover:bg-admin-blue-600 text-admin-white rounded-md text-center transition whitespace-nowrap"
           >
             + Add Product
           </Link>
