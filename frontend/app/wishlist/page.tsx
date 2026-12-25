@@ -118,17 +118,17 @@ export default function WishlistPage() {
   return (
     <main className="min-h-screen pt-28 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       {/* HEADER */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 border-b border-legacy-slate-200 dark:border-legacy-zinc-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 border-b border-border">
         <div>
           <div className="flex items-center gap-3">
-            <h1 className="text-3xl sm:text-4xl font-black text-legacy-slate-900 dark:text-legacy-white tracking-tight">
+            <h1 className="text-3xl sm:text-4xl font-black text-heading tracking-tight">
               My Wishlist
             </h1>
-            <span className="px-3 py-1 text-xs font-bold rounded-full bg-legacy-red-500/10 text-legacy-red-500 border border-legacy-red-500/20">
+            <span className="px-3 py-1 text-xs font-bold rounded-full bg-error/10 text-error border border-error/45">
               {wishlist.length} {wishlist.length === 1 ? "item" : "items"}
             </span>
           </div>
-          <p className="mt-1.5 text-sm text-legacy-slate-500 dark:text-legacy-zinc-400">
+          <p className="mt-1.5 text-sm text-text-muted">
             Saved items synced across all your active sessions.
           </p>
         </div>
@@ -141,7 +141,7 @@ export default function WishlistPage() {
                 toast.success("Wishlist cleared");
               }
             }}
-            className="self-start sm:self-auto text-xs font-semibold text-legacy-slate-500 hover:text-legacy-red-500 dark:text-legacy-zinc-400 dark:hover:text-legacy-red-400 flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-legacy-slate-200 dark:border-legacy-zinc-800 hover:border-legacy-red-200 dark:hover:border-legacy-red-900/40 transition"
+            className="self-start sm:self-auto text-xs font-semibold text-text-muted hover:text-error flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-border hover:border-error/45 transition"
           >
             <Trash2 className="w-3.5 h-3.5" />
             Clear Wishlist
@@ -152,27 +152,27 @@ export default function WishlistPage() {
       {/* BODY */}
       {loading ? (
         <div className="py-24 flex flex-col items-center justify-center gap-4">
-          <div className="w-10 h-10 border-4 border-legacy-red-500/20 border-t-legacy-red-500 rounded-full animate-spin" />
-          <p className="text-sm font-medium text-legacy-slate-500 dark:text-legacy-zinc-400">
+          <div className="w-10 h-10 border-4 border-error/45 border-t-error/45 rounded-full animate-spin" />
+          <p className="text-sm font-medium text-text-muted">
             Loading your saved gear...
           </p>
         </div>
       ) : wishlist.length === 0 ? (
         <div className="py-24 text-center max-w-md mx-auto space-y-6">
-          <div className="w-20 h-20 mx-auto rounded-3xl bg-legacy-red-500/10 border border-legacy-red-500/20 flex items-center justify-center text-legacy-red-500">
+          <div className="w-20 h-20 mx-auto rounded-3xl bg-error/10 border border-error/45 flex items-center justify-center text-error">
             <Heart className="w-10 h-10" />
           </div>
           <div className="space-y-2">
-            <h2 className="text-2xl font-black text-legacy-slate-900 dark:text-legacy-white">
+            <h2 className="text-2xl font-black text-heading">
               Your wishlist is empty
             </h2>
-            <p className="text-sm text-legacy-slate-500 dark:text-legacy-zinc-400 leading-relaxed">
+            <p className="text-sm text-text-muted leading-relaxed">
               Explore our certified MagSafe power banks, fast charging cables, and pro audio gear. Tap the heart on any product to save it here.
             </p>
           </div>
           <Link
             href="/products"
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-legacy-slate-900 hover:bg-legacy-slate-800 dark:bg-legacy-white dark:hover:bg-legacy-slate-100 text-legacy-white dark:text-legacy-slate-900 text-sm font-bold shadow-lg transition-all hover:scale-105 active:scale-95"
+            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-bg-deep hover:bg-surface text-heading text-sm font-bold shadow-lg transition-all hover:scale-105 active:scale-95"
           >
             <span>Explore Products</span>
             <ArrowRight className="w-4 h-4" />
@@ -196,11 +196,11 @@ export default function WishlistPage() {
             return (
               <div
                 key={product._id}
-                className="group relative bg-legacy-white dark:bg-legacy-zinc-900 border border-legacy-slate-200/80 dark:border-legacy-zinc-800 rounded-3xl p-4 flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 overflow-hidden"
+                className="group relative bg-surface border border-border/80 rounded-3xl p-4 flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 overflow-hidden"
               >
                 <div>
                   {/* IMAGE */}
-                  <div className="relative w-full h-56 rounded-2xl overflow-hidden bg-legacy-slate-100 dark:bg-legacy-zinc-800/50 mb-3.5">
+                  <div className="relative w-full h-56 rounded-2xl overflow-hidden bg-surface-glass-tint mb-3.5">
                     <Link href={`/products/${product._id}`} className="block w-full h-full">
                       <img
                         src={image}
@@ -211,7 +211,7 @@ export default function WishlistPage() {
 
                     {/* DISCOUNT BADGE */}
                     {discountPercent && (
-                      <span className="absolute top-3 left-3 px-2 py-0.5 text-[10px] font-black uppercase rounded-md bg-legacy-red-600 text-legacy-white shadow-sm">
+                      <span className="absolute top-3 left-3 px-2 py-0.5 text-[10px] font-black uppercase rounded-md bg-badge text-on-accent shadow-sm">
                         {discountPercent}% OFF
                       </span>
                     )}
@@ -219,16 +219,16 @@ export default function WishlistPage() {
                     {/* REMOVE BUTTON */}
                     <button
                       onClick={() => toggleWishlist(product._id, product.title)}
-                      className="absolute top-3 right-3 p-2 rounded-full bg-legacy-white/90 dark:bg-legacy-zinc-900/90 backdrop-blur-md border border-legacy-slate-200/60 dark:border-legacy-zinc-700/60 text-legacy-red-500 hover:bg-legacy-red-50 dark:hover:bg-legacy-red-950/40 transition shadow-sm"
+                      className="absolute top-3 right-3 p-2 rounded-full bg-surface/90 backdrop-blur-md border border-border/60 text-error hover:bg-error/15 transition shadow-sm"
                       title="Remove from wishlist"
                       aria-label="Remove from wishlist"
                     >
-                      <Heart className="w-4 h-4 fill-legacy-red-500 text-legacy-red-500" />
+                      <Heart className="w-4 h-4 fill-accent text-error" />
                     </button>
 
                     {isOutOfStock && (
-                      <div className="absolute inset-0 bg-legacy-black/60 backdrop-blur-[2px] flex items-center justify-center pointer-events-none">
-                        <span className="px-3 py-1 bg-legacy-red-600 text-legacy-white text-xs font-black uppercase tracking-wider rounded-full shadow-lg">
+                      <div className="absolute inset-0 bg-bg-deep/60 backdrop-blur-[2px] flex items-center justify-center pointer-events-none">
+                        <span className="px-3 py-1 bg-badge text-on-accent text-xs font-black uppercase tracking-wider rounded-full shadow-lg">
                           Out of Stock
                         </span>
                       </div>
@@ -238,12 +238,12 @@ export default function WishlistPage() {
                   {/* INFO */}
                   <div className="space-y-1">
                     {product.brand && (
-                      <span className="text-[11px] font-bold tracking-wider uppercase text-legacy-slate-400 dark:text-legacy-zinc-500">
+                      <span className="text-[11px] font-bold tracking-wider uppercase text-text-muted">
                         {product.brand}
                       </span>
                     )}
                     <Link href={`/products/${product._id}`}>
-                      <h3 className="text-sm font-bold text-legacy-slate-900 dark:text-legacy-white line-clamp-2 hover:text-legacy-red-500 dark:hover:text-legacy-red-400 transition">
+                      <h3 className="text-sm font-bold text-heading line-clamp-2 hover:text-error transition">
                         {product.title}
                       </h3>
                     </Link>
@@ -251,13 +251,13 @@ export default function WishlistPage() {
                 </div>
 
                 {/* BOTTOM ACTIONS */}
-                <div className="pt-4 mt-3 border-t border-legacy-slate-100 dark:border-legacy-zinc-800/80 space-y-3">
+                <div className="pt-4 mt-3 border-t border-border-subtle space-y-3">
                   <div className="flex items-baseline gap-2">
-                    <span className="text-lg font-black text-legacy-slate-900 dark:text-legacy-white">
+                    <span className="text-lg font-black text-heading">
                       {formatPrice(product.price)}
                     </span>
                     {product.mrp && product.mrp > product.price && (
-                      <span className="text-xs text-legacy-slate-400 dark:text-legacy-zinc-500 line-through">
+                      <span className="text-xs text-text-muted line-through">
                         {formatPrice(product.mrp)}
                       </span>
                     )}
@@ -268,8 +268,8 @@ export default function WishlistPage() {
                     disabled={isOutOfStock}
                     className={`w-full py-2.5 px-4 rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow-sm transition ${
                       isOutOfStock
-                        ? "bg-legacy-slate-100 dark:bg-legacy-zinc-800 text-legacy-slate-400 dark:text-legacy-zinc-500 cursor-not-allowed"
-                        : "bg-legacy-slate-900 dark:bg-legacy-white text-legacy-white dark:text-legacy-slate-900 hover:bg-legacy-slate-800 dark:hover:bg-legacy-slate-100"
+                        ? "bg-surface-glass-tint text-text-muted cursor-not-allowed"
+                        : "bg-bg-deep text-heading hover:bg-surface"
                     }`}
                   >
                     <ShoppingCart className="w-3.5 h-3.5" />

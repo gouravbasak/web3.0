@@ -40,18 +40,14 @@ export default function ProductCard({ product }: any) {
     <div
       className="
         group relative
-        border border-legacy-gray-200/80 dark:border-legacy-zinc-800/80
-        rounded-2xl
-        bg-legacy-white dark:bg-legacy-zinc-900/90
-        shadow-sm hover:shadow-xl
-        transition-all duration-300 hover:-translate-y-1
+        liquid-glass-card
+        hover:-translate-y-1.5
         p-4 flex flex-col justify-between
-        overflow-hidden
       "
     >
       {/* TOP IMAGE & OVERLAY BADGES */}
       <div>
-        <div className="relative w-full h-60 rounded-xl overflow-hidden bg-legacy-gray-100 dark:bg-legacy-zinc-800/50 mb-3">
+        <div className="relative w-full h-60 rounded-xl overflow-hidden bg-surface-glass-tint mb-3">
           <Link href={`/products/${product._id}`} className="block w-full h-full relative overflow-hidden">
             <img
               src={primaryImage}
@@ -72,17 +68,17 @@ export default function ProductCard({ product }: any) {
           {/* BADGES OVERLAY */}
           <div className="absolute top-2.5 left-2.5 flex flex-col gap-1.5 z-10 pointer-events-none">
             {discountPercent && (
-              <span className="px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase rounded-md bg-legacy-red-600 text-legacy-white shadow-sm">
+              <span className="px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase rounded-md bg-badge text-on-accent shadow-sm">
                 {discountPercent}% OFF
               </span>
             )}
             {product.soldCount > 10 && (
-              <span className="px-2 py-0.5 text-[10px] font-semibold tracking-wider rounded-md bg-legacy-amber-500/90 text-legacy-white flex items-center gap-1 backdrop-blur-md shadow-sm">
+              <span className="px-2 py-0.5 text-[10px] font-semibold tracking-wider rounded-md bg-accent/90 text-on-accent flex items-center gap-1 backdrop-blur-md shadow-sm">
                 <BadgeCheck className="h-3 w-3" /> Best Seller
               </span>
             )}
             {isNewLaunch(product.createdAt) && (
-              <span className="px-2 py-0.5 text-[10px] font-semibold tracking-wider rounded-md bg-legacy-emerald-600/90 text-legacy-white flex items-center gap-1 backdrop-blur-md shadow-sm">
+              <span className="px-2 py-0.5 text-[10px] font-semibold tracking-wider rounded-md bg-accent/90 text-on-accent flex items-center gap-1 backdrop-blur-md shadow-sm">
                 <Sparkles className="h-3 w-3" /> New
               </span>
             )}
@@ -95,20 +91,20 @@ export default function ProductCard({ product }: any) {
               e.stopPropagation();
               toggleWishlist(product._id, product.title);
             }}
-            className="absolute top-2.5 right-2.5 p-2 rounded-full bg-legacy-white/80 dark:bg-legacy-zinc-900/80 backdrop-blur-md border border-legacy-gray-200/50 dark:border-legacy-zinc-700/50 text-legacy-gray-700 dark:text-legacy-zinc-300 hover:text-legacy-red-500 dark:hover:text-legacy-red-500 transition shadow-sm z-10"
+            className="absolute top-2.5 right-2.5 p-2 rounded-full bg-surface/80 backdrop-blur-md border border-border/50 text-text hover:text-error transition shadow-sm z-10"
             aria-label="Add to wishlist"
           >
             <Heart
               className={`h-4 w-4 transition-colors ${
-                isWishlisted ? "fill-legacy-red-500 text-legacy-red-500" : ""
+                isWishlisted ? "fill-accent text-error" : ""
               }`}
             />
           </button>
 
           {/* STOCK OVERLAY IF OUT OF STOCK */}
           {outOfStock && (
-            <div className="absolute inset-0 bg-legacy-black/60 backdrop-blur-[2px] flex items-center justify-center pointer-events-none">
-              <span className="px-3 py-1 bg-legacy-red-600 text-legacy-white text-xs font-bold uppercase tracking-wider rounded-full shadow-lg">
+            <div className="absolute inset-0 bg-bg-deep/60 backdrop-blur-[2px] flex items-center justify-center pointer-events-none">
+              <span className="px-3 py-1 bg-badge text-on-accent text-xs font-bold uppercase tracking-wider rounded-full shadow-lg">
                 Out of Stock
               </span>
             </div>
@@ -116,31 +112,31 @@ export default function ProductCard({ product }: any) {
         </div>
 
         {/* BRAND & CATEGORY */}
-        <div className="flex items-center justify-between text-xs text-legacy-gray-500 dark:text-legacy-zinc-400 mb-1">
-          <span className="font-semibold uppercase tracking-wider text-legacy-emerald-600 dark:text-legacy-emerald-400">
+        <div className="flex items-center justify-between text-xs text-text-muted mb-1">
+          <span className="font-semibold uppercase tracking-wider text-accent">
             {product.brand || "Brand"}
           </span>
           <span className="capitalize">{product.category || "General"}</span>
         </div>
 
         {/* TITLE */}
-        <Link href={`/products/${product._id}`} className="group-hover:text-legacy-emerald-600 dark:group-hover:text-legacy-emerald-400 transition">
-          <h2 className="font-semibold text-legacy-gray-900 dark:text-legacy-zinc-100 text-base line-clamp-1 mb-1">
+        <Link href={`/products/${product._id}`} className="group-hover:text-accent transition">
+          <h2 className="font-semibold text-heading text-base line-clamp-1 mb-1">
             {product.title}
           </h2>
         </Link>
 
         {/* RATING */}
         {product.averageRating > 0 && (
-          <div className="flex items-center gap-1 mb-2 text-xs text-legacy-amber-500 font-medium">
+          <div className="flex items-center gap-1 mb-2 text-xs text-accent font-medium">
             <div className="flex items-center">
-              <Star className="h-3.5 w-3.5 fill-legacy-amber-400 text-legacy-amber-400" />
-              <span className="ml-1 text-legacy-gray-900 dark:text-legacy-zinc-200 font-bold">
+              <Star className="h-3.5 w-3.5 fill-accent text-accent" />
+              <span className="ml-1 text-heading font-bold">
                 {product.averageRating.toFixed(1)}
               </span>
             </div>
             {product.reviewCount > 0 && (
-              <span className="text-legacy-gray-400 dark:text-legacy-zinc-500">
+              <span className="text-text-muted">
                 ({product.reviewCount})
               </span>
             )}
@@ -148,29 +144,29 @@ export default function ProductCard({ product }: any) {
         )}
 
         {/* DESCRIPTION */}
-        <p className="text-xs text-legacy-gray-600 dark:text-legacy-zinc-400 line-clamp-2 mb-3 min-h-[2rem]">
+        <p className="text-xs text-text line-clamp-2 mb-3 min-h-[2rem]">
           {product.description}
         </p>
       </div>
 
       {/* BOTTOM PRICE & CART BUTTON */}
-      <div className="pt-2 border-t border-legacy-gray-100 dark:border-legacy-zinc-800/80">
+      <div className="pt-2 border-t border-border-subtle">
         <div className="flex items-baseline gap-2 mb-1">
-          <span className="text-xl font-extrabold text-legacy-gray-900 dark:text-legacy-white">
+          <span className="text-xl font-extrabold text-heading">
             {formatPrice(product.price)}
           </span>
           {product.mrp && product.mrp > product.price && (
-            <span className="text-xs text-legacy-gray-400 line-through">
+            <span className="text-xs text-text-muted line-through">
               {formatPrice(product.mrp)}
             </span>
           )}
           {isLowStock && (
-            <span className="ml-auto text-[10px] font-semibold text-legacy-amber-600 dark:text-legacy-amber-400 bg-legacy-amber-50 dark:bg-legacy-amber-950/40 px-1.5 py-0.5 rounded border border-legacy-amber-200 dark:border-legacy-amber-800">
+            <span className="ml-auto text-[10px] font-semibold text-accent bg-accent/15 px-1.5 py-0.5 rounded border border-accent/45">
               Only {product.stock} left
             </span>
           )}
         </div>
-        <div className="text-[10px] text-legacy-slate-500 dark:text-legacy-zinc-400 font-medium mb-2.5">
+        <div className="text-[10px] text-text-muted font-medium mb-2.5">
           (Incl. of all taxes)
         </div>
 

@@ -81,8 +81,8 @@ export default function ProductReviewsCarousel({
             key={index}
             className={`w-3 h-3 ${
               index < rating
-                ? "fill-legacy-amber-400 text-legacy-amber-400"
-                : "fill-legacy-slate-200 dark:fill-legacy-zinc-700 text-legacy-slate-200 dark:text-legacy-zinc-700"
+                ? "fill-accent text-accent"
+                : "fill-heading text-text"
             }`}
           />
         ))}
@@ -124,21 +124,21 @@ export default function ProductReviewsCarousel({
   return (
     <div className="space-y-3">
       {/* REVIEWS COMPACT HEADER */}
-      <div className="flex items-center justify-between border-b border-legacy-slate-100 dark:border-legacy-zinc-800 pb-2">
+      <div className="flex items-center justify-between border-b border-border-subtle pb-2">
         <div className="flex items-center gap-2">
-          <MessageSquare className="h-4 w-4 text-legacy-emerald-500" />
-          <h3 className="text-sm font-extrabold text-legacy-slate-900 dark:text-legacy-white">Customer Reviews</h3>
-          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-legacy-slate-100 dark:bg-legacy-zinc-800 text-legacy-slate-500">
+          <MessageSquare className="h-4 w-4 text-accent" />
+          <h3 className="text-sm font-extrabold text-heading">Customer Reviews</h3>
+          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-surface-glass-tint text-text-muted">
             {reviews.length}
           </span>
         </div>
 
         <div className="flex items-center gap-2 text-xs">
-          <div className="flex items-center gap-1 font-extrabold text-legacy-slate-900 dark:text-legacy-white">
-            <Star className="h-3.5 w-3.5 fill-legacy-amber-400 text-legacy-amber-400" />
+          <div className="flex items-center gap-1 font-extrabold text-heading">
+            <Star className="h-3.5 w-3.5 fill-accent text-accent" />
             <span>{averageRating}</span>
           </div>
-          <span className="text-[11px] text-legacy-slate-400">/ 5.0</span>
+          <span className="text-[11px] text-text-muted">/ 5.0</span>
         </div>
       </div>
 
@@ -150,26 +150,26 @@ export default function ProductReviewsCarousel({
               key={review._id}
               className="pl-2 basis-full sm:basis-1/2"
             >
-              <div className="p-3 bg-legacy-slate-50 dark:bg-legacy-zinc-800/40 border border-legacy-slate-200/60 dark:border-legacy-zinc-800 rounded-xl space-y-1.5">
+              <div className="p-3 bg-surface-glass border border-border/60 rounded-xl space-y-1.5">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Avatar className="h-6 w-6">
-                      <AvatarFallback className="bg-legacy-emerald-100 dark:bg-legacy-emerald-950 text-legacy-emerald-600 dark:text-legacy-emerald-300 font-bold text-[10px]">
+                      <AvatarFallback className="bg-accent/15 text-accent font-bold text-[10px]">
                         {getInitials(review.userId?.name || "User")}
                       </AvatarFallback>
                     </Avatar>
-                    <span className="font-bold text-xs text-legacy-slate-900 dark:text-legacy-white truncate max-w-[120px]">
+                    <span className="font-bold text-xs text-heading truncate max-w-[120px]">
                       {review.userId?.name || "Customer"}
                     </span>
                   </div>
 
                   <div className="flex items-center gap-1">
                     {renderStars(review.rating)}
-                    <span className="text-[10px] font-bold text-legacy-slate-500 dark:text-legacy-slate-400 ml-1">{formatDate(review.createdAt)}</span>
+                    <span className="text-[10px] font-bold text-text-muted ml-1">{formatDate(review.createdAt)}</span>
                   </div>
                 </div>
 
-                <p className="text-[11px] text-legacy-slate-600 dark:text-legacy-slate-300 leading-snug line-clamp-2 italic">
+                <p className="text-[11px] text-text leading-snug line-clamp-2 italic">
                   "{review.comment}"
                 </p>
               </div>

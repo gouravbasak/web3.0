@@ -102,18 +102,18 @@ export default function RecentlyViewedCarousel({
   }
 
   return (
-    <section className="pt-8 pb-4 border-t border-legacy-slate-200 dark:border-legacy-zinc-800">
+    <section className="pt-8 pb-4 border-t border-border">
       {/* SECTION HEADER */}
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-2.5">
-          <div className="p-2 rounded-xl bg-legacy-indigo-500/10 dark:bg-legacy-indigo-500/20 text-legacy-indigo-600 dark:text-legacy-indigo-400">
+          <div className="p-2 rounded-xl bg-accent/10 text-accent">
             <Clock className="w-4 h-4" />
           </div>
           <div>
-            <h2 className="text-xl font-extrabold text-legacy-slate-900 dark:text-legacy-white tracking-tight">
+            <h2 className="text-xl font-extrabold text-heading tracking-tight">
               Recently Viewed
             </h2>
-            <p className="text-xs text-legacy-slate-500 dark:text-legacy-zinc-400">
+            <p className="text-xs text-text-muted">
               Pick up right where you left off
             </p>
           </div>
@@ -122,7 +122,7 @@ export default function RecentlyViewedCarousel({
         <div className="flex items-center gap-2">
           <button
             onClick={clearHistory}
-            className="text-xs font-semibold text-legacy-slate-400 hover:text-legacy-red-500 dark:text-legacy-zinc-500 dark:hover:text-legacy-red-400 px-3 py-1.5 rounded-lg border border-transparent hover:border-legacy-slate-200 dark:hover:border-legacy-zinc-800 transition"
+            className="text-xs font-semibold text-text-muted hover:text-error px-3 py-1.5 rounded-lg border border-transparent hover:border-border transition"
             title="Clear recently viewed history"
           >
             Clear History
@@ -133,10 +133,10 @@ export default function RecentlyViewedCarousel({
             <button
               onClick={() => scroll("left")}
               disabled={!canScrollLeft}
-              className={`p-2 rounded-xl border border-legacy-slate-200 dark:border-legacy-zinc-800 transition ${
+              className={`p-2 rounded-xl border border-border transition${
                 canScrollLeft
-                  ? "bg-legacy-white dark:bg-legacy-zinc-800 text-legacy-slate-700 dark:text-legacy-zinc-300 hover:bg-legacy-slate-100 shadow-sm"
-                  : "opacity-40 cursor-not-allowed text-legacy-slate-400 dark:text-legacy-zinc-600"
+                  ? "bg-surface text-text hover:bg-surface-glass-tint shadow-sm"
+                  : "opacity-40 cursor-not-allowed text-text-muted"
               }`}
               aria-label="Scroll left"
             >
@@ -145,10 +145,10 @@ export default function RecentlyViewedCarousel({
             <button
               onClick={() => scroll("right")}
               disabled={!canScrollRight}
-              className={`p-2 rounded-xl border border-legacy-slate-200 dark:border-legacy-zinc-800 transition ${
+              className={`p-2 rounded-xl border border-border transition${
                 canScrollRight
-                  ? "bg-legacy-white dark:bg-legacy-zinc-800 text-legacy-slate-700 dark:text-legacy-zinc-300 hover:bg-legacy-slate-100 shadow-sm"
-                  : "opacity-40 cursor-not-allowed text-legacy-slate-400 dark:text-legacy-zinc-600"
+                  ? "bg-surface text-text hover:bg-surface-glass-tint shadow-sm"
+                  : "opacity-40 cursor-not-allowed text-text-muted"
               }`}
               aria-label="Scroll right"
             >
@@ -176,11 +176,11 @@ export default function RecentlyViewedCarousel({
           return (
             <div
               key={item._id}
-              className="min-w-[220px] max-w-[240px] shrink-0 snap-start group relative bg-legacy-white dark:bg-legacy-zinc-900 border border-legacy-slate-200/80 dark:border-legacy-zinc-800/80 rounded-2xl p-3 flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+              className="min-w-[220px] max-w-[240px] shrink-0 snap-start group relative bg-surface border border-border/80 rounded-2xl p-3 flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
             >
               <div>
                 {/* THUMBNAIL */}
-                <div className="relative w-full h-44 rounded-xl overflow-hidden bg-legacy-slate-100 dark:bg-legacy-zinc-800/40 mb-2.5">
+                <div className="relative w-full h-44 rounded-xl overflow-hidden bg-surface-glass-tint mb-2.5">
                   <Link href={`/products/${item._id}`} className="block w-full h-full">
                     <img
                       src={image}
@@ -191,7 +191,7 @@ export default function RecentlyViewedCarousel({
 
                   {/* DISCOUNT BADGE */}
                   {discountPercent && (
-                    <span className="absolute top-2 left-2 px-2 py-0.5 text-[9px] font-black uppercase rounded-md bg-legacy-red-600 text-legacy-white shadow-sm">
+                    <span className="absolute top-2 left-2 px-2 py-0.5 text-[9px] font-black uppercase rounded-md bg-badge text-on-accent shadow-sm">
                       {discountPercent}% OFF
                     </span>
                   )}
@@ -203,12 +203,12 @@ export default function RecentlyViewedCarousel({
                       e.stopPropagation();
                       toggleWishlist(item._id, item.title);
                     }}
-                    className="absolute top-2 right-2 p-1.5 rounded-full bg-legacy-white/90 dark:bg-legacy-zinc-900/90 backdrop-blur-md border border-legacy-slate-200/60 dark:border-legacy-zinc-700/60 text-legacy-slate-700 dark:text-legacy-zinc-300 hover:text-legacy-red-500 transition shadow-sm"
+                    className="absolute top-2 right-2 p-1.5 rounded-full bg-surface/90 backdrop-blur-md border border-border/60 text-text hover:text-error transition shadow-sm"
                     aria-label="Wishlist"
                   >
                     <Heart
                       className={`h-3.5 w-3.5 transition-colors ${
-                        isWishlisted ? "fill-legacy-red-500 text-legacy-red-500" : ""
+                        isWishlisted ? "fill-accent text-error" : ""
                       }`}
                     />
                   </button>
@@ -216,20 +216,20 @@ export default function RecentlyViewedCarousel({
 
                 {/* INFO */}
                 <Link href={`/products/${item._id}`}>
-                  <h3 className="text-xs font-bold text-legacy-slate-900 dark:text-legacy-white line-clamp-2 hover:text-legacy-indigo-600 dark:hover:text-legacy-indigo-400 transition">
+                  <h3 className="text-xs font-bold text-heading line-clamp-2 hover:text-heading transition">
                     {item.title}
                   </h3>
                 </Link>
               </div>
 
               {/* BOTTOM PRICE & VIEW LINK */}
-              <div className="pt-2.5 mt-2 border-t border-legacy-slate-100 dark:border-legacy-zinc-800/80 flex items-center justify-between">
+              <div className="pt-2.5 mt-2 border-t border-border-subtle flex items-center justify-between">
                 <div>
-                  <div className="text-sm font-black text-legacy-slate-900 dark:text-legacy-white">
+                  <div className="text-sm font-black text-heading">
                     {formatPrice(item.price)}
                   </div>
                   {item.mrp && item.mrp > item.price && (
-                    <div className="text-[10px] text-legacy-slate-400 dark:text-legacy-zinc-500 line-through">
+                    <div className="text-[10px] text-text-muted line-through">
                       {formatPrice(item.mrp)}
                     </div>
                   )}
@@ -237,7 +237,7 @@ export default function RecentlyViewedCarousel({
 
                 <Link
                   href={`/products/${item._id}`}
-                  className="px-2.5 py-1.5 rounded-lg bg-legacy-slate-100 hover:bg-legacy-slate-200 dark:bg-legacy-zinc-800 dark:hover:bg-legacy-zinc-700 text-legacy-slate-700 dark:text-legacy-zinc-200 text-[11px] font-bold transition flex items-center gap-1"
+                  className="px-2.5 py-1.5 rounded-lg bg-surface-glass-tint hover:bg-surface-glass-tint text-text text-[11px] font-bold transition flex items-center gap-1"
                 >
                   <span>View</span>
                   <ArrowRight className="w-3 h-3" />

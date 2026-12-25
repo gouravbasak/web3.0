@@ -25,15 +25,15 @@ export default function AppShell({ children }: Props) {
     HIDDEN_ROUTES.includes(pathname) ||
     pathname.startsWith("/admin");
 
-  const isHome = pathname === "/";
+  const isAdmin = pathname.startsWith("/admin");
 
   return (
     <SmoothScrollProvider>
       <div
         className={`min-h-screen transition-colors duration-300 flex flex-col justify-between ${
-          isHome
-            ? "luxury-mocha-bg text-text"
-            : "bg-background text-foreground"
+          isAdmin
+            ? "bg-background text-foreground"
+            : "storefront-theme luxury-mocha-bg text-text"
         }`}
       >
         <div>

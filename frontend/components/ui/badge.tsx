@@ -16,15 +16,15 @@ const badgeVariants = cva(
           "border-transparent bg-destructive text-destructive-foreground shadow hover:bg-destructive/80",
         outline: "text-foreground",
         custom:
-          "bg-legacy-blue-700 text-legacy-white border border-border shadow hover:bg-legacy-blue-600 dark:bg-legacy-blue-900 dark:hover:bg-legacy-blue-800",
+          "bg-accent text-on-accent border border-border shadow hover:bg-accent-hover",
         custom_2:
-          "bg-legacy-green-500 text-legacy-white border border-border shadow dark:bg-legacy-green-900 dark:hover:bg-legacy-green-800",
+          "bg-success/25 text-heading border border-border shadow",
           cancel:
-          "bg-legacy-white text-legacy-red-400 border border-border shadow  dark:bg-legacy-red-900 dark:hover:bg-legacy-red-800",
+          "bg-surface text-error border border-border shadow",
           pending:
-          "bg-legacy-white text-legacy-yellow-400 border border-border shadow  dark:bg-legacy-yellow-900 dark:hover:bg-legacy-yellow-800",
+          "bg-surface text-accent border border-border shadow",
           success:
-          "bg-legacy-white text-legacy-green-400 border border-border shadow  dark:bg-legacy-green-900 dark:hover:bg-legacy-green-800",
+          "bg-surface text-success border border-border shadow",
       },
     },
     defaultVariants: {

@@ -161,19 +161,19 @@ export default function ProductPurchaseOptions({
         <div
           className={`flex items-center gap-2 text-xs font-semibold ${
             stock <= 0
-              ? "text-legacy-rose-600 dark:text-legacy-rose-400"
+              ? "text-error"
               : stock <= 5
-                ? "text-legacy-amber-600 dark:text-legacy-amber-400"
-                : "text-legacy-emerald-600 dark:text-legacy-emerald-400"
+                ? "text-accent"
+                : "text-accent"
           }`}
         >
           <span
             className={`inline-flex rounded-full h-2 w-2 ${
               stock <= 0
-                ? "bg-legacy-rose-500"
+                ? "bg-badge"
                 : stock <= 5
-                  ? "bg-legacy-amber-500"
-                  : "bg-legacy-emerald-500"
+                  ? "bg-accent"
+                  : "bg-accent"
             }`}
           />
           <span>{stockLabel}</span>
@@ -187,7 +187,7 @@ export default function ProductPurchaseOptions({
           <div className="flex flex-wrap gap-4">
             {variants.map((variant) => (
               <div key={variant.name} className="flex flex-col gap-1.5">
-                <p className="text-xs font-bold uppercase tracking-wider text-legacy-slate-500 dark:text-legacy-slate-400">
+                <p className="text-xs font-bold uppercase tracking-wider text-text-muted">
                   Select {variant.name}
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -203,7 +203,7 @@ export default function ProductPurchaseOptions({
                         onClick={() => handleOptionSelect(variant.name, value)}
                         className={`min-w-[56px] text-xs font-bold rounded-xl ${
                           isSelected
-                            ? "bg-legacy-zinc-900 text-legacy-white dark:bg-legacy-white dark:text-legacy-zinc-950 shadow-md"
+                            ? "bg-bg-deep text-heading shadow-md"
                             : ""
                         }`}
                       >
@@ -219,22 +219,22 @@ export default function ProductPurchaseOptions({
 
         {/* Quantity Section */}
         <div className="flex flex-col gap-1.5">
-          <p className="text-xs font-bold uppercase tracking-wider text-legacy-slate-500 dark:text-legacy-slate-400">Quantity</p>
-          <div className="flex items-center gap-2 bg-legacy-slate-100 dark:bg-legacy-zinc-800/80 p-1 rounded-xl border border-legacy-slate-200/80 dark:border-legacy-zinc-700/80">
+          <p className="text-xs font-bold uppercase tracking-wider text-text-muted">Quantity</p>
+          <div className="flex items-center gap-2 bg-surface-glass-tint p-1 rounded-xl border border-border/80">
             <Button
               size="icon"
               variant="ghost"
-              className="h-8 w-8 rounded-lg text-legacy-slate-700 dark:text-legacy-slate-200"
+              className="h-8 w-8 rounded-lg text-text"
               disabled={quantity <= 1}
               onClick={() => handleQuantityChange(quantity - 1)}
             >
               −
             </Button>
-            <span className="w-8 text-center text-xs font-black text-legacy-slate-900 dark:text-legacy-white">{quantity}</span>
+            <span className="w-8 text-center text-xs font-black text-heading">{quantity}</span>
             <Button
               size="icon"
               variant="ghost"
-              className="h-8 w-8 rounded-lg text-legacy-slate-700 dark:text-legacy-slate-200"
+              className="h-8 w-8 rounded-lg text-text"
               disabled={quantity >= stock}
               onClick={() => handleQuantityChange(quantity + 1)}
             >

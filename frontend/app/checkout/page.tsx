@@ -440,7 +440,7 @@ export default function CheckoutPage() {
       />
       {/* ================= ADDRESS MODAL ================= */}
       {showAddressModal && (
-        <div className="fixed inset-0 z-50 bg-legacy-black/60 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-bg-deep/60 flex items-center justify-center p-4">
           <Card className="w-full max-w-md p-6 relative">
             <button
               onClick={() => setShowAddressModal(false)}
@@ -513,7 +513,7 @@ export default function CheckoutPage() {
       <div className="mb-8">
         <div className="flex items-center justify-between mb-4">
           <h1 className="text-3xl font-bold">Complete Payment</h1>
-          <Badge variant="outline" className="px-3 py-1 bg-legacy-emerald-50 dark:bg-legacy-emerald-950/20 text-legacy-emerald-600 border-legacy-emerald-200">
+          <Badge variant="outline" className="px-3 py-1 bg-accent/15 text-accent border-accent/45">
             <Lock className="h-3 w-3 mr-1" /> Secure Checkout
           </Badge>
         </div>
@@ -521,13 +521,13 @@ export default function CheckoutPage() {
         {/* Progress Steps */}
         <div className="flex items-center gap-2 text-sm">
           <div className="flex items-center gap-1">
-            <CheckCircle2 className="h-4 w-4 text-legacy-emerald-500" />
+            <CheckCircle2 className="h-4 w-4 text-accent" />
             <span>Cart</span>
           </div>
           <ChevronRight className="h-4 w-4 text-muted-foreground" />
           <div className="flex items-center gap-1">
-            <div className="h-4 w-4 rounded-full bg-legacy-emerald-600 text-legacy-white flex items-center justify-center text-xs">2</div>
-            <span className="font-medium text-legacy-emerald-600">Checkout</span>
+            <div className="h-4 w-4 rounded-full bg-accent text-on-accent flex items-center justify-center text-xs">2</div>
+            <span className="font-medium text-accent">Checkout</span>
           </div>
           <ChevronRight className="h-4 w-4 text-muted-foreground" />
           <div className="flex items-center gap-1 text-muted-foreground">
@@ -539,11 +539,11 @@ export default function CheckoutPage() {
 
       {/* Free Shipping Progress */}
       {subtotal < FREE_SHIPPING_THRESHOLD && (
-        <Card className="p-4 mb-6 bg-gradient-to-r from-legacy-amber-50 to-legacy-orange-50 dark:from-legacy-amber-950/20 dark:to-legacy-orange-950/20 border-legacy-amber-200 dark:border-legacy-amber-800">
+        <Card className="p-4 mb-6 bg-gradient-to-r from-accent/15 to-accent/15 border-accent/45">
           <div className="flex items-start gap-3">
-            <Gift className="h-5 w-5 text-legacy-amber-600 dark:text-legacy-amber-400 flex-shrink-0 mt-0.5" />
+            <Gift className="h-5 w-5 text-accent flex-shrink-0 mt-0.5" />
             <div className="flex-1">
-              <p className="text-sm font-medium text-legacy-amber-800 dark:text-legacy-amber-300">
+              <p className="text-sm font-medium text-accent">
                 Add ₹{amountForFreeShipping.toFixed(2)} more to get FREE shipping!
               </p>
               <Progress value={progressToFreeShipping} className="h-1.5 mt-2" />
@@ -576,7 +576,7 @@ export default function CheckoutPage() {
 
             {billing.fullName ? (
               <div className="flex items-start gap-3">
-                <CheckCircle2 className="h-5 w-5 text-legacy-green-500 flex-shrink-0 mt-0.5" />
+                <CheckCircle2 className="h-5 w-5 text-success flex-shrink-0 mt-0.5" />
                 <div>
                   <p className="font-medium">{billing.fullName}</p>
                   <p className="text-sm text-muted-foreground">{billing.street}</p>
@@ -616,22 +616,22 @@ export default function CheckoutPage() {
               {/* Online Payment */}
               <div className={`p-4 rounded-lg border-2 transition-all cursor-pointer ${
                 paymentMethod === 'online' 
-                  ? 'border-legacy-emerald-500 bg-legacy-emerald-50 dark:bg-legacy-emerald-950/20' 
-                  : 'border-border hover:border-legacy-emerald-200'
+                  ? 'border-accent/45 bg-accent/15' 
+                  : 'border-border hover:border-accent/45'
               }`}>
                 <RadioGroupItem value="online" id="online" className="float-right" />
                 <Label htmlFor="online" className="cursor-pointer w-full">
                   <div className="flex items-start gap-3">
-                    <CreditCard className="h-5 w-5 text-legacy-emerald-600" />
+                    <CreditCard className="h-5 w-5 text-accent" />
                     <div>
                       <p className="font-semibold">Pay Online</p>
                       <p className="text-sm text-muted-foreground">UPI, Credit/Debit Card, NetBanking</p>
                       <div className="mt-2 flex items-center gap-2">
-                        <Badge variant="outline" className="bg-legacy-emerald-50 text-legacy-emerald-700 border-legacy-emerald-200 text-xs">
+                        <Badge variant="outline" className="bg-accent/15 text-accent border-accent/45 text-xs">
                           <Award className="h-3 w-3 mr-1" />
                           Save ₹{(totalBeforeVoucher * 0.05).toFixed(2)}
                         </Badge>
-                        <span className="text-xs text-legacy-emerald-600">5% instant discount</span>
+                        <span className="text-xs text-accent">5% instant discount</span>
                       </div>
                     </div>
                   </div>
@@ -641,13 +641,13 @@ export default function CheckoutPage() {
               {/* Cash on Delivery */}
               <div className={`p-4 rounded-lg border-2 transition-all cursor-pointer ${
                 paymentMethod === 'cod' 
-                  ? 'border-legacy-emerald-500 bg-legacy-emerald-50 dark:bg-legacy-emerald-950/20' 
-                  : 'border-border hover:border-legacy-emerald-200'
+                  ? 'border-accent/45 bg-accent/15' 
+                  : 'border-border hover:border-accent/45'
               }`}>
                 <RadioGroupItem value="cod" id="cod" className="float-right" />
                 <Label htmlFor="cod" className="cursor-pointer w-full">
                   <div className="flex items-start gap-3">
-                    <Home className="h-5 w-5 text-legacy-amber-600" />
+                    <Home className="h-5 w-5 text-accent" />
                     <div>
                       <p className="font-semibold">Cash on Delivery</p>
                       <p className="text-sm text-muted-foreground">Pay when you receive your order</p>
@@ -659,14 +659,14 @@ export default function CheckoutPage() {
 
             {/* Savings Callout */}
             {paymentMethod === "online" && (
-              <div className="mt-4 p-3 rounded-lg bg-legacy-emerald-50 dark:bg-legacy-emerald-950/20 border border-legacy-emerald-200 text-xs text-legacy-emerald-700 dark:text-legacy-emerald-300">
+              <div className="mt-4 p-3 rounded-lg bg-accent/15 border border-accent/45 text-xs text-accent">
                 ⚡ Paying online saves you 5% instantly on your entire order!
               </div>
             )}
 
             {/* Secure Payment Notice */}
             <div className="mt-4 p-3 bg-muted/20 rounded-lg flex items-center gap-2 text-sm">
-              <Shield className="h-4 w-4 text-legacy-green-600" />
+              <Shield className="h-4 w-4 text-success" />
               <span className="text-muted-foreground">All online payments are securely processed by Razorpay</span>
             </div>
           </Card>
@@ -682,14 +682,14 @@ export default function CheckoutPage() {
 
             {/* Voucher Applied Banner */}
             {appliedVoucher && (
-              <div className="mb-4 p-3 bg-gradient-to-r from-legacy-green-50 to-legacy-emerald-50 dark:from-legacy-green-950/20 dark:to-legacy-emerald-950/20 rounded-lg border border-legacy-green-200 dark:border-legacy-green-800">
+              <div className="mb-4 p-3 bg-gradient-to-r from-success/80 to-accent/15 rounded-lg border border-success/45">
                 <div className="flex items-center gap-2">
-                  <Sparkles className="h-4 w-4 text-legacy-green-600" />
-                  <span className="text-sm font-medium text-legacy-green-700 dark:text-legacy-green-300">
+                  <Sparkles className="h-4 w-4 text-success" />
+                  <span className="text-sm font-medium text-success">
                     ₹1,000 Gift Voucher Applied! 🎉
                   </span>
                 </div>
-                <p className="text-xs text-legacy-green-600 dark:text-legacy-green-400 mt-1">
+                <p className="text-xs text-success mt-1">
                   From your previous order
                 </p>
               </div>
@@ -728,14 +728,14 @@ export default function CheckoutPage() {
                 Have a Promo Code?
               </label>
               {appliedCoupon ? (
-                <div className="flex items-center justify-between p-2.5 bg-legacy-emerald-50 dark:bg-legacy-emerald-950/25 border border-legacy-emerald-300 dark:border-legacy-emerald-800 rounded-lg text-xs">
+                <div className="flex items-center justify-between p-2.5 bg-accent/15 border border-accent/45 rounded-lg text-xs">
                   <div className="flex items-center gap-2">
-                    <Tag className="h-4 w-4 text-legacy-emerald-600" />
+                    <Tag className="h-4 w-4 text-accent" />
                     <div>
-                      <span className="font-bold text-legacy-emerald-700 dark:text-legacy-emerald-300 uppercase tracking-wide">
+                      <span className="font-bold text-accent uppercase tracking-wide">
                         {appliedCoupon.code}
                       </span>
-                      <p className="text-[11px] text-legacy-emerald-600 dark:text-legacy-emerald-400">
+                      <p className="text-[11px] text-accent">
                         ₹{appliedCoupon.discountAmount} discount applied
                       </p>
                     </div>
@@ -774,7 +774,7 @@ export default function CheckoutPage() {
                     size="sm"
                     onClick={handleApplyCoupon}
                     disabled={validatingCoupon || !promoCodeInput.trim()}
-                    className="h-9 px-3 text-xs font-semibold border-legacy-purple-300 dark:border-legacy-purple-800 hover:bg-legacy-purple-50 dark:hover:bg-legacy-purple-950/40"
+                    className="h-9 px-3 text-xs font-semibold border-accent/45 hover:bg-accent/15"
                   >
                     {validatingCoupon ? "Checking..." : "Apply"}
                   </Button>
@@ -791,7 +791,7 @@ export default function CheckoutPage() {
               <div className="flex justify-between text-sm">
                 <span className="text-muted-foreground">Shipping</span>
                 {shipping === 0 ? (
-                  <span className="text-legacy-green-600">FREE</span>
+                  <span className="text-success">FREE</span>
                 ) : (
                   <span>₹{shipping.toFixed(2)}</span>
                 )}
@@ -799,7 +799,7 @@ export default function CheckoutPage() {
               
               {/* Voucher Discount */}
               {appliedVoucher && (
-                <div className="flex justify-between text-sm text-legacy-green-600">
+                <div className="flex justify-between text-sm text-success">
                   <span>Gift voucher</span>
                   <span>-₹{voucherDiscount.toFixed(2)}</span>
                 </div>
@@ -807,7 +807,7 @@ export default function CheckoutPage() {
 
               {/* Promo Coupon Discount */}
               {appliedCoupon && (
-                <div className="flex justify-between text-sm text-legacy-emerald-600 font-medium">
+                <div className="flex justify-between text-sm text-accent font-medium">
                   <span className="flex items-center gap-1">
                     <Tag className="w-3.5 h-3.5" />
                     Promo ({appliedCoupon.code})
@@ -817,7 +817,7 @@ export default function CheckoutPage() {
               )}
               
               {paymentMethod === "online" && (
-                <div className="flex justify-between text-sm text-legacy-purple-600">
+                <div className="flex justify-between text-sm text-accent">
                   <span>Prepaid discount (5%)</span>
                   <span>-₹{prepaidDiscount.toFixed(2)}</span>
                 </div>
@@ -829,7 +829,7 @@ export default function CheckoutPage() {
             {/* Total */}
             <div className="flex justify-between font-bold text-lg mb-1">
               <span>Total</span>
-              <span className="text-legacy-purple-600">
+              <span className="text-accent">
                 ₹{discountedTotal.toFixed(2)}
               </span>
             </div>
@@ -879,7 +879,7 @@ export default function CheckoutPage() {
             {/* Trust Badges */}
             <div className="mt-4 space-y-2">
               <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                <Shield className="h-3 w-3 text-legacy-green-500" />
+                <Shield className="h-3 w-3 text-success" />
                 <span>100% secure payments</span>
               </div>
               <div className="flex items-center gap-2 text-xs text-muted-foreground">

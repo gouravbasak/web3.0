@@ -50,7 +50,6 @@
   --palette-mask: #000000;
 
   /* Extra World B / C non-Tailwind-scale hexes (visual parity) */
-  --palette-legacy-night: #060814;
   --palette-admin-night: #060814;
   --palette-admin-chart-navy: #1e3a8a;
   --palette-admin-chart-blue-dark: #1d4ed8;
@@ -67,140 +66,6 @@
   --palette-admin-chart-gray-700: #374151;
   --palette-admin-chart-gray-750: #2d3748;
 
-  /* === LEGACY PALETTE (World B — 27 secondary storefront files, visually identical) === */
-  --palette-legacy-amber-200: oklch(92.4% 0.12 95.746);
-  --palette-legacy-amber-300: oklch(87.9% 0.169 91.605);
-  --palette-legacy-amber-400: oklch(82.8% 0.189 84.429);
-  --palette-legacy-amber-50: oklch(98.7% 0.022 95.277);
-  --palette-legacy-amber-500: oklch(76.9% 0.188 70.08);
-  --palette-legacy-amber-600: oklch(66.6% 0.179 58.318);
-  --palette-legacy-amber-700: oklch(55.5% 0.163 48.998);
-  --palette-legacy-amber-800: oklch(47.3% 0.137 46.201);
-  --palette-legacy-amber-900: oklch(41.4% 0.112 45.904);
-  --palette-legacy-amber-950: oklch(27.9% 0.077 45.635);
-  --palette-legacy-black: #000000;
-  --palette-legacy-blue-100: oklch(93.2% 0.032 255.585);
-  --palette-legacy-blue-200: oklch(88.2% 0.059 254.128);
-  --palette-legacy-blue-300: oklch(80.9% 0.105 251.813);
-  --palette-legacy-blue-400: oklch(70.7% 0.165 254.624);
-  --palette-legacy-blue-50: oklch(97% 0.014 254.604);
-  --palette-legacy-blue-500: oklch(62.3% 0.214 259.815);
-  --palette-legacy-blue-600: oklch(54.6% 0.245 262.881);
-  --palette-legacy-blue-700: oklch(48.8% 0.243 264.376);
-  --palette-legacy-blue-800: oklch(42.4% 0.199 265.638);
-  --palette-legacy-blue-900: oklch(37.9% 0.146 265.522);
-  --palette-legacy-blue-950: oklch(28.2% 0.091 267.935);
-  --palette-legacy-cyan-300: oklch(86.5% 0.127 207.078);
-  --palette-legacy-emerald-100: oklch(95% 0.052 163.051);
-  --palette-legacy-emerald-200: oklch(90.5% 0.093 164.15);
-  --palette-legacy-emerald-300: oklch(84.5% 0.143 164.978);
-  --palette-legacy-emerald-400: oklch(76.5% 0.177 163.223);
-  --palette-legacy-emerald-50: oklch(97.9% 0.021 166.113);
-  --palette-legacy-emerald-500: oklch(69.6% 0.17 162.48);
-  --palette-legacy-emerald-600: oklch(59.6% 0.145 163.225);
-  --palette-legacy-emerald-700: oklch(50.8% 0.118 165.612);
-  --palette-legacy-emerald-800: oklch(43.2% 0.095 166.913);
-  --palette-legacy-emerald-900: oklch(37.8% 0.077 168.94);
-  --palette-legacy-emerald-950: oklch(26.2% 0.051 172.552);
-  --palette-legacy-gray-100: oklch(96.7% 0.003 264.542);
-  --palette-legacy-gray-200: oklch(92.8% 0.006 264.531);
-  --palette-legacy-gray-300: oklch(87.2% 0.01 258.338);
-  --palette-legacy-gray-400: oklch(70.7% 0.022 261.325);
-  --palette-legacy-gray-50: oklch(98.5% 0.002 247.839);
-  --palette-legacy-gray-500: oklch(55.1% 0.027 264.364);
-  --palette-legacy-gray-600: oklch(44.6% 0.03 256.802);
-  --palette-legacy-gray-700: oklch(37.3% 0.034 259.733);
-  --palette-legacy-gray-800: oklch(27.8% 0.033 256.848);
-  --palette-legacy-gray-900: oklch(21% 0.034 264.665);
-  --palette-legacy-gray-950: oklch(13% 0.028 261.692);
-  --palette-legacy-green-100: oklch(96.2% 0.044 156.743);
-  --palette-legacy-green-200: oklch(92.5% 0.084 155.995);
-  --palette-legacy-green-300: oklch(87.1% 0.15 154.449);
-  --palette-legacy-green-400: oklch(79.2% 0.209 151.711);
-  --palette-legacy-green-50: oklch(98.2% 0.018 155.826);
-  --palette-legacy-green-500: oklch(72.3% 0.219 149.579);
-  --palette-legacy-green-600: oklch(62.7% 0.194 149.214);
-  --palette-legacy-green-700: oklch(52.7% 0.154 150.069);
-  --palette-legacy-green-800: oklch(44.8% 0.119 151.328);
-  --palette-legacy-green-900: oklch(39.3% 0.095 152.535);
-  --palette-legacy-green-950: oklch(26.6% 0.065 152.934);
-  --palette-legacy-indigo-100: oklch(93% 0.034 272.788);
-  --palette-legacy-indigo-200: oklch(87% 0.065 274.039);
-  --palette-legacy-indigo-300: oklch(78.5% 0.115 274.713);
-  --palette-legacy-indigo-400: oklch(67.3% 0.182 276.935);
-  --palette-legacy-indigo-50: oklch(96.2% 0.018 272.314);
-  --palette-legacy-indigo-500: oklch(58.5% 0.233 277.117);
-  --palette-legacy-indigo-600: oklch(51.1% 0.262 276.966);
-  --palette-legacy-indigo-700: oklch(45.7% 0.24 277.023);
-  --palette-legacy-indigo-800: oklch(39.8% 0.195 277.366);
-  --palette-legacy-indigo-900: oklch(35.9% 0.144 278.697);
-  --palette-legacy-indigo-950: oklch(25.7% 0.09 281.288);
-  --palette-legacy-orange-50: oklch(98% 0.016 73.684);
-  --palette-legacy-orange-950: oklch(26.6% 0.079 36.259);
-  --palette-legacy-pink-50: oklch(97.1% 0.014 343.198);
-  --palette-legacy-pink-950: oklch(28.4% 0.109 3.907);
-  --palette-legacy-purple-100: oklch(94.6% 0.033 307.174);
-  --palette-legacy-purple-300: oklch(82.7% 0.119 306.383);
-  --palette-legacy-purple-50: oklch(97.7% 0.014 308.299);
-  --palette-legacy-purple-600: oklch(55.8% 0.288 302.321);
-  --palette-legacy-purple-800: oklch(43.8% 0.218 303.724);
-  --palette-legacy-purple-900: oklch(38.1% 0.176 304.987);
-  --palette-legacy-purple-950: oklch(29.1% 0.149 302.717);
-  --palette-legacy-red-100: oklch(93.6% 0.032 17.717);
-  --palette-legacy-red-200: oklch(88.5% 0.062 18.334);
-  --palette-legacy-red-300: oklch(80.8% 0.114 19.571);
-  --palette-legacy-red-400: oklch(70.4% 0.191 22.216);
-  --palette-legacy-red-50: oklch(97.1% 0.013 17.38);
-  --palette-legacy-red-500: oklch(63.7% 0.237 25.331);
-  --palette-legacy-red-600: oklch(57.7% 0.245 27.325);
-  --palette-legacy-red-700: oklch(50.5% 0.213 27.518);
-  --palette-legacy-red-800: oklch(44.4% 0.177 26.899);
-  --palette-legacy-red-900: oklch(39.6% 0.141 25.723);
-  --palette-legacy-red-950: oklch(25.8% 0.092 26.042);
-  --palette-legacy-rose-100: oklch(94.1% 0.03 12.58);
-  --palette-legacy-rose-200: oklch(89.2% 0.058 10.001);
-  --palette-legacy-rose-400: oklch(71.2% 0.194 13.428);
-  --palette-legacy-rose-50: oklch(96.9% 0.015 12.422);
-  --palette-legacy-rose-500: oklch(64.5% 0.246 16.439);
-  --palette-legacy-rose-600: oklch(58.6% 0.253 17.585);
-  --palette-legacy-rose-800: oklch(45.5% 0.188 13.697);
-  --palette-legacy-rose-900: oklch(41% 0.159 10.272);
-  --palette-legacy-rose-950: oklch(27.1% 0.105 12.094);
-  --palette-legacy-slate-100: oklch(96.8% 0.007 247.896);
-  --palette-legacy-slate-200: oklch(92.9% 0.013 255.508);
-  --palette-legacy-slate-300: oklch(86.9% 0.022 252.894);
-  --palette-legacy-slate-400: oklch(70.4% 0.04 256.788);
-  --palette-legacy-slate-50: oklch(98.4% 0.003 247.858);
-  --palette-legacy-slate-500: oklch(55.4% 0.046 257.417);
-  --palette-legacy-slate-600: oklch(44.6% 0.043 257.281);
-  --palette-legacy-slate-700: oklch(37.2% 0.044 257.287);
-  --palette-legacy-slate-800: oklch(27.9% 0.041 260.031);
-  --palette-legacy-slate-900: oklch(20.8% 0.042 265.755);
-  --palette-legacy-slate-950: oklch(12.9% 0.042 264.695);
-  --palette-legacy-teal-100: oklch(95.3% 0.051 180.801);
-  --palette-legacy-teal-300: oklch(85.5% 0.138 181.071);
-  --palette-legacy-teal-400: oklch(77.7% 0.152 181.912);
-  --palette-legacy-teal-50: oklch(98.4% 0.014 180.72);
-  --palette-legacy-teal-500: oklch(70.4% 0.14 182.503);
-  --palette-legacy-teal-600: oklch(60% 0.118 184.704);
-  --palette-legacy-teal-900: oklch(38.6% 0.063 188.416);
-  --palette-legacy-teal-950: oklch(27.7% 0.046 192.524);
-  --palette-legacy-white: #ffffff;
-  --palette-legacy-yellow-100: oklch(97.3% 0.071 103.193);
-  --palette-legacy-yellow-300: oklch(90.5% 0.182 98.111);
-  --palette-legacy-yellow-400: oklch(85.2% 0.199 91.936);
-  --palette-legacy-yellow-800: oklch(47.6% 0.114 61.907);
-  --palette-legacy-yellow-900: oklch(42.1% 0.095 57.708);
-  --palette-legacy-zinc-100: oklch(96.7% 0.001 286.375);
-  --palette-legacy-zinc-200: oklch(92% 0.004 286.32);
-  --palette-legacy-zinc-300: oklch(87.1% 0.006 286.286);
-  --palette-legacy-zinc-400: oklch(70.5% 0.015 286.067);
-  --palette-legacy-zinc-500: oklch(55.2% 0.016 285.938);
-  --palette-legacy-zinc-600: oklch(44.2% 0.017 285.786);
-  --palette-legacy-zinc-700: oklch(37% 0.013 285.805);
-  --palette-legacy-zinc-800: oklch(27.4% 0.006 286.033);
-  --palette-legacy-zinc-900: oklch(21% 0.006 285.885);
-  --palette-legacy-zinc-950: oklch(14.1% 0.005 285.823);
 
 /* === ADMIN PALETTE (World C — 10 admin files, visually identical) === */
   --palette-admin-amber-400: oklch(82.8% 0.189 84.429);
@@ -492,8 +357,6 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  /* --- Legacy World B tokens (27 secondary storefront pages, exact visual parity) --- */
-  --color-legacy-night: var(--palette-legacy-night);
   /* --- Admin World C tokens (10 admin pages, exact visual parity) --- */
   --color-admin-night: var(--palette-admin-night);
   --color-admin-chart-navy: var(--palette-admin-chart-navy);
@@ -511,139 +374,6 @@
   --color-admin-chart-gray-700: var(--palette-admin-chart-gray-700);
   --color-admin-chart-gray-750: var(--palette-admin-chart-gray-750);
 
-  --color-legacy-amber-200: var(--palette-legacy-amber-200);
-  --color-legacy-amber-300: var(--palette-legacy-amber-300);
-  --color-legacy-amber-400: var(--palette-legacy-amber-400);
-  --color-legacy-amber-50: var(--palette-legacy-amber-50);
-  --color-legacy-amber-500: var(--palette-legacy-amber-500);
-  --color-legacy-amber-600: var(--palette-legacy-amber-600);
-  --color-legacy-amber-700: var(--palette-legacy-amber-700);
-  --color-legacy-amber-800: var(--palette-legacy-amber-800);
-  --color-legacy-amber-900: var(--palette-legacy-amber-900);
-  --color-legacy-amber-950: var(--palette-legacy-amber-950);
-  --color-legacy-black: var(--palette-legacy-black);
-  --color-legacy-blue-100: var(--palette-legacy-blue-100);
-  --color-legacy-blue-200: var(--palette-legacy-blue-200);
-  --color-legacy-blue-300: var(--palette-legacy-blue-300);
-  --color-legacy-blue-400: var(--palette-legacy-blue-400);
-  --color-legacy-blue-50: var(--palette-legacy-blue-50);
-  --color-legacy-blue-500: var(--palette-legacy-blue-500);
-  --color-legacy-blue-600: var(--palette-legacy-blue-600);
-  --color-legacy-blue-700: var(--palette-legacy-blue-700);
-  --color-legacy-blue-800: var(--palette-legacy-blue-800);
-  --color-legacy-blue-900: var(--palette-legacy-blue-900);
-  --color-legacy-blue-950: var(--palette-legacy-blue-950);
-  --color-legacy-cyan-300: var(--palette-legacy-cyan-300);
-  --color-legacy-emerald-100: var(--palette-legacy-emerald-100);
-  --color-legacy-emerald-200: var(--palette-legacy-emerald-200);
-  --color-legacy-emerald-300: var(--palette-legacy-emerald-300);
-  --color-legacy-emerald-400: var(--palette-legacy-emerald-400);
-  --color-legacy-emerald-50: var(--palette-legacy-emerald-50);
-  --color-legacy-emerald-500: var(--palette-legacy-emerald-500);
-  --color-legacy-emerald-600: var(--palette-legacy-emerald-600);
-  --color-legacy-emerald-700: var(--palette-legacy-emerald-700);
-  --color-legacy-emerald-800: var(--palette-legacy-emerald-800);
-  --color-legacy-emerald-900: var(--palette-legacy-emerald-900);
-  --color-legacy-emerald-950: var(--palette-legacy-emerald-950);
-  --color-legacy-gray-100: var(--palette-legacy-gray-100);
-  --color-legacy-gray-200: var(--palette-legacy-gray-200);
-  --color-legacy-gray-300: var(--palette-legacy-gray-300);
-  --color-legacy-gray-400: var(--palette-legacy-gray-400);
-  --color-legacy-gray-50: var(--palette-legacy-gray-50);
-  --color-legacy-gray-500: var(--palette-legacy-gray-500);
-  --color-legacy-gray-600: var(--palette-legacy-gray-600);
-  --color-legacy-gray-700: var(--palette-legacy-gray-700);
-  --color-legacy-gray-800: var(--palette-legacy-gray-800);
-  --color-legacy-gray-900: var(--palette-legacy-gray-900);
-  --color-legacy-gray-950: var(--palette-legacy-gray-950);
-  --color-legacy-green-100: var(--palette-legacy-green-100);
-  --color-legacy-green-200: var(--palette-legacy-green-200);
-  --color-legacy-green-300: var(--palette-legacy-green-300);
-  --color-legacy-green-400: var(--palette-legacy-green-400);
-  --color-legacy-green-50: var(--palette-legacy-green-50);
-  --color-legacy-green-500: var(--palette-legacy-green-500);
-  --color-legacy-green-600: var(--palette-legacy-green-600);
-  --color-legacy-green-700: var(--palette-legacy-green-700);
-  --color-legacy-green-800: var(--palette-legacy-green-800);
-  --color-legacy-green-900: var(--palette-legacy-green-900);
-  --color-legacy-green-950: var(--palette-legacy-green-950);
-  --color-legacy-indigo-100: var(--palette-legacy-indigo-100);
-  --color-legacy-indigo-200: var(--palette-legacy-indigo-200);
-  --color-legacy-indigo-300: var(--palette-legacy-indigo-300);
-  --color-legacy-indigo-400: var(--palette-legacy-indigo-400);
-  --color-legacy-indigo-50: var(--palette-legacy-indigo-50);
-  --color-legacy-indigo-500: var(--palette-legacy-indigo-500);
-  --color-legacy-indigo-600: var(--palette-legacy-indigo-600);
-  --color-legacy-indigo-700: var(--palette-legacy-indigo-700);
-  --color-legacy-indigo-800: var(--palette-legacy-indigo-800);
-  --color-legacy-indigo-900: var(--palette-legacy-indigo-900);
-  --color-legacy-indigo-950: var(--palette-legacy-indigo-950);
-  --color-legacy-orange-50: var(--palette-legacy-orange-50);
-  --color-legacy-orange-950: var(--palette-legacy-orange-950);
-  --color-legacy-pink-50: var(--palette-legacy-pink-50);
-  --color-legacy-pink-950: var(--palette-legacy-pink-950);
-  --color-legacy-purple-100: var(--palette-legacy-purple-100);
-  --color-legacy-purple-300: var(--palette-legacy-purple-300);
-  --color-legacy-purple-50: var(--palette-legacy-purple-50);
-  --color-legacy-purple-600: var(--palette-legacy-purple-600);
-  --color-legacy-purple-800: var(--palette-legacy-purple-800);
-  --color-legacy-purple-900: var(--palette-legacy-purple-900);
-  --color-legacy-purple-950: var(--palette-legacy-purple-950);
-  --color-legacy-red-100: var(--palette-legacy-red-100);
-  --color-legacy-red-200: var(--palette-legacy-red-200);
-  --color-legacy-red-300: var(--palette-legacy-red-300);
-  --color-legacy-red-400: var(--palette-legacy-red-400);
-  --color-legacy-red-50: var(--palette-legacy-red-50);
-  --color-legacy-red-500: var(--palette-legacy-red-500);
-  --color-legacy-red-600: var(--palette-legacy-red-600);
-  --color-legacy-red-700: var(--palette-legacy-red-700);
-  --color-legacy-red-800: var(--palette-legacy-red-800);
-  --color-legacy-red-900: var(--palette-legacy-red-900);
-  --color-legacy-red-950: var(--palette-legacy-red-950);
-  --color-legacy-rose-100: var(--palette-legacy-rose-100);
-  --color-legacy-rose-200: var(--palette-legacy-rose-200);
-  --color-legacy-rose-400: var(--palette-legacy-rose-400);
-  --color-legacy-rose-50: var(--palette-legacy-rose-50);
-  --color-legacy-rose-500: var(--palette-legacy-rose-500);
-  --color-legacy-rose-600: var(--palette-legacy-rose-600);
-  --color-legacy-rose-800: var(--palette-legacy-rose-800);
-  --color-legacy-rose-900: var(--palette-legacy-rose-900);
-  --color-legacy-rose-950: var(--palette-legacy-rose-950);
-  --color-legacy-slate-100: var(--palette-legacy-slate-100);
-  --color-legacy-slate-200: var(--palette-legacy-slate-200);
-  --color-legacy-slate-300: var(--palette-legacy-slate-300);
-  --color-legacy-slate-400: var(--palette-legacy-slate-400);
-  --color-legacy-slate-50: var(--palette-legacy-slate-50);
-  --color-legacy-slate-500: var(--palette-legacy-slate-500);
-  --color-legacy-slate-600: var(--palette-legacy-slate-600);
-  --color-legacy-slate-700: var(--palette-legacy-slate-700);
-  --color-legacy-slate-800: var(--palette-legacy-slate-800);
-  --color-legacy-slate-900: var(--palette-legacy-slate-900);
-  --color-legacy-slate-950: var(--palette-legacy-slate-950);
-  --color-legacy-teal-100: var(--palette-legacy-teal-100);
-  --color-legacy-teal-300: var(--palette-legacy-teal-300);
-  --color-legacy-teal-400: var(--palette-legacy-teal-400);
-  --color-legacy-teal-50: var(--palette-legacy-teal-50);
-  --color-legacy-teal-500: var(--palette-legacy-teal-500);
-  --color-legacy-teal-600: var(--palette-legacy-teal-600);
-  --color-legacy-teal-900: var(--palette-legacy-teal-900);
-  --color-legacy-teal-950: var(--palette-legacy-teal-950);
-  --color-legacy-white: var(--palette-legacy-white);
-  --color-legacy-yellow-100: var(--palette-legacy-yellow-100);
-  --color-legacy-yellow-300: var(--palette-legacy-yellow-300);
-  --color-legacy-yellow-400: var(--palette-legacy-yellow-400);
-  --color-legacy-yellow-800: var(--palette-legacy-yellow-800);
-  --color-legacy-yellow-900: var(--palette-legacy-yellow-900);
-  --color-legacy-zinc-100: var(--palette-legacy-zinc-100);
-  --color-legacy-zinc-200: var(--palette-legacy-zinc-200);
-  --color-legacy-zinc-300: var(--palette-legacy-zinc-300);
-  --color-legacy-zinc-400: var(--palette-legacy-zinc-400);
-  --color-legacy-zinc-500: var(--palette-legacy-zinc-500);
-  --color-legacy-zinc-600: var(--palette-legacy-zinc-600);
-  --color-legacy-zinc-700: var(--palette-legacy-zinc-700);
-  --color-legacy-zinc-800: var(--palette-legacy-zinc-800);
-  --color-legacy-zinc-900: var(--palette-legacy-zinc-900);
-  --color-legacy-zinc-950: var(--palette-legacy-zinc-950);
 
   --color-admin-amber-400: var(--palette-admin-amber-400);
   --color-admin-amber-500: var(--palette-admin-amber-500);
@@ -862,15 +592,15 @@
     color-mix(in srgb, var(--palette-mocha-base) 56%, transparent) 100%
   );
 
-  --legacy-gallery-vignette-light: radial-gradient(
+  --gallery-vignette: radial-gradient(
     ellipse at center,
     transparent 55%,
-    color-mix(in srgb, var(--palette-legacy-white) 90%, transparent) 98%
+    color-mix(in srgb, var(--palette-mocha-deep) 85%, transparent) 98%
   );
-  --legacy-gallery-vignette-dark: radial-gradient(
+  --gallery-vignette-deep: radial-gradient(
     ellipse at center,
     transparent 55%,
-    var(--palette-legacy-night) 98%
+    var(--palette-mocha-deep) 98%
   );
   --admin-tooltip-bg: color-mix(in srgb, var(--palette-admin-chart-blue-mid) 10%, transparent);
 
@@ -932,6 +662,46 @@ body {
 .animate-marquee {
   display: inline-flex;
   animation: marquee 28s linear infinite;
+}
+
+/* ============================================================================
+ * UNIFIED STOREFRONT THEME SCOPE (applied to all non-admin routes in AppShell)
+ * Overrides shadcn/ui semantic variables so Card, Input, Select, Button, Tabs,
+ * Separator, Accordion, etc. all inherit Mocha / Champagne / Amber seamlessly.
+ * Changing --palette-champagne / --palette-amber / --palette-mocha in :root
+ * updates the ENTIRE storefront automatically.
+ * ========================================================================== */
+.storefront-theme {
+  --background: var(--color-bg);
+  --foreground: var(--color-text);
+  --card: var(--color-surface);
+  --card-foreground: var(--color-text);
+  --popover: var(--color-surface-elevated);
+  --popover-foreground: var(--color-text);
+  --primary: var(--color-accent);
+  --primary-foreground: var(--color-on-accent);
+  --secondary: var(--color-surface-soft);
+  --secondary-foreground: var(--color-heading);
+  --muted: var(--color-surface-glass-soft);
+  --muted-foreground: var(--color-text-muted);
+  --accent-neutral: var(--color-surface-glass-mid);
+  --accent-foreground: var(--color-heading);
+  --ui-hover: var(--color-surface-glass-mid);
+  --ui-border: var(--color-border);
+  --input: var(--color-border);
+  --ring: var(--color-accent);
+  --destructive: var(--color-error);
+}
+
+.storefront-theme select option {
+  background-color: var(--palette-mocha-deep);
+  color: var(--palette-cream);
+}
+
+.storefront-theme input:not([type="checkbox"]):not([type="radio"]),
+.storefront-theme textarea,
+.storefront-theme select {
+  color-scheme: dark;
 }
 
 /* ============================================================================
@@ -1074,8 +844,8 @@ body {
 .bg-ribbon { background: var(--ribbon-bg); }
 .bg-footer-gradient { background: var(--footer-bg); }
 .bg-footer-bar { background: var(--footer-bar-bg); }
-.bg-legacy-gallery-vignette { background: var(--legacy-gallery-vignette-light); }
-.dark .bg-legacy-gallery-vignette { background: var(--legacy-gallery-vignette-dark); }
+.bg-gallery-vignette { background: var(--gallery-vignette); }
+.dark .bg-gallery-vignette { background: var(--gallery-vignette-deep); }
 
 @media (max-width: 767px) {
   .liquid-glass-card,

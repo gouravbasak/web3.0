@@ -7,7 +7,6 @@ import { useCart } from "../app/context/CartContext";
 import { useWishlist } from "../app/context/WishlistContext";
 import { Heart } from "lucide-react";
 import { motion } from "framer-motion";
-import { useDarkMode } from "@/lib/useDarkMode";
 import { API_BASE } from "@/lib/apiBase";
 
 /* ================= NAVBAR ================= */
@@ -25,10 +24,8 @@ export default function Navbar() {
   const pathname = usePathname();
   const { cart } = useCart();
   const { wishlistCount } = useWishlist();
-  const { isDark, toggle } = useDarkMode();
 
   const productCount = cart.reduce((sum, item) => sum + item.qty, 0);
-  const isHome = pathname === "/";
 
   /* ---------- SCROLL EFFECT ---------- */
   useEffect(() => {
@@ -183,21 +180,6 @@ export default function Navbar() {
           >
             <img src="/search.png" alt="" aria-hidden="true" className="w-4 h-4 brightness-0 invert" />
           </button>
-
-          {/* DARK MODE TOGGLE (hidden on homepage locked to Rich Mocha theme) */}
-          {!isHome && (
-            <button
-              onClick={toggle}
-              className="liquid-glass-pill h-11 w-11 min-h-[44px] min-w-[44px] rounded-full flex items-center justify-center hover:border-accent/65 hover:bg-surface-glass-mid transition-all duration-300 active:scale-95"
-              aria-label="Toggle theme"
-            >
-              <img 
-                src={isDark ? "/moon.png" : "/sun.png"} 
-                alt={isDark ? "Dark mode" : "Light mode"} 
-                className="w-4 h-4 brightness-0 invert" 
-              />
-            </button>
-          )}
 
           {/* USER / LOGIN (kept in hamburger menu on <md to prevent mobile overflow) */}
           {isLoggedIn ? (

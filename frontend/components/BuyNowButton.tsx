@@ -96,12 +96,7 @@ export default function BuyNowButton({
       disabled={outOfStock}
       size="lg"
       variant="outline"
-      className={`
-        w-full font-semibold text-sm
-        dark:border-legacy-white/40
-        dark:text-legacy-white
-        dark:hover:bg-legacy-white/10
-        ${
+      className={`w-full font-semibold text-sm${
           outOfStock
             ? "bg-muted text-muted-foreground cursor-not-allowed"
             : "hover:bg-accent"

@@ -140,13 +140,13 @@ export default async function ProductPage({
 
   if (!product) {
     return (
-      <main className="min-h-screen py-24 px-6 bg-legacy-slate-50 dark:bg-legacy-night text-legacy-slate-900 dark:text-legacy-white flex items-center justify-center">
+      <main className="min-h-screen py-24 px-6 bg-transparent text-text flex items-center justify-center">
         <div className="max-w-md mx-auto text-center space-y-4">
           <h1 className="text-3xl font-black">Product Not Found</h1>
-          <p className="text-sm text-legacy-slate-500">The requested item could not be located in our catalog.</p>
+          <p className="text-sm text-text-muted">The requested item could not be located in our catalog.</p>
           <Link
             href="/products"
-            className="inline-flex items-center gap-2 bg-legacy-indigo-600 text-legacy-white font-bold text-xs px-6 py-3 rounded-xl shadow-lg"
+            className="inline-flex items-center gap-2 bg-accent text-on-accent font-bold text-xs px-6 py-3 rounded-xl shadow-lg"
           >
             Back to Catalog
           </Link>
@@ -175,25 +175,25 @@ export default async function ProductPage({
   })) || [];
 
   return (
-    <main className="min-h-screen bg-legacy-slate-50 dark:bg-legacy-night text-legacy-slate-900 dark:text-legacy-white transition-colors duration-300 pb-24 pt-6 px-4 sm:px-6 lg:px-12">
+    <main className="min-h-screen bg-transparent text-text transition-colors duration-300 pb-24 pt-6 px-4 sm:px-6 lg:px-12">
       <div className="max-w-7xl mx-auto space-y-12">
         
         {/* BREADCRUMB NAVIGATION */}
         <div>
-          <nav className="flex items-center gap-2 text-xs font-semibold text-legacy-slate-500 dark:text-legacy-slate-400 overflow-x-auto pb-2">
-            <Link href="/" className="hover:text-legacy-emerald-600 dark:hover:text-legacy-emerald-300 flex items-center gap-1">
+          <nav className="flex items-center gap-2 text-xs font-semibold text-text-muted overflow-x-auto pb-2">
+            <Link href="/" className="hover:text-heading flex items-center gap-1">
               <Home className="h-3.5 w-3.5" /> Home
             </Link>
             <ChevronRight className="h-3.5 w-3.5 opacity-50" />
-            <Link href="/products" className="hover:text-legacy-emerald-600 dark:hover:text-legacy-emerald-300">
+            <Link href="/products" className="hover:text-heading">
               Products
             </Link>
             <ChevronRight className="h-3.5 w-3.5 opacity-50" />
-            <Link href={`/products?category=${encodeURIComponent(product.category)}`} className="hover:text-legacy-emerald-600 dark:hover:text-legacy-emerald-300">
+            <Link href={`/products?category=${encodeURIComponent(product.category)}`} className="hover:text-heading">
               {product.category}
             </Link>
             <ChevronRight className="h-3.5 w-3.5 opacity-50" />
-            <span className="text-legacy-slate-900 dark:text-legacy-white truncate max-w-[200px]">{product.title}</span>
+            <span className="text-heading truncate max-w-[200px]">{product.title}</span>
           </nav>
 
           {/* HERO PRODUCT GRID - TWO EQUAL HEIGHT COLUMNS */}
@@ -205,7 +205,7 @@ export default async function ProductPage({
             </div>
 
             {/* RIGHT COLUMN — FUTURISTIC PRODUCT ACTION CARD */}
-            <div className="lg:col-span-5 bg-legacy-white dark:bg-legacy-zinc-900/80 border border-legacy-slate-200/80 dark:border-legacy-zinc-800/80 rounded-3xl p-6 sm:p-8 shadow-sm dark:shadow-2xl">
+            <div className="lg:col-span-5 liquid-glass-card p-6 sm:p-8">
               <ProductClient product={product} images={images} />
             </div>
 
@@ -213,27 +213,27 @@ export default async function ProductPage({
         </div>
 
         {/* SLEEK & MINIMAL TRUST STRIP (REPLACES BULKY CARDS) */}
-        <div className="py-4 px-6 rounded-2xl bg-legacy-white dark:bg-legacy-zinc-900/60 border border-legacy-slate-200/80 dark:border-legacy-zinc-800 flex flex-wrap items-center justify-around gap-4 text-xs font-bold text-legacy-slate-700 dark:text-legacy-slate-300 shadow-sm">
+        <div className="py-4 px-6 rounded-2xl liquid-glass-pill flex flex-wrap items-center justify-around gap-4 text-xs font-bold text-text">
           <span className="flex items-center gap-2">
-            <Truck className="h-4 w-4 text-legacy-emerald-500" /> Free Express Shipping
+            <Truck className="h-4 w-4 text-accent" /> Free Express Shipping
           </span>
-          <span className="text-legacy-slate-300 dark:text-legacy-zinc-700 hidden sm:inline">•</span>
+          <span className="text-text hidden sm:inline">•</span>
           <span className="flex items-center gap-2">
-            <RotateCcw className="h-4 w-4 text-legacy-emerald-500" /> 7-Day Easy Returns
+            <RotateCcw className="h-4 w-4 text-accent" /> 7-Day Easy Returns
           </span>
-          <span className="text-legacy-slate-300 dark:text-legacy-zinc-700 hidden sm:inline">•</span>
+          <span className="text-text hidden sm:inline">•</span>
           <span className="flex items-center gap-2">
-            <Headset className="h-4 w-4 text-legacy-emerald-500" /> 24/7 Expert Support
+            <Headset className="h-4 w-4 text-accent" /> 24/7 Expert Support
           </span>
-          <span className="text-legacy-slate-300 dark:text-legacy-zinc-700 hidden sm:inline">•</span>
+          <span className="text-text hidden sm:inline">•</span>
           <span className="flex items-center gap-2">
-            <Award className="h-4 w-4 text-legacy-emerald-500" /> 100% Genuine Guarantee
+            <Award className="h-4 w-4 text-accent" /> 100% Genuine Guarantee
           </span>
         </div>
 
         {/* COMPACT & CLEAN CUSTOMER REVIEWS */}
         {formattedReviews && formattedReviews.length > 0 && (
-          <section className="bg-legacy-white dark:bg-legacy-zinc-900/80 border border-legacy-slate-200/80 dark:border-legacy-zinc-800/80 rounded-3xl p-6 sm:p-8 shadow-sm">
+          <section className="liquid-glass-card p-6 sm:p-8">
             <ProductReviewsCarousel
               productId={product._id}
               initialReviews={formattedReviews}
@@ -242,56 +242,56 @@ export default async function ProductPage({
         )}
 
         {/* FAQ ACCORDION */}
-        <div className="bg-legacy-white dark:bg-legacy-zinc-900/80 border border-legacy-slate-200/80 dark:border-legacy-zinc-800/80 rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
-          <div className="flex items-center justify-between border-b border-legacy-slate-100 dark:border-legacy-zinc-800 pb-3">
-            <h2 className="text-lg font-extrabold tracking-tight text-legacy-slate-900 dark:text-legacy-white">
+        <div className="liquid-glass-card p-6 sm:p-8 space-y-4">
+          <div className="flex items-center justify-between border-b border-border-subtle pb-3">
+            <h2 className="text-lg font-extrabold tracking-tight text-heading">
               Frequently Asked Questions
             </h2>
-            <span className="text-xs text-legacy-slate-400">Shipping, returns & policies</span>
+            <span className="text-xs text-text-muted">Shipping, returns & policies</span>
           </div>
 
           <Accordion type="single" collapsible className="space-y-2">
             <AccordionItem 
               value="shipping" 
-              className="border border-legacy-slate-200 dark:border-legacy-zinc-800 rounded-xl px-5 bg-legacy-slate-50 dark:bg-legacy-zinc-800/40 shadow-sm"
+              className="border border-border rounded-xl px-5 bg-surface-glass shadow-sm"
             >
-              <AccordionTrigger className="py-3 text-xs font-bold text-legacy-slate-900 dark:text-legacy-white hover:no-underline">
+              <AccordionTrigger className="py-3 text-xs font-bold text-heading hover:no-underline">
                 <span className="flex items-center gap-2.5">
-                  <Truck className="h-3.5 w-3.5 text-legacy-emerald-500" />
+                  <Truck className="h-3.5 w-3.5 text-accent" />
                   What are your delivery timelines?
                 </span>
               </AccordionTrigger>
-              <AccordionContent className="pb-3 text-xs text-legacy-slate-600 dark:text-legacy-slate-300 leading-relaxed">
+              <AccordionContent className="pb-3 text-xs text-text leading-relaxed">
                 Standard delivery takes 3 to 5 business days across metro cities. Express priority dispatch is available at checkout for next-day delivery.
               </AccordionContent>
             </AccordionItem>
 
             <AccordionItem 
               value="returns" 
-              className="border border-legacy-slate-200 dark:border-legacy-zinc-800 rounded-xl px-5 bg-legacy-slate-50 dark:bg-legacy-zinc-800/40 shadow-sm"
+              className="border border-border rounded-xl px-5 bg-surface-glass shadow-sm"
             >
-              <AccordionTrigger className="py-3 text-xs font-bold text-legacy-slate-900 dark:text-legacy-white hover:no-underline">
+              <AccordionTrigger className="py-3 text-xs font-bold text-heading hover:no-underline">
                 <span className="flex items-center gap-2.5">
-                  <RotateCcw className="h-3.5 w-3.5 text-legacy-emerald-500" />
+                  <RotateCcw className="h-3.5 w-3.5 text-accent" />
                   How do returns and exchanges work?
                 </span>
               </AccordionTrigger>
-              <AccordionContent className="pb-3 text-xs text-legacy-slate-600 dark:text-legacy-slate-300 leading-relaxed">
+              <AccordionContent className="pb-3 text-xs text-text leading-relaxed">
                 You can request a hassle-free return or exchange within 7 days of delivery directly from your account profile. Pickup is scheduled from your delivery address.
               </AccordionContent>
             </AccordionItem>
 
             <AccordionItem 
               value="support" 
-              className="border border-legacy-slate-200 dark:border-legacy-zinc-800 rounded-xl px-5 bg-legacy-slate-50 dark:bg-legacy-zinc-800/40 shadow-sm"
+              className="border border-border rounded-xl px-5 bg-surface-glass shadow-sm"
             >
-              <AccordionTrigger className="py-3 text-xs font-bold text-legacy-slate-900 dark:text-legacy-white hover:no-underline">
+              <AccordionTrigger className="py-3 text-xs font-bold text-heading hover:no-underline">
                 <span className="flex items-center gap-2.5">
-                  <Headset className="h-3.5 w-3.5 text-legacy-emerald-500" />
+                  <Headset className="h-3.5 w-3.5 text-accent" />
                   How can I get assistance with my order?
                 </span>
               </AccordionTrigger>
-              <AccordionContent className="pb-3 text-xs text-legacy-slate-600 dark:text-legacy-slate-300 leading-relaxed">
+              <AccordionContent className="pb-3 text-xs text-text leading-relaxed">
                 Our support team is available 24/7 via live chat or email at support@ionyx.com.
               </AccordionContent>
             </AccordionItem>
@@ -302,10 +302,10 @@ export default async function ProductPage({
         {relatedProducts.length > 0 && (
           <div className="space-y-6">
             <div className="flex items-center justify-between">
-              <h2 className="text-xl font-extrabold text-legacy-slate-900 dark:text-legacy-white tracking-tight">
+              <h2 className="text-xl font-extrabold text-heading tracking-tight">
                 You Might Also Like
               </h2>
-              <Link href="/products" className="text-xs font-bold text-legacy-emerald-600 dark:text-legacy-emerald-300 hover:underline">
+              <Link href="/products" className="text-xs font-bold text-accent hover:underline">
                 View All →
               </Link>
             </div>

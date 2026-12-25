@@ -360,11 +360,11 @@ if (addressLine) {
   /* ================= UI ================= */
 
   return (
-    <main className="max-w-7xl mx-auto px-4 py-8 bg-background text-foreground">
+    <main className="max-w-7xl mx-auto px-4 py-8 bg-transparent text-text">
       {/* Success Celebration Header */}
       <div className="text-center mb-8">
-        <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-legacy-green-100 dark:bg-legacy-green-900/30 mb-4">
-          <CheckCircle2 className="h-10 w-10 text-legacy-green-600 dark:text-legacy-green-400" />
+        <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-success/15 mb-4">
+          <CheckCircle2 className="h-10 w-10 text-success" />
         </div>
         <h1 className="text-3xl md:text-4xl font-bold mb-2">
           Thank You, {customerName.split(' ')[0]}! 🎉
@@ -377,22 +377,22 @@ if (addressLine) {
       {/* Order Stats Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
         <Card className="p-4 text-center">
-          <Package className="h-5 w-5 mx-auto mb-2 text-legacy-emerald-600" />
+          <Package className="h-5 w-5 mx-auto mb-2 text-accent" />
           <p className="text-2xl font-bold">{items.length}</p>
           <p className="text-xs text-muted-foreground">Items</p>
         </Card>
         <Card className="p-4 text-center">
-          <Calendar className="h-5 w-5 mx-auto mb-2 text-legacy-blue-600" />
+          <Calendar className="h-5 w-5 mx-auto mb-2 text-accent" />
           <p className="text-sm font-medium">{new Date(createdAt).toLocaleDateString()}</p>
           <p className="text-xs text-muted-foreground">Order Date</p>
         </Card>
         <Card className="p-4 text-center">
-          <Clock className="h-5 w-5 mx-auto mb-2 text-legacy-amber-600" />
+          <Clock className="h-5 w-5 mx-auto mb-2 text-accent" />
           <p className="text-sm font-medium">{estimatedDelivery}</p>
           <p className="text-xs text-muted-foreground">Est. Delivery</p>
         </Card>
         <Card className="p-4 text-center">
-          <Award className="h-5 w-5 mx-auto mb-2 text-legacy-green-600" />
+          <Award className="h-5 w-5 mx-auto mb-2 text-success" />
           <p className="text-2xl font-bold">{formatCurrency(total)}</p>
           <p className="text-xs text-muted-foreground">Total</p>
         </Card>
@@ -516,7 +516,7 @@ if (addressLine) {
             </h2>
 
             <div className="flex items-center gap-3">
-              <div className="bg-legacy-emerald-100 dark:bg-legacy-emerald-900/30 rounded-lg p-2">
+              <div className="bg-accent/15 rounded-lg p-2">
                 {getPaymentIcon(payment.method || '')}
               </div>
               <div>
@@ -530,16 +530,16 @@ if (addressLine) {
             </div>
 
             {/* Payment Success Badge */}
-            <div className="mt-4 p-3 bg-legacy-green-50 dark:bg-legacy-green-950/20 rounded-lg flex items-center gap-2 text-sm">
-              <CheckCircle2 className="h-4 w-4 text-legacy-green-600" />
-              <span className="text-legacy-green-700 dark:text-legacy-green-300">Payment Successful</span>
+            <div className="mt-4 p-3 bg-success/15 rounded-lg flex items-center gap-2 text-sm">
+              <CheckCircle2 className="h-4 w-4 text-success" />
+              <span className="text-success">Payment Successful</span>
             </div>
 
             {/* Delivery Estimate */}
-            <div className="mt-4 p-3 bg-legacy-amber-50 dark:bg-legacy-amber-950/20 rounded-lg">
+            <div className="mt-4 p-3 bg-accent/15 rounded-lg">
               <div className="flex items-center gap-2 text-sm">
-                <Truck className="h-4 w-4 text-legacy-amber-600" />
-                <span className="text-legacy-amber-700 dark:text-legacy-amber-300">
+                <Truck className="h-4 w-4 text-accent" />
+                <span className="text-accent">
                   Estimated delivery: {estimatedDelivery}
                 </span>
               </div>
@@ -558,14 +558,14 @@ if (addressLine) {
               <div className="flex justify-between text-sm">
                 <span className="text-muted-foreground">Shipping</span>
                 {shipping === 0 ? (
-                  <span className="text-legacy-green-600">FREE</span>
+                  <span className="text-success">FREE</span>
                 ) : (
                   <span>{formatCurrency(shipping)}</span>
                 )}
               </div>
 
               {discount > 0 && (
-                <div className="flex justify-between text-sm text-legacy-green-600">
+                <div className="flex justify-between text-sm text-success">
                   <span>Discount</span>
                   <span>-{formatCurrency(discount)}</span>
                 </div>
@@ -575,7 +575,7 @@ if (addressLine) {
 
               <div className="flex justify-between font-bold text-xl">
                 <span>Total</span>
-                <span className="text-legacy-emerald-600">{formatCurrency(total)}</span>
+                <span className="text-accent">{formatCurrency(total)}</span>
               </div>
             </div>
           </Card>

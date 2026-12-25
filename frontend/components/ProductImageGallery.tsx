@@ -51,7 +51,7 @@ export default function ProductImageGallery({
         onMouseEnter={() => setIsZoomed(true)}
         onMouseLeave={() => setIsZoomed(false)}
         onMouseMove={handleMouseMove}
-        className="relative h-[380px] sm:h-[460px] lg:h-[500px] w-full rounded-3xl overflow-hidden group border border-legacy-slate-200/80 dark:border-legacy-zinc-800/80 bg-legacy-white dark:bg-legacy-zinc-900/70 shadow-sm flex items-center justify-center p-6 sm:p-8 cursor-crosshair"
+        className="relative h-[380px] sm:h-[460px] lg:h-[500px] w-full rounded-3xl overflow-hidden group border border-border/80 bg-surface shadow-sm flex items-center justify-center p-6 sm:p-8 cursor-crosshair"
       >
         {/* ULTRA-SUBTLE AMBIENT GLOW */}
         <div
@@ -60,15 +60,14 @@ export default function ProductImageGallery({
         />
 
         {/* SOFT EDGE FADE VIGNETTE */}
-        <div className="absolute inset-0 bg-legacy-gallery-vignette pointer-events-none z-10" />
-
+        <div className="absolute inset-0 bg-gallery-vignette pointer-events-none z-10" />
         {/* FOREGROUND PRODUCT IMAGE - INTERACTIVE LENS ZOOM */}
         <div className="relative z-20 w-full h-full overflow-hidden flex items-center justify-center pointer-events-none">
           <img
             key={activeIndex}
             src={images[activeIndex]}
             alt={title}
-            className="w-full h-full object-contain p-2 sm:p-4 filter drop-shadow-[0_10px_22px_rgba(0,0,0,0.1)] dark:drop-shadow-[0_15px_28px_rgba(0,0,0,0.6)] transition-transform ease-out"
+            className="w-full h-full object-contain p-2 sm:p-4 filter drop-shadow-[0_15px_28px_var(--color-shadow-deep)] transition-transform ease-out"
             style={{
               transformOrigin: `${zoomPos.x}% ${zoomPos.y}%`,
               transform: isZoomed ? "scale(2.2)" : "scale(1)",
@@ -78,8 +77,8 @@ export default function ProductImageGallery({
         </div>
 
         {/* HOVER ZOOM HINT BADGE */}
-        <div className="absolute bottom-4 left-4 z-30 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-legacy-slate-900/80 text-legacy-white text-[11px] font-medium backdrop-blur-md">
-          <ZoomIn className="h-3.5 w-3.5 text-legacy-emerald-400" />
+        <div className="absolute bottom-4 left-4 z-30 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-bg-deep/80 text-heading text-[11px] font-medium backdrop-blur-md">
+          <ZoomIn className="h-3.5 w-3.5 text-accent" />
           <span>Hover to inspect fine detail</span>
         </div>
 
@@ -90,7 +89,7 @@ export default function ProductImageGallery({
             e.stopPropagation();
             setIsFullscreen(true);
           }}
-          className="absolute top-4 right-4 z-30 p-3 rounded-full bg-legacy-white/90 dark:bg-legacy-zinc-900/90 backdrop-blur-xl text-legacy-slate-700 dark:text-legacy-white border border-legacy-slate-200 dark:border-legacy-white/10 hover:border-legacy-emerald-500 opacity-0 group-hover:opacity-100 transition-all duration-300 hover:scale-110 shadow-lg cursor-pointer"
+          className="absolute top-4 right-4 z-30 p-3 rounded-full bg-surface/90 backdrop-blur-xl text-text border border-border hover:border-accent/45 opacity-0 group-hover:opacity-100 transition-all duration-300 hover:scale-110 shadow-lg cursor-pointer"
           aria-label="View Fullscreen Lightbox"
         >
           <Maximize2 className="h-4 w-4" />
@@ -112,8 +111,8 @@ export default function ProductImageGallery({
                   relative h-16 w-16 sm:h-20 sm:w-20 rounded-2xl overflow-hidden transition-all duration-300 p-2 border flex items-center justify-center cursor-pointer
                   ${
                     isActive
-                      ? "border-legacy-emerald-500 dark:border-legacy-emerald-400 ring-2 ring-legacy-emerald-500/30 bg-legacy-white dark:bg-legacy-zinc-900 scale-105 shadow-md"
-                      : "border-legacy-slate-200 dark:border-legacy-zinc-800 bg-legacy-white/60 dark:bg-legacy-zinc-900/40 opacity-70 hover:opacity-100 hover:scale-105"
+                      ? "border-accent/45 ring-2 ring-accent/30 bg-surface scale-105 shadow-md"
+                      : "border-border bg-surface/60 opacity-70 hover:opacity-100 hover:scale-105"
                   }
                 `}
               >
@@ -133,17 +132,17 @@ export default function ProductImageGallery({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 bg-legacy-black/95 backdrop-blur-2xl flex flex-col justify-between p-4 sm:p-6 animate-in fade-in duration-300"
+          className="fixed inset-0 z-50 bg-bg-deep/95 backdrop-blur-2xl flex flex-col justify-between p-4 sm:p-6 animate-in fade-in duration-300"
         >
           {/* Top Bar with Title & Close Button */}
           <div className="flex items-center justify-between z-10 max-w-6xl w-full mx-auto">
-            <span className="text-sm font-semibold text-legacy-white/80 line-clamp-1 max-w-md">
+            <span className="text-sm font-semibold text-heading/80 line-clamp-1 max-w-md">
               {title} ({activeIndex + 1} of {images.length})
             </span>
             <button
               type="button"
               onClick={() => setIsFullscreen(false)}
-              className="p-2.5 rounded-full bg-legacy-white/10 hover:bg-legacy-white/20 text-legacy-white transition cursor-pointer"
+              className="p-2.5 rounded-full bg-surface/10 hover:bg-surface/20 text-heading transition cursor-pointer"
               aria-label="Close Lightbox"
             >
               <X className="h-5 w-5" />
@@ -158,7 +157,7 @@ export default function ProductImageGallery({
                 onClick={() =>
                   setActiveIndex((prev) => (prev - 1 + images.length) % images.length)
                 }
-                className="absolute left-2 sm:left-6 z-20 p-3 rounded-full bg-legacy-black/50 hover:bg-legacy-black/80 text-legacy-white border border-legacy-white/10 backdrop-blur-md transition hover:scale-110 cursor-pointer"
+                className="absolute left-2 sm:left-6 z-20 p-3 rounded-full bg-bg-deep/50 hover:bg-bg-deep/80 text-heading border border-border/10 backdrop-blur-md transition hover:scale-110 cursor-pointer"
                 aria-label="Previous Image"
               >
                 <ChevronLeft className="h-6 w-6" />
@@ -176,7 +175,7 @@ export default function ProductImageGallery({
               <button
                 type="button"
                 onClick={() => setActiveIndex((prev) => (prev + 1) % images.length)}
-                className="absolute right-2 sm:right-6 z-20 p-3 rounded-full bg-legacy-black/50 hover:bg-legacy-black/80 text-legacy-white border border-legacy-white/10 backdrop-blur-md transition hover:scale-110 cursor-pointer"
+                className="absolute right-2 sm:right-6 z-20 p-3 rounded-full bg-bg-deep/50 hover:bg-bg-deep/80 text-heading border border-border/10 backdrop-blur-md transition hover:scale-110 cursor-pointer"
                 aria-label="Next Image"
               >
                 <ChevronRight className="h-6 w-6" />
@@ -194,8 +193,8 @@ export default function ProductImageGallery({
                   onClick={() => setActiveIndex(idx)}
                   className={`h-14 w-14 rounded-xl overflow-hidden p-1.5 border transition cursor-pointer shrink-0 ${
                     activeIndex === idx
-                      ? "border-legacy-emerald-400 ring-2 ring-legacy-emerald-400/40 bg-legacy-white/10 scale-105"
-                      : "border-legacy-white/10 opacity-50 hover:opacity-100"
+                      ? "border-accent/45 ring-2 ring-accent/40 bg-surface/10 scale-105"
+                      : "border-border/10 opacity-50 hover:opacity-100"
                   }`}
                 >
                   <img src={img} alt="Thumb" className="w-full h-full object-contain" />

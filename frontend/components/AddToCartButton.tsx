@@ -88,16 +88,10 @@ export default function AddToCartButton({
       disabled={loading || outOfStock}
       size="lg"
       variant="outline"
-      className={`
-        w-full font-semibold text-sm 
-        text-legacy-white hover:text-legacy-white
-        dark:border-legacy-white/40
-        dark:text-legacy-white
-        dark:hover:bg-legacy-white/10
-        ${
+      className={`w-full font-semibold text-sm text-heading hover:text-heading${
           outOfStock
-            ? "bg-legacy-gray-300 text-legacy-gray-700 cursor-not-allowed"
-            : "bg-legacy-black text-legacy-white hover:bg-legacy-black/80"
+            ? "bg-surface-glass-strong text-text cursor-not-allowed"
+            : "bg-bg-deep/75 text-heading hover:bg-bg-deep/80"
         }
         ${className}
       `}

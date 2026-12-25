@@ -66,17 +66,17 @@ export default function PincodeDeliveryEstimator() {
   };
 
   return (
-    <div className="rounded-2xl border border-legacy-slate-200 dark:border-legacy-zinc-800 bg-legacy-slate-50/70 dark:bg-legacy-zinc-800/40 p-4 space-y-3 transition-all">
+    <div className="rounded-2xl border border-border bg-surface-glass/70 p-4 space-y-3 transition-all">
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-legacy-slate-700 dark:text-legacy-slate-300">
-          <MapPin className="h-4 w-4 text-legacy-emerald-600 dark:text-legacy-emerald-400" />
+        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-text">
+          <MapPin className="h-4 w-4 text-accent" />
           <span>Delivery &amp; Service Availability</span>
         </div>
         {savedPincode && (
           <button
             type="button"
             onClick={handleReset}
-            className="text-[11px] font-semibold text-legacy-emerald-600 dark:text-legacy-emerald-400 hover:underline"
+            className="text-[11px] font-semibold text-accent hover:underline"
           >
             Change PIN
           </button>
@@ -96,26 +96,26 @@ export default function PincodeDeliveryEstimator() {
                 if (error) setError(null);
               }}
               placeholder="Enter 6-digit Pincode (e.g. 700001)"
-              className="w-full bg-legacy-white dark:bg-legacy-zinc-900 border border-legacy-slate-200 dark:border-legacy-zinc-700 rounded-xl px-3.5 py-2.5 text-xs text-legacy-slate-800 dark:text-legacy-slate-100 placeholder:text-legacy-slate-400 focus:outline-none focus:ring-2 focus:ring-legacy-emerald-500 focus:border-transparent transition"
+              className="w-full bg-surface border border-border rounded-xl px-3.5 py-2.5 text-xs text-heading placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition"
             />
           </div>
           <button
             type="submit"
             disabled={isChecking || pincode.length !== 6}
-            className="px-4 py-2.5 bg-legacy-emerald-600 hover:bg-legacy-emerald-500 disabled:bg-legacy-slate-300 dark:disabled:bg-legacy-zinc-700 text-legacy-white rounded-xl text-xs font-bold transition shadow-sm disabled:cursor-not-allowed"
+            className="px-4 py-2.5 bg-accent hover:bg-accent-hover disabled:bg-surface-glass-strong text-on-accent rounded-xl text-xs font-bold transition shadow-sm disabled:cursor-not-allowed"
           >
             {isChecking ? "Checking..." : "Check"}
           </button>
         </form>
       ) : (
         <div className="space-y-2.5 pt-1">
-          <div className="flex items-start gap-2.5 text-xs text-legacy-slate-700 dark:text-legacy-slate-200">
-            <CheckCircle2 className="h-4 w-4 text-legacy-emerald-600 dark:text-legacy-emerald-400 mt-0.5 shrink-0" />
+          <div className="flex items-start gap-2.5 text-xs text-text">
+            <CheckCircle2 className="h-4 w-4 text-accent mt-0.5 shrink-0" />
             <div>
-              <p className="font-bold text-legacy-slate-900 dark:text-legacy-white">
-                Delivery available to <span className="underline decoration-legacy-emerald-500">{savedPincode}</span>
+              <p className="font-bold text-heading">
+                Delivery available to <span className="underline decoration-accent">{savedPincode}</span>
               </p>
-              <p className="text-legacy-emerald-600 dark:text-legacy-emerald-400 font-semibold mt-0.5">
+              <p className="text-accent font-semibold mt-0.5">
                 Estimated Delivery by {estimatedDate}
               </p>
             </div>
@@ -124,19 +124,19 @@ export default function PincodeDeliveryEstimator() {
       )}
 
       {error && (
-        <p className="text-[11px] text-legacy-rose-500 font-medium flex items-center gap-1">
+        <p className="text-[11px] text-error font-medium flex items-center gap-1">
           <AlertCircle className="h-3 w-3" /> {error}
         </p>
       )}
 
       {/* Conversion Badges */}
-      <div className="grid grid-cols-2 gap-2 pt-2 border-t border-legacy-slate-200/60 dark:border-legacy-zinc-700/60 text-[11px] text-legacy-slate-600 dark:text-legacy-slate-400 font-medium">
+      <div className="grid grid-cols-2 gap-2 pt-2 border-t border-border/60 text-[11px] text-text font-medium">
         <span className="flex items-center gap-1.5">
-          <Truck className="h-3.5 w-3.5 text-legacy-emerald-500 shrink-0" />
+          <Truck className="h-3.5 w-3.5 text-accent shrink-0" />
           <span>Free delivery &gt; ₹9,999</span>
         </span>
         <span className="flex items-center gap-1.5">
-          <RotateCcw className="h-3.5 w-3.5 text-legacy-emerald-500 shrink-0" />
+          <RotateCcw className="h-3.5 w-3.5 text-accent shrink-0" />
           <span>7-Day Easy Returns</span>
         </span>
       </div>
