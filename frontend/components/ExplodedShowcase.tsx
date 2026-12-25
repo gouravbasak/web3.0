@@ -577,9 +577,9 @@ export default function ExplodedShowcase({
           className="pointer-events-none absolute w-[22rem] h-[22rem] sm:w-[34rem] sm:h-[34rem] rounded-full bg-showcase-halo md:blur-[120px] opacity-60 will-change-transform"
         />
 
-        {/* Subtle corner watermark label */}
+        {/* Subtle corner watermark label (no backdrop-blur on mobile inside sticky stage) */}
         <div className="pointer-events-none absolute top-6 sm:top-8 left-1/2 -translate-x-1/2 z-20">
-          <span className="liquid-glass-pill inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-heading/90">
+          <span className="bg-surface-elevated border border-border md:bg-surface-glass md:backdrop-blur-[16px] inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-heading/90">
             <Sparkles className="h-3 w-3 text-accent" />
             <span>Inside The Architecture</span>
           </span>

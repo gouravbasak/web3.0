@@ -37,10 +37,10 @@ export default function WhatsAppButton() {
     let lastY = window.scrollY;
     const onScroll = () => {
       const currentY = window.scrollY;
-      if (currentY > 120 && currentY > lastY + 4) {
-        setIsShrunk(true);
-      } else if (currentY < lastY - 4 || currentY <= 120) {
-        setIsShrunk(false);
+      if (currentY > 120 && currentY > lastY + 8) {
+        setIsShrunk((prev) => (prev ? prev : true));
+      } else if (currentY < lastY - 8 || currentY <= 120) {
+        setIsShrunk((prev) => (prev ? false : prev));
       }
       lastY = currentY;
     };
@@ -84,25 +84,21 @@ export default function WhatsAppButton() {
         onMouseEnter={() => setShowTooltip(true)}
         onMouseLeave={() => setShowTooltip(false)}
         aria-label="Chat with IONYX Store on WhatsApp"
-        className={`amber-shine-btn group relative flex items-center justify-center rounded-full bg-btn-primary hover:bg-btn-primary-hover text-btn-primary-fg border border-border-highlight shadow-cta-float transition-all duration-300 hover:scale-105 active:scale-95 ${
-          isShrunk
-            ? "w-11 h-11 sm:w-14 sm:h-14"
-            : "w-12 h-12 sm:w-14 sm:h-14"
+        className={`amber-shine-btn group relative flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-btn-primary hover:bg-btn-primary-hover text-btn-primary-fg border border-border-highlight shadow-cta-float transition-transform duration-200 hover:scale-105 active:scale-95 ${
+          isShrunk ? "scale-[0.88] sm:scale-100" : "scale-100"
         }`}
       >
-        {/* Subtle ambient amber pulse */}
+        {/* Subtle ambient amber pulse (desktop only to keep mobile compositor idle) */}
         <span
           aria-hidden="true"
-          className="absolute -inset-1.5 rounded-full bg-accent/28 animate-ping -z-10 group-hover:opacity-0 [animation-duration:2.8s]"
+          className="hidden md:block absolute -inset-1.5 rounded-full bg-accent/28 animate-ping -z-10 group-hover:opacity-0 [animation-duration:2.8s]"
         />
 
         <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 24 24"
           fill="currentColor"
-          className={`relative z-10 transition-all duration-300 ${
-            isShrunk ? "w-5 h-5 sm:w-7 sm:h-7" : "w-6 h-6 sm:w-7 sm:h-7"
-          }`}
+          className="relative z-10 w-6 h-6 sm:w-7 sm:h-7"
           aria-hidden="true"
         >
           <path

@@ -234,8 +234,8 @@ export default function UniversalLanding({
             >
               {/* Eyebrow Chip */}
               <motion.div
-                initial={{ opacity: 0, y: 16, filter: "blur(6px)" }}
-                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, ease: EASE_LUXE }}
                 className="liquid-glass-pill inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-2xl sm:rounded-full text-heading/90 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.1em] sm:tracking-[0.2em] leading-snug max-w-full"
               >
@@ -255,8 +255,8 @@ export default function UniversalLanding({
                   {HEADLINE_LINE_1.map((word, idx) => (
                     <motion.span
                       key={word}
-                      initial={{ opacity: 0, y: 24, filter: "blur(8px)" }}
-                      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
                       transition={{
                         duration: 0.72,
                         delay: 0.1 + idx * 0.08,
@@ -272,8 +272,8 @@ export default function UniversalLanding({
                   {HEADLINE_LINE_2.map((word, idx) => (
                     <motion.span
                       key={word}
-                      initial={{ opacity: 0, y: 24, filter: "blur(8px)" }}
-                      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
                       transition={{
                         duration: 0.72,
                         delay: 0.34 + idx * 0.08,
@@ -289,8 +289,8 @@ export default function UniversalLanding({
 
               {/* Subtext */}
               <motion.p
-                initial={{ opacity: 0, y: 18, filter: "blur(6px)" }}
-                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.56, ease: EASE_LUXE }}
                 className="text-text/92 text-base sm:text-lg max-w-xl leading-relaxed"
               >
@@ -301,8 +301,8 @@ export default function UniversalLanding({
 
               {/* CTAs */}
               <motion.div
-                initial={{ opacity: 0, y: 18, filter: "blur(6px)" }}
-                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.68, ease: EASE_LUXE }}
                 className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4"
               >
@@ -366,11 +366,10 @@ export default function UniversalLanding({
                 <motion.div
                   initial={{
                     opacity: 0,
-                    y: 36,
-                    scale: 0.94,
-                    filter: "blur(10px)",
+                    y: 30,
+                    scale: 0.96,
                   }}
-                  animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
                   transition={{
                     type: "spring",
                     stiffness: 115,
@@ -618,8 +617,8 @@ export default function UniversalLanding({
 
         <div className="max-w-7xl mx-auto relative z-10">
           <motion.div
-            initial={{ opacity: 0, y: 20, filter: "blur(6px)" }}
-            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: "some" }}
             transition={{ duration: 0.65, ease: EASE_LUXE }}
             className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6"
@@ -651,8 +650,8 @@ export default function UniversalLanding({
             {COLLECTIONS.map((col, idx) => (
               <motion.div
                 key={col.href}
-                initial={{ opacity: 0, y: 26, filter: "blur(8px)" }}
-                whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: "some" }}
                 transition={{
                   duration: 0.65,
@@ -752,8 +751,8 @@ export default function UniversalLanding({
             return (
               <motion.div
                 key={item.title}
-                initial={{ opacity: 0, y: 24, filter: "blur(8px)" }}
-                whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: "some" }}
                 transition={{
                   duration: 0.65,

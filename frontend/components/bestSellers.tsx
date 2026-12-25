@@ -98,8 +98,8 @@ export default function BestSellers() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20, filter: "blur(6px)" }}
-          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: "some" }}
           transition={{ duration: 0.65, ease: EASE_LUXE }}
           className="mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-6"
@@ -141,8 +141,8 @@ export default function BestSellers() {
 
             return (
               <motion.div
-                initial={{ opacity: 0, y: 28, filter: "blur(8px)" }}
-                whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: "some" }}
                 transition={{ duration: 0.72, ease: EASE_LUXE }}
                 className="max-w-4xl mx-auto"
@@ -235,8 +235,8 @@ export default function BestSellers() {
               return (
                 <motion.div
                   key={p._id}
-                  initial={{ opacity: 0, y: 24, filter: "blur(8px)" }}
-                  whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  initial={{ opacity: 0, y: 22 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: "some" }}
                   transition={{
                     duration: 0.65,
