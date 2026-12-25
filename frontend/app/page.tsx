@@ -55,7 +55,7 @@ export default async function HomePage() {
   const { ads, hasAdminSelected } = await getAds();
 
   return (
-    <main className="w-full luxury-mocha-bg text-[#F7EFE3] font-sans overflow-x-clip">
+    <main className="w-full luxury-mocha-bg text-text font-sans overflow-x-clip">
       <ScrollProgressHairline />
       {/* HERO + ASYMMETRIC BENTO COLLECTIONS + TRUST */}
       <Landing initialAds={ads} initialHasAdminSelected={hasAdminSelected} />

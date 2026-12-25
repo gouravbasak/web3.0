@@ -166,7 +166,7 @@ export default function AdminNewProductPage() {
           <Button
             size="sm"
             onClick={saveProduct}
-            className="bg-green-600 hover:bg-green-700"
+            className="bg-admin-green-600 hover:bg-admin-green-700"
           >
             <Save className="h-4 w-4 mr-1" />
             Save
@@ -188,7 +188,7 @@ export default function AdminNewProductPage() {
               {/* Product Name - Compact */}
               <Card className="p-4">
                 <label className="text-sm font-medium block mb-1">
-                  Product Name <span className="text-red-500">*</span>
+                  Product Name <span className="text-admin-red-500">*</span>
                 </label>
                 <Input
                   value={form.title}
@@ -268,12 +268,12 @@ export default function AdminNewProductPage() {
               </Card>
 
               {/* Mandatory Indian Disclosures (Legal Metrology) */}
-              <Card className="p-4 border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/30 dark:bg-emerald-950/10">
+              <Card className="p-4 border-admin-emerald-200 dark:border-admin-emerald-900/60 bg-admin-emerald-50/30 dark:bg-admin-emerald-950/10">
                 <div className="flex items-center justify-between mb-1">
-                  <p className="text-sm font-semibold text-emerald-800 dark:text-emerald-300">
+                  <p className="text-sm font-semibold text-admin-emerald-800 dark:text-admin-emerald-300">
                     Mandatory Indian Disclosures (Legal Metrology)
                   </p>
-                  <span className="text-[10px] font-bold uppercase tracking-wider bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded">
+                  <span className="text-[10px] font-bold uppercase tracking-wider bg-admin-emerald-100 dark:bg-admin-emerald-900/50 text-admin-emerald-700 dark:text-admin-emerald-300 px-2 py-0.5 rounded">
                     India Rule Compliant
                   </span>
                 </div>
@@ -282,7 +282,7 @@ export default function AdminNewProductPage() {
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
                   <div>
-                    <label className="text-xs font-medium text-slate-700 dark:text-slate-300">
+                    <label className="text-xs font-medium text-admin-slate-700 dark:text-admin-slate-300">
                       Country of Origin *
                     </label>
                     <Input
@@ -293,7 +293,7 @@ export default function AdminNewProductPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-medium text-slate-700 dark:text-slate-300">
+                    <label className="text-xs font-medium text-admin-slate-700 dark:text-admin-slate-300">
                       Net Quantity *
                     </label>
                     <Input
@@ -304,7 +304,7 @@ export default function AdminNewProductPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-medium text-slate-700 dark:text-slate-300">
+                    <label className="text-xs font-medium text-admin-slate-700 dark:text-admin-slate-300">
                       Manufacturer / Packer
                     </label>
                     <Input
@@ -315,7 +315,7 @@ export default function AdminNewProductPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-medium text-slate-700 dark:text-slate-300">
+                    <label className="text-xs font-medium text-admin-slate-700 dark:text-admin-slate-300">
                       HSN Code (GST)
                     </label>
                     <Input
@@ -386,7 +386,7 @@ export default function AdminNewProductPage() {
                       {discountPercentage > 0 ? (
                         <Badge
                           variant="outline"
-                          className="bg-green-50 text-green-700 text-xs"
+                          className="bg-admin-green-50 text-admin-green-700 text-xs"
                         >
                           {discountPercentage}% OFF
                         </Badge>
@@ -449,12 +449,12 @@ export default function AdminNewProductPage() {
                     />
                     <button
                       onClick={() => removeImage(index)}
-                      className="absolute top-0.5 right-0.5 bg-black/50 text-white rounded-full p-0.5 opacity-0 group-hover:opacity-100"
+                      className="absolute top-0.5 right-0.5 bg-admin-black/50 text-admin-white rounded-full p-0.5 opacity-0 group-hover:opacity-100"
                     >
                       <X className="h-3 w-3" />
                     </button>
                     {index === 0 && (
-                      <Badge className="absolute bottom-0.5 left-0.5 bg-blue-600 text-[8px] px-1 py-0">
+                      <Badge className="absolute bottom-0.5 left-0.5 bg-admin-blue-600 text-[8px] px-1 py-0">
                         PRIMARY
                       </Badge>
                     )}

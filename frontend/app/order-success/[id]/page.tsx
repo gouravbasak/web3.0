@@ -104,11 +104,11 @@ function getEstimatedDelivery(dateString: string) {
 
 function getStatusColor(status: string) {
   switch(status) {
-    case "Delivered": return "bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300";
-    case "Cancelled": return "bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-300";
-    case "Pending": return "bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-300";
-    case "Shipped": return "bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300";
-    default: return "bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-300";
+    case "Delivered": return "bg-legacy-green-100 dark:bg-legacy-green-900/30 text-legacy-green-800 dark:text-legacy-green-300";
+    case "Cancelled": return "bg-legacy-red-100 dark:bg-legacy-red-900/30 text-legacy-red-800 dark:text-legacy-red-300";
+    case "Pending": return "bg-legacy-yellow-100 dark:bg-legacy-yellow-900/30 text-legacy-yellow-800 dark:text-legacy-yellow-300";
+    case "Shipped": return "bg-legacy-blue-100 dark:bg-legacy-blue-900/30 text-legacy-blue-800 dark:text-legacy-blue-300";
+    default: return "bg-legacy-gray-100 dark:bg-legacy-gray-700 text-legacy-gray-800 dark:text-legacy-gray-300";
   }
 }
 
@@ -274,7 +274,7 @@ export default function OrderDetailsPage() {
     return (
       <main className="max-w-7xl mx-auto px-4 py-12">
         <Card className="p-12 text-center">
-          <AlertCircle className="h-16 w-16 mx-auto mb-4 text-red-500" />
+          <AlertCircle className="h-16 w-16 mx-auto mb-4 text-legacy-red-500" />
           <h1 className="text-2xl font-semibold mb-2">Order Not Found</h1>
           <p className="text-muted-foreground mb-6">{error || "We couldn't find this order"}</p>
           <Button onClick={() => router.push("/profile?tab=current")} size="lg">
@@ -305,16 +305,16 @@ export default function OrderDetailsPage() {
       </div>
 
       {/* Status Banner */}
-      <Card className={`p-4 mb-6 ${order.status === "Delivered" ? "bg-green-50 dark:bg-green-950/20" : 
-        order.status === "Cancelled" ? "bg-red-50 dark:bg-red-950/20" : 
-        "bg-blue-50 dark:bg-blue-950/20"}`}>
+      <Card className={`p-4 mb-6 ${order.status === "Delivered" ? "bg-legacy-green-50 dark:bg-legacy-green-950/20" : 
+        order.status === "Cancelled" ? "bg-legacy-red-50 dark:bg-legacy-red-950/20" : 
+        "bg-legacy-blue-50 dark:bg-legacy-blue-950/20"}`}>
         <div className="flex items-center gap-3">
           {order.status === "Delivered" ? (
-            <CheckCircle2 className="h-5 w-5 text-green-600" />
+            <CheckCircle2 className="h-5 w-5 text-legacy-green-600" />
           ) : order.status === "Cancelled" ? (
-            <AlertCircle className="h-5 w-5 text-red-600" />
+            <AlertCircle className="h-5 w-5 text-legacy-red-600" />
           ) : (
-            <Package className="h-5 w-5 text-blue-600" />
+            <Package className="h-5 w-5 text-legacy-blue-600" />
           )}
           <div>
             <p className="font-medium">Order Status: <span className={`px-2 py-0.5 rounded-full text-xs ${getStatusColor(order.status)}`}>{order.status}</span></p>
@@ -446,14 +446,14 @@ export default function OrderDetailsPage() {
               <div className="flex justify-between text-sm">
                 <span className="text-muted-foreground">Shipping</span>
                 {order.shipping === 0 ? (
-                  <span className="text-green-600">FREE</span>
+                  <span className="text-legacy-green-600">FREE</span>
                 ) : (
                   <span>{formatCurrency(order.shipping || 0)}</span>
                 )}
               </div>
 
               {order.discount && order.discount > 0 && (
-                <div className="flex justify-between text-sm text-green-600">
+                <div className="flex justify-between text-sm text-legacy-green-600">
                   <span>Discount</span>
                   <span>-{formatCurrency(order.discount)}</span>
                 </div>
@@ -463,7 +463,7 @@ export default function OrderDetailsPage() {
 
               <div className="flex justify-between font-bold text-xl">
                 <span>Total</span>
-                <span className="text-blue-400">{formatCurrency(order.total)}</span>
+                <span className="text-legacy-blue-400">{formatCurrency(order.total)}</span>
               </div>
             </div>
           </Card>
@@ -476,7 +476,7 @@ export default function OrderDetailsPage() {
             </h2>
 
             <div className="flex items-center gap-3">
-              <div className="bg-purple-100 dark:bg-purple-900/30 rounded-lg p-2">
+              <div className="bg-legacy-purple-100 dark:bg-legacy-purple-900/30 rounded-lg p-2">
                 {getPaymentIcon(order.payment?.method || '')}
               </div>
               <div>
@@ -491,12 +491,12 @@ export default function OrderDetailsPage() {
 
             {/* Delivery Estimate */}
             {/* Delivery Info - Shows actual delivery date if delivered, otherwise estimate */}
-<div className="mt-4 p-3 rounded-lg ${order.status === 'Delivered' ? 'bg-green-50 dark:bg-green-950/20' : 'bg-amber-50 dark:bg-amber-950/20'}">
+<div className="mt-4 p-3 rounded-lg ${order.status === 'Delivered' ? 'bg-legacy-green-50 dark:bg-legacy-green-950/20' : 'bg-legacy-amber-50 dark:bg-legacy-amber-950/20'}">
   <div className="flex items-center gap-2 text-sm">
     {order.status === 'Delivered' ? (
       <>
-        <CheckCircle2 className="h-4 w-4 text-green-600" />
-        <span className="text-green-700 dark:text-green-300">
+        <CheckCircle2 className="h-4 w-4 text-legacy-green-600" />
+        <span className="text-legacy-green-700 dark:text-legacy-green-300">
           Delivered on {new Date(order.deliveredAt || order.createdAt).toLocaleDateString('en-US', { 
             month: 'short', 
             day: 'numeric', 
@@ -506,15 +506,15 @@ export default function OrderDetailsPage() {
       </>
     ) : order.status === 'Cancelled' ? (
       <>
-        <AlertCircle className="h-4 w-4 text-red-600" />
-        <span className="text-red-700 dark:text-red-300">
+        <AlertCircle className="h-4 w-4 text-legacy-red-600" />
+        <span className="text-legacy-red-700 dark:text-legacy-red-300">
           Order cancelled
         </span>
       </>
     ) : (
       <>
-        <Truck className="h-4 w-4 text-amber-600" />
-        <span className="text-amber-700 dark:text-amber-300">
+        <Truck className="h-4 w-4 text-legacy-amber-600" />
+        <span className="text-legacy-amber-700 dark:text-legacy-amber-300">
           Estimated delivery: {estimatedDelivery}
         </span>
       </>

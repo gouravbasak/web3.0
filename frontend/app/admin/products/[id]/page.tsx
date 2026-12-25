@@ -217,7 +217,7 @@ export default function EditProductPage({ params }: any) {
   // UI
   // ---------------------------------------------------------
   if (loading) return <p>Loading...</p>;
-  if (error) return <p className="text-red-600">{error}</p>;
+  if (error) return <p className="text-admin-red-600">{error}</p>;
   if (!form) return <p>No product data</p>;
 
   return (
@@ -232,7 +232,7 @@ export default function EditProductPage({ params }: any) {
           <Button variant="outline" size="sm" onClick={() => router.push("/admin/products")}>
             Cancel
           </Button>
-          <Button size="sm" onClick={save} className="bg-green-600 hover:bg-green-700">
+          <Button size="sm" onClick={save} className="bg-admin-green-600 hover:bg-admin-green-700">
             <Save className="h-4 w-4 mr-1" />
             Save Changes
           </Button>
@@ -253,7 +253,7 @@ export default function EditProductPage({ params }: any) {
               {/* Product Name - Compact */}
               <Card className="p-4">
                 <label className="text-sm font-medium block mb-1">
-                  Product Name <span className="text-red-500">*</span>
+                  Product Name <span className="text-admin-red-500">*</span>
                 </label>
                 <Input
                   value={form.title}
@@ -319,12 +319,12 @@ export default function EditProductPage({ params }: any) {
               </Card>
 
               {/* Mandatory Indian Disclosures (Legal Metrology) */}
-              <Card className="p-4 border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/30 dark:bg-emerald-950/10">
+              <Card className="p-4 border-admin-emerald-200 dark:border-admin-emerald-900/60 bg-admin-emerald-50/30 dark:bg-admin-emerald-950/10">
                 <div className="flex items-center justify-between mb-1">
-                  <p className="text-sm font-semibold text-emerald-800 dark:text-emerald-300">
+                  <p className="text-sm font-semibold text-admin-emerald-800 dark:text-admin-emerald-300">
                     Mandatory Indian Disclosures (Legal Metrology)
                   </p>
-                  <span className="text-[10px] font-bold uppercase tracking-wider bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded">
+                  <span className="text-[10px] font-bold uppercase tracking-wider bg-admin-emerald-100 dark:bg-admin-emerald-900/50 text-admin-emerald-700 dark:text-admin-emerald-300 px-2 py-0.5 rounded">
                     India Rule Compliant
                   </span>
                 </div>
@@ -333,7 +333,7 @@ export default function EditProductPage({ params }: any) {
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
                   <div>
-                    <label className="text-xs font-medium text-slate-700 dark:text-slate-300">
+                    <label className="text-xs font-medium text-admin-slate-700 dark:text-admin-slate-300">
                       Country of Origin *
                     </label>
                     <Input
@@ -344,7 +344,7 @@ export default function EditProductPage({ params }: any) {
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-medium text-slate-700 dark:text-slate-300">
+                    <label className="text-xs font-medium text-admin-slate-700 dark:text-admin-slate-300">
                       Net Quantity *
                     </label>
                     <Input
@@ -355,7 +355,7 @@ export default function EditProductPage({ params }: any) {
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-medium text-slate-700 dark:text-slate-300">
+                    <label className="text-xs font-medium text-admin-slate-700 dark:text-admin-slate-300">
                       Manufacturer / Packer
                     </label>
                     <Input
@@ -366,7 +366,7 @@ export default function EditProductPage({ params }: any) {
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-medium text-slate-700 dark:text-slate-300">
+                    <label className="text-xs font-medium text-admin-slate-700 dark:text-admin-slate-300">
                       HSN Code (GST)
                     </label>
                     <Input
@@ -427,7 +427,7 @@ export default function EditProductPage({ params }: any) {
                     <label className="text-xs text-muted-foreground">Discount</label>
                     <div className="h-8 mt-1 px-2 rounded-md border bg-muted flex items-center">
                       {discountPercentage > 0 ? (
-                        <Badge variant="outline" className="bg-green-50 text-green-700 text-xs">
+                        <Badge variant="outline" className="bg-admin-green-50 text-admin-green-700 text-xs">
                           {discountPercentage}% OFF
                         </Badge>
                       ) : (
@@ -510,7 +510,7 @@ export default function EditProductPage({ params }: any) {
                     />
 
                     {index === 0 && (
-                      <Badge className="absolute bottom-0.5 left-0.5 bg-blue-600 text-[8px] px-1 py-0">
+                      <Badge className="absolute bottom-0.5 left-0.5 bg-admin-blue-600 text-[8px] px-1 py-0">
                         PRIMARY
                       </Badge>
                     )}
@@ -522,7 +522,7 @@ export default function EditProductPage({ params }: any) {
                           prev.filter((_, i) => i !== index)
                         )
                       }
-                      className="absolute top-0.5 right-0.5 bg-red-600 text-white rounded-full h-4 w-4 flex items-center justify-center opacity-0 group-hover:opacity-100 text-xs"
+                      className="absolute top-0.5 right-0.5 bg-admin-red-600 text-admin-white rounded-full h-4 w-4 flex items-center justify-center opacity-0 group-hover:opacity-100 text-xs"
                     >
                       ×
                     </button>
@@ -543,7 +543,7 @@ export default function EditProductPage({ params }: any) {
                     />
                     <button
                       onClick={() => removeNewImage(index)}
-                      className="absolute top-0.5 right-0.5 bg-black/50 text-white rounded-full p-0.5 opacity-0 group-hover:opacity-100"
+                      className="absolute top-0.5 right-0.5 bg-admin-black/50 text-admin-white rounded-full p-0.5 opacity-0 group-hover:opacity-100"
                     >
                       <X className="h-3 w-3" />
                     </button>

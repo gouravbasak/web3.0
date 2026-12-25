@@ -90,14 +90,14 @@ export default function AddToCartButton({
       variant="outline"
       className={`
         w-full font-semibold text-sm 
-        text-white hover:text-white
-        dark:border-white/40
-        dark:text-white
-        dark:hover:bg-white/10
+        text-legacy-white hover:text-legacy-white
+        dark:border-legacy-white/40
+        dark:text-legacy-white
+        dark:hover:bg-legacy-white/10
         ${
           outOfStock
-            ? "bg-gray-300 text-gray-700 cursor-not-allowed"
-            : "bg-black text-white hover:bg-black/80"
+            ? "bg-legacy-gray-300 text-legacy-gray-700 cursor-not-allowed"
+            : "bg-legacy-black text-legacy-white hover:bg-legacy-black/80"
         }
         ${className}
       `}

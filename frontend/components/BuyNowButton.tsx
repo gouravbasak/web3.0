@@ -98,9 +98,9 @@ export default function BuyNowButton({
       variant="outline"
       className={`
         w-full font-semibold text-sm
-        dark:border-white/40
-        dark:text-white
-        dark:hover:bg-white/10
+        dark:border-legacy-white/40
+        dark:text-legacy-white
+        dark:hover:bg-legacy-white/10
         ${
           outOfStock
             ? "bg-muted text-muted-foreground cursor-not-allowed"

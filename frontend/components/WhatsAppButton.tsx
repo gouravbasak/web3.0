@@ -70,8 +70,8 @@ export default function WhatsAppButton() {
             : "opacity-0 scale-95 pointer-events-none"
         }`}
       >
-        <div className="liquid-glass-pill text-[#F7EFE3] text-xs font-medium py-2.5 px-4 rounded-[14px] shadow-[0_14px_30px_rgba(35,23,13,0.42)] whitespace-nowrap flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-[#C8792C] animate-pulse" />
+        <div className="liquid-glass-pill text-text text-xs font-medium py-2.5 px-4 rounded-[14px] shadow-pill whitespace-nowrap flex items-center gap-2">
+          <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
           <span>Need help? Chat with us on WhatsApp</span>
         </div>
       </div>
@@ -84,7 +84,7 @@ export default function WhatsAppButton() {
         onMouseEnter={() => setShowTooltip(true)}
         onMouseLeave={() => setShowTooltip(false)}
         aria-label="Chat with IONYX Store on WhatsApp"
-        className={`amber-shine-btn group relative flex items-center justify-center rounded-full bg-[#C8792C] hover:bg-[#D68536] text-[#23170D] border border-[rgba(244,217,160,0.42)] shadow-[0_14px_32px_rgba(24,15,7,0.45)] transition-all duration-300 hover:scale-105 active:scale-95 ${
+        className={`amber-shine-btn group relative flex items-center justify-center rounded-full bg-btn-primary hover:bg-btn-primary-hover text-btn-primary-fg border border-border-highlight shadow-cta-float transition-all duration-300 hover:scale-105 active:scale-95 ${
           isShrunk
             ? "w-11 h-11 sm:w-14 sm:h-14"
             : "w-12 h-12 sm:w-14 sm:h-14"
@@ -93,7 +93,7 @@ export default function WhatsAppButton() {
         {/* Subtle ambient amber pulse */}
         <span
           aria-hidden="true"
-          className="absolute -inset-1.5 rounded-full bg-[#C8792C]/28 animate-ping -z-10 group-hover:opacity-0 [animation-duration:2.8s]"
+          className="absolute -inset-1.5 rounded-full bg-accent/28 animate-ping -z-10 group-hover:opacity-0 [animation-duration:2.8s]"
         />
 
         <svg

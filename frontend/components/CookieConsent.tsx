@@ -48,21 +48,21 @@ export default function CookieConsent() {
           role="dialog"
           aria-live="polite"
           aria-label="Cookie and analytics preferences"
-          className="fixed bottom-4 left-4 right-4 sm:right-auto sm:max-w-md z-50 rounded-[20px] p-5 bg-[rgba(59,44,30,0.92)] backdrop-blur-[20px] border border-[rgba(244,217,160,0.3)] text-[#F7EFE3] shadow-[0_24px_48px_rgba(24,15,7,0.5)]"
+          className="fixed bottom-4 left-4 right-4 sm:right-auto sm:max-w-md z-50 rounded-[20px] p-5 bg-surface-elevated backdrop-blur-[20px] border border-border-mid text-text shadow-cookie"
           style={{
             marginBottom: "env(safe-area-inset-bottom)",
           }}
         >
-          <p className="font-serif text-base font-semibold text-[#F4D9A0] mb-1">
+          <p className="font-serif text-base font-semibold text-heading mb-1">
             Privacy &amp; Analytics Preferences
           </p>
-          <p className="text-xs text-[#F7EFE3]/85 leading-relaxed mb-4">
+          <p className="text-xs text-text/85 leading-relaxed mb-4">
             We use essential cookies for sign-in and cart. Optional analytics
             (Vercel Analytics &amp; Speed Insights) help improve performance and
             remain off unless you accept.{" "}
             <Link
               href="/privacy"
-              className="underline text-[#F4D9A0] hover:text-[#F7EFE3]"
+              className="underline text-heading hover:text-text"
             >
               Privacy Policy
             </Link>
@@ -71,14 +71,14 @@ export default function CookieConsent() {
             <button
               type="button"
               onClick={() => choose("essential")}
-              className="flex-1 min-h-[40px] px-4 py-2 rounded-[12px] border border-[rgba(244,217,160,0.35)] bg-[rgba(244,217,160,0.08)] hover:bg-[rgba(244,217,160,0.16)] text-[#F7EFE3] text-xs font-semibold transition"
+              className="flex-1 min-h-[40px] px-4 py-2 rounded-[12px] border border-border-strong bg-surface-glass-soft hover:bg-surface-glass-strong text-text text-xs font-semibold transition"
             >
               Essential Only
             </button>
             <button
               type="button"
               onClick={() => choose("accepted")}
-              className="flex-1 min-h-[40px] px-4 py-2 rounded-[12px] bg-[#C8792C] hover:bg-[#D68536] text-[#23170D] text-xs font-bold transition"
+              className="flex-1 min-h-[40px] px-4 py-2 rounded-[12px] bg-btn-primary hover:bg-btn-primary-hover text-btn-primary-fg text-xs font-bold transition"
             >
               Accept Analytics
             </button>

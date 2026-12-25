@@ -88,7 +88,7 @@ export default function AdminInventoryPage() {
       <div className="mb-4 flex items-center justify-between">
         <h1 className="text-2xl font-semibold">
           Inventory{" "}
-          <span className="text-sm font-normal text-gray-500">
+          <span className="text-sm font-normal text-admin-gray-500">
             ({totalProducts} products)
           </span>
         </h1>
@@ -120,7 +120,7 @@ export default function AdminInventoryPage() {
               className="flex items-center justify-between border rounded p-3"
             >
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 bg-gray-100 rounded overflow-hidden">
+                <div className="w-12 h-12 bg-admin-gray-100 rounded overflow-hidden">
                   <img
                     src={p.images?.[0] || "/placeholder.png"}
                     alt={p.title}
@@ -129,7 +129,7 @@ export default function AdminInventoryPage() {
                 </div>
                 <div>
                   <div className="font-medium">{p.title}</div>
-                  <div className="text-xs text-gray-500">
+                  <div className="text-xs text-admin-gray-500">
                     {p.brand} • {p.category}
                   </div>
                 </div>
@@ -155,7 +155,7 @@ export default function AdminInventoryPage() {
                 </div>
                 <Link
                   href={`/admin/products/${p._id}`}
-                  className="ml-2 px-3 py-1 bg-blue-600 text-white rounded"
+                  className="ml-2 px-3 py-1 bg-admin-blue-600 text-admin-white rounded"
                 >
                   Edit
                 </Link>
@@ -164,7 +164,7 @@ export default function AdminInventoryPage() {
           ))}
 
           {filtered.length === 0 && (
-            <div className="text-gray-500">No products found.</div>
+            <div className="text-admin-gray-500">No products found.</div>
           )}
         </div>
       )}
@@ -183,7 +183,7 @@ export default function AdminInventoryPage() {
               key={i}
               onClick={() => setPage(i + 1)}
               className={`px-3 py-1 border rounded ${
-                page === i + 1 ? "bg-blue-600 text-white" : ""
+                page === i + 1 ? "bg-admin-blue-600 text-admin-white" : ""
               }`}
             >
               {i + 1}

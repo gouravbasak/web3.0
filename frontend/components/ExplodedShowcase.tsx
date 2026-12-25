@@ -423,16 +423,16 @@ export default function ExplodedShowcase({
     return (
       <section
         aria-label="Product engineering overview"
-        className="w-full py-20 px-4 sm:px-6 lg:px-12 border-b border-[rgba(244,217,160,0.16)] bg-[radial-gradient(ellipse_75%_55%_at_50%_40%,#6D543C_0%,#5B4632_48%,#3B2C1E_100%)] text-[#F7EFE3]"
+        className="w-full py-20 px-4 sm:px-6 lg:px-12 border-b border-border-subtle bg-showcase-static text-text"
       >
         <div className="max-w-5xl mx-auto space-y-12">
           <div className="text-center space-y-3">
-            <span className="liquid-glass-pill inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F4D9A0]">
-              <Sparkles className="h-3.5 w-3.5 text-[#C8792C]" />
+            <span className="liquid-glass-pill inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[11px] font-semibold uppercase tracking-[0.2em] text-heading">
+              <Sparkles className="h-3.5 w-3.5 text-accent" />
               Inside IONYX
             </span>
             <h2
-              className="font-serif font-semibold text-[#F4D9A0] tracking-tight"
+              className="font-serif font-semibold text-heading tracking-tight"
               style={{ fontSize: "clamp(2rem, 4.2vw, 3.5rem)" }}
             >
               Engineered, layer by layer.
@@ -440,7 +440,7 @@ export default function ExplodedShowcase({
           </div>
 
           <div className="liquid-glass-card p-6 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-            <div className="md:col-span-6 relative h-64 sm:h-72 rounded-[16px] overflow-hidden bg-[rgba(59,44,30,0.55)] border border-[rgba(244,217,160,0.2)]">
+            <div className="md:col-span-6 relative h-64 sm:h-72 rounded-[16px] overflow-hidden bg-surface border border-border-muted">
               <Image
                 src={posterSrc}
                 alt={productTitle}
@@ -452,7 +452,7 @@ export default function ExplodedShowcase({
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#3B2C1E]/85 via-transparent to-transparent"
+                className="absolute inset-0 bg-gradient-to-t from-bg-deep/85 via-transparent to-transparent"
               />
             </div>
 
@@ -477,22 +477,22 @@ export default function ExplodedShowcase({
                     key={item.text}
                     className="liquid-glass-pill rounded-[14px] p-4 flex items-center gap-3.5"
                   >
-                    <Icon className="h-5 w-5 text-[#C8792C] shrink-0" />
-                    <span className="text-sm text-[#F7EFE3] font-medium">
+                    <Icon className="h-5 w-5 text-accent shrink-0" />
+                    <span className="text-sm text-text font-medium">
                       {item.text}
                     </span>
                   </div>
                 );
               })}
 
-              <div className="pt-4 flex flex-wrap items-center justify-between gap-4 border-t border-[rgba(244,217,160,0.2)]">
+              <div className="pt-4 flex flex-wrap items-center justify-between gap-4 border-t border-border-muted">
                 {productPrice != null && (
                   <div className="flex items-baseline gap-2.5">
-                    <span className="text-2xl font-semibold text-[#F4D9A0]">
+                    <span className="text-2xl font-semibold text-heading">
                       {formatPrice(productPrice)}
                     </span>
                     {productMrp && productMrp > productPrice && (
-                      <span className="text-xs text-[#F4D9A0]/70 line-through">
+                      <span className="text-xs text-heading/70 line-through">
                         {formatPrice(productMrp)}
                       </span>
                     )}
@@ -500,7 +500,7 @@ export default function ExplodedShowcase({
                 )}
                 <Link
                   href={productHref}
-                  className="amber-shine-btn inline-flex items-center gap-2 bg-[#C8792C] hover:bg-[#D68536] text-[#23170D] font-bold text-sm min-h-[44px] px-6 py-2.5 rounded-[14px] transition"
+                  className="amber-shine-btn inline-flex items-center gap-2 bg-btn-primary hover:bg-btn-primary-hover text-btn-primary-fg font-bold text-sm min-h-[44px] px-6 py-2.5 rounded-[14px] transition"
                 >
                   <span className="relative z-10">Shop Now</span>
                   <ArrowRight className="h-4 w-4 relative z-10" />
@@ -520,7 +520,7 @@ export default function ExplodedShowcase({
     <section
       ref={runwayRef}
       aria-label="Exploded view product engineering showcase"
-      className="relative w-full h-[300vh] md:h-[400vh] border-b border-[rgba(244,217,160,0.16)] bg-[radial-gradient(ellipse_78%_55%_at_50%_50%,#6D543C_0%,#5B4632_48%,#3B2C1E_100%)] text-[#F7EFE3]"
+      className="relative w-full h-[300vh] md:h-[400vh] border-b border-border-subtle bg-showcase text-text"
     >
       {/* STICKY 100SVH STAGE */}
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden flex flex-col items-center justify-center px-4 sm:px-6 lg:px-12 pb-20 md:pb-0">
@@ -528,13 +528,13 @@ export default function ExplodedShowcase({
         <div
           ref={stageHaloRef}
           aria-hidden="true"
-          className="pointer-events-none absolute w-[22rem] h-[22rem] sm:w-[34rem] sm:h-[34rem] rounded-full bg-[radial-gradient(circle,rgba(200,121,44,0.36)_0%,rgba(244,217,160,0.16)_42%,transparent_72%)] blur-[90px] sm:blur-[120px] opacity-60 will-change-transform"
+          className="pointer-events-none absolute w-[22rem] h-[22rem] sm:w-[34rem] sm:h-[34rem] rounded-full bg-showcase-halo blur-[90px] sm:blur-[120px] opacity-60 will-change-transform"
         />
 
         {/* Subtle corner watermark label */}
         <div className="pointer-events-none absolute top-6 sm:top-8 left-1/2 -translate-x-1/2 z-20">
-          <span className="liquid-glass-pill inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F4D9A0]/90">
-            <Sparkles className="h-3 w-3 text-[#C8792C]" />
+          <span className="liquid-glass-pill inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-heading/90">
+            <Sparkles className="h-3 w-3 text-accent" />
             <span>Inside The Architecture</span>
           </span>
         </div>
@@ -547,12 +547,12 @@ export default function ExplodedShowcase({
           className="pointer-events-none absolute top-[15%] sm:top-[14%] inset-x-4 z-20 text-center will-change-transform"
         >
           <h2
-            className="font-serif font-semibold text-[#F4D9A0] tracking-tight leading-tight drop-shadow-[0_6px_28px_rgba(35,23,13,0.45)]"
+            className="font-serif font-semibold text-heading tracking-tight leading-tight drop-shadow-stage"
             style={{ fontSize: "clamp(2rem, 5vw, 4rem)" }}
           >
             Engineered, layer by layer.
           </h2>
-          <p className="mt-2.5 text-xs sm:text-sm text-[#F7EFE3]/78 tracking-wide">
+          <p className="mt-2.5 text-xs sm:text-sm text-text/78 tracking-wide">
             Scroll to explore the precision stack inside
           </p>
         </div>
@@ -586,47 +586,47 @@ export default function ExplodedShowcase({
               <div
                 ref={interlayerGlow1Ref}
                 aria-hidden="true"
-                className="pointer-events-none absolute w-[88%] h-14 rounded-full bg-[radial-gradient(ellipse,rgba(200,121,44,0.58),rgba(244,217,160,0.22)_50%,transparent_76%)] blur-xl opacity-0"
+                className="pointer-events-none absolute w-[88%] h-14 rounded-full bg-showcase-glow-1 blur-xl opacity-0"
               />
               <div
                 ref={interlayerGlow2Ref}
                 aria-hidden="true"
-                className="pointer-events-none absolute w-[92%] h-16 rounded-full bg-[radial-gradient(ellipse,rgba(244,217,160,0.42),rgba(200,121,44,0.34)_48%,transparent_78%)] blur-xl opacity-0"
+                className="pointer-events-none absolute w-[92%] h-16 rounded-full bg-showcase-glow-2 blur-xl opacity-0"
               />
               <div
                 ref={interlayerGlow3Ref}
                 aria-hidden="true"
-                className="pointer-events-none absolute w-[86%] h-14 rounded-full bg-[radial-gradient(ellipse,rgba(200,121,44,0.52),rgba(244,217,160,0.18)_52%,transparent_76%)] blur-xl opacity-0"
+                className="pointer-events-none absolute w-[86%] h-14 rounded-full bg-showcase-glow-3 blur-xl opacity-0"
               />
 
               {/* LAYER 4 (BOTTOM): BASE CHASSIS & PORTS */}
               <div
                 ref={layerBaseRef}
                 aria-hidden="true"
-                className="absolute w-[84%] sm:w-[88%] h-16 sm:h-20 rounded-[22px] bg-gradient-to-b from-[#4B3927] to-[#2F2216] border border-[rgba(244,217,160,0.24)] shadow-[0_26px_54px_rgba(24,15,7,0.55),inset_0_1px_0_rgba(244,217,160,0.25)] flex items-end justify-center pb-3 gap-4 will-change-transform"
+                className="absolute w-[84%] sm:w-[88%] h-16 sm:h-20 rounded-[22px] bg-gradient-to-b from-bg-panel to-bg-pit border border-border-soft shadow-stage-base flex items-end justify-center pb-3 gap-4 will-change-transform"
               >
-                <span className="w-9 h-2.5 rounded-full bg-[#1F150C] border border-[rgba(244,217,160,0.35)] shadow-inner" />
-                <span className="w-9 h-2.5 rounded-full bg-[#1F150C] border border-[rgba(244,217,160,0.35)] shadow-inner" />
-                <span className="w-4 h-2.5 rounded-full bg-[#C8792C]/80 border border-[#F4D9A0]/50" />
+                <span className="w-9 h-2.5 rounded-full bg-bg-port border border-border-strong shadow-inner" />
+                <span className="w-9 h-2.5 rounded-full bg-bg-port border border-border-strong shadow-inner" />
+                <span className="w-4 h-2.5 rounded-full bg-accent/80 border border-heading/50" />
               </div>
 
               {/* LAYER 3 (LOWER-MID): CERTIFIED COPPER COIL & CORE */}
               <div
                 ref={layerCoilRef}
                 aria-hidden="true"
-                className="absolute w-[78%] sm:w-[82%] h-20 sm:h-24 rounded-[20px] bg-gradient-to-br from-[#523D2B]/92 to-[#3A2A1D]/95 border border-[rgba(200,121,44,0.45)] shadow-[0_18px_38px_rgba(24,15,7,0.45),inset_0_1px_0_rgba(244,217,160,0.3)] flex items-center justify-center will-change-transform"
+                className="absolute w-[78%] sm:w-[82%] h-20 sm:h-24 rounded-[20px] bg-gradient-to-br from-bg-warm/92 to-bg-lower/95 border border-border-amber-soft shadow-stage-coil flex items-center justify-center will-change-transform"
               >
                 <svg
                   viewBox="0 0 220 90"
                   className="w-[84%] h-[82%]"
                   fill="none"
                 >
-                  <ellipse cx="110" cy="45" rx="88" ry="34" stroke="#C8792C" strokeWidth="2.5" strokeOpacity="0.85" />
-                  <ellipse cx="110" cy="45" rx="74" ry="28" stroke="#F4D9A0" strokeWidth="1.5" strokeOpacity="0.7" />
-                  <ellipse cx="110" cy="45" rx="60" ry="22" stroke="#C8792C" strokeWidth="2.2" strokeOpacity="0.9" />
-                  <ellipse cx="110" cy="45" rx="46" ry="16" stroke="#F4D9A0" strokeWidth="1.4" strokeOpacity="0.75" />
-                  <ellipse cx="110" cy="45" rx="30" ry="10" stroke="#C8792C" strokeWidth="2" strokeOpacity="0.95" />
-                  <circle cx="110" cy="45" r="7" fill="#F4D9A0" fillOpacity="0.85" />
+                  <ellipse cx="110" cy="45" rx="88" ry="34" stroke="var(--color-accent)" strokeWidth="2.5" strokeOpacity="0.85" />
+                  <ellipse cx="110" cy="45" rx="74" ry="28" stroke="var(--color-heading)" strokeWidth="1.5" strokeOpacity="0.7" />
+                  <ellipse cx="110" cy="45" rx="60" ry="22" stroke="var(--color-accent)" strokeWidth="2.2" strokeOpacity="0.9" />
+                  <ellipse cx="110" cy="45" rx="46" ry="16" stroke="var(--color-heading)" strokeWidth="1.4" strokeOpacity="0.75" />
+                  <ellipse cx="110" cy="45" rx="30" ry="10" stroke="var(--color-accent)" strokeWidth="2" strokeOpacity="0.95" />
+                  <circle cx="110" cy="45" r="7" fill="var(--color-heading)" fillOpacity="0.85" />
                 </svg>
               </div>
 
@@ -634,7 +634,7 @@ export default function ExplodedShowcase({
               <div
                 ref={layerChipRef}
                 aria-hidden="true"
-                className="absolute w-[80%] sm:w-[84%] h-20 sm:h-24 rounded-[18px] bg-gradient-to-br from-[#473524]/95 to-[#332418]/95 border border-[rgba(244,217,160,0.34)] shadow-[0_18px_36px_rgba(24,15,7,0.46),inset_0_1px_0_rgba(244,217,160,0.35)] flex items-center justify-center will-change-transform"
+                className="absolute w-[80%] sm:w-[84%] h-20 sm:h-24 rounded-[18px] bg-gradient-to-br from-bg-core/95 to-bg-dark/95 border border-border-chip shadow-stage-chip flex items-center justify-center will-change-transform"
               >
                 <svg
                   viewBox="0 0 240 90"
@@ -642,28 +642,28 @@ export default function ExplodedShowcase({
                   fill="none"
                 >
                   {/* Etched champagne/amber circuit traces */}
-                  <path d="M12 22 H72 L86 36 H100" stroke="#F4D9A0" strokeWidth="1.3" strokeOpacity="0.65" />
-                  <path d="M12 45 H96" stroke="#C8792C" strokeWidth="1.6" strokeOpacity="0.85" />
-                  <path d="M12 68 H68 L84 54 H100" stroke="#F4D9A0" strokeWidth="1.3" strokeOpacity="0.65" />
-                  <path d="M228 22 H168 L154 36 H140" stroke="#F4D9A0" strokeWidth="1.3" strokeOpacity="0.65" />
-                  <path d="M228 45 H144" stroke="#C8792C" strokeWidth="1.6" strokeOpacity="0.85" />
-                  <path d="M228 68 H172 L156 54 H140" stroke="#F4D9A0" strokeWidth="1.3" strokeOpacity="0.65" />
+                  <path d="M12 22 H72 L86 36 H100" stroke="var(--color-heading)" strokeWidth="1.3" strokeOpacity="0.65" />
+                  <path d="M12 45 H96" stroke="var(--color-accent)" strokeWidth="1.6" strokeOpacity="0.85" />
+                  <path d="M12 68 H68 L84 54 H100" stroke="var(--color-heading)" strokeWidth="1.3" strokeOpacity="0.65" />
+                  <path d="M228 22 H168 L154 36 H140" stroke="var(--color-heading)" strokeWidth="1.3" strokeOpacity="0.65" />
+                  <path d="M228 45 H144" stroke="var(--color-accent)" strokeWidth="1.6" strokeOpacity="0.85" />
+                  <path d="M228 68 H172 L156 54 H140" stroke="var(--color-heading)" strokeWidth="1.3" strokeOpacity="0.65" />
                   {/* Central Smart Controller IC */}
-                  <rect x="96" y="23" width="48" height="44" rx="7" fill="#2A1E13" stroke="#F4D9A0" strokeWidth="1.5" />
-                  <rect x="106" y="33" width="28" height="24" rx="4" fill="#C8792C" fillOpacity="0.32" stroke="#C8792C" strokeWidth="1.2" />
-                  <circle cx="120" cy="45" r="4" fill="#F4D9A0" />
+                  <rect x="96" y="23" width="48" height="44" rx="7" fill="var(--color-bg-pit)" stroke="var(--color-heading)" strokeWidth="1.5" />
+                  <rect x="106" y="33" width="28" height="24" rx="4" fill="var(--color-accent)" fillOpacity="0.32" stroke="var(--color-accent)" strokeWidth="1.2" />
+                  <circle cx="120" cy="45" r="4" fill="var(--color-heading)" />
                   {/* Micro pads */}
-                  <circle cx="28" cy="22" r="3" fill="#C8792C" />
-                  <circle cx="212" cy="68" r="3" fill="#C8792C" />
-                  <circle cx="212" cy="22" r="2.5" fill="#F4D9A0" />
-                  <circle cx="28" cy="68" r="2.5" fill="#F4D9A0" />
+                  <circle cx="28" cy="22" r="3" fill="var(--color-accent)" />
+                  <circle cx="212" cy="68" r="3" fill="var(--color-accent)" />
+                  <circle cx="212" cy="22" r="2.5" fill="var(--color-heading)" />
+                  <circle cx="28" cy="68" r="2.5" fill="var(--color-heading)" />
                 </svg>
               </div>
 
               {/* LAYER 1 (TOP): FIRE-RETARDANT FROSTED OUTER SHELL */}
               <div
                 ref={layerShellRef}
-                className="absolute w-[84%] sm:w-[88%] h-24 sm:h-28 rounded-[22px] overflow-hidden bg-[rgba(244,217,160,0.09)] backdrop-blur-[18px] border border-[rgba(244,217,160,0.42)] shadow-[0_24px_48px_rgba(24,15,7,0.44),inset_0_1px_0_rgba(244,217,160,0.5)] flex items-center justify-center will-change-transform"
+                className="absolute w-[84%] sm:w-[88%] h-24 sm:h-28 rounded-[22px] overflow-hidden bg-surface-glass-subtle backdrop-blur-[18px] border border-border-highlight shadow-stage-shell flex items-center justify-center will-change-transform"
               >
                 <Image
                   src={posterSrc}
@@ -676,9 +676,9 @@ export default function ExplodedShowcase({
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-br from-[#F4D9A0]/20 via-[#5B4632]/45 to-[#3B2C1E]/75"
+                  className="absolute inset-0 bg-gradient-to-br from-heading/20 via-bg/45 to-bg-deep/75"
                 />
-                <span className="relative z-10 font-serif text-xl sm:text-2xl font-semibold tracking-[0.22em] text-[#F4D9A0] drop-shadow-[0_2px_12px_rgba(35,23,13,0.7)]">
+                <span className="relative z-10 font-serif text-xl sm:text-2xl font-semibold tracking-[0.22em] text-heading drop-shadow-stage-title">
                   IONYX
                 </span>
               </div>
@@ -694,16 +694,16 @@ export default function ExplodedShowcase({
             className="hidden md:flex items-center absolute left-2 lg:left-6 top-[22%] z-20 opacity-0 pointer-events-none will-change-transform"
           >
             <div className="liquid-glass-card px-5 py-4 max-w-[260px] rounded-[18px]">
-              <span className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#F4D9A0]/78 mb-1">
+              <span className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-heading/78 mb-1">
                 01 • Outer Shell
               </span>
-              <p className="font-serif text-base text-[#F4D9A0] leading-snug">
+              <p className="font-serif text-base text-heading leading-snug">
                 Fire-retardant shell — built to stay cool
               </p>
             </div>
             <div className="flex items-center">
-              <span className="block w-16 lg:w-28 h-px bg-[#F4D9A0]/75" />
-              <span className="block w-2.5 h-2.5 rounded-full bg-[#C8792C] ring-4 ring-[#C8792C]/25" />
+              <span className="block w-16 lg:w-28 h-px bg-heading/75" />
+              <span className="block w-2.5 h-2.5 rounded-full bg-accent ring-4 ring-accent/25" />
             </div>
           </div>
 
@@ -713,14 +713,14 @@ export default function ExplodedShowcase({
             className="hidden md:flex items-center absolute right-2 lg:right-6 top-[44%] z-20 opacity-0 pointer-events-none will-change-transform"
           >
             <div className="flex items-center">
-              <span className="block w-2.5 h-2.5 rounded-full bg-[#C8792C] ring-4 ring-[#C8792C]/25" />
-              <span className="block w-16 lg:w-28 h-px bg-[#F4D9A0]/75" />
+              <span className="block w-2.5 h-2.5 rounded-full bg-accent ring-4 ring-accent/25" />
+              <span className="block w-16 lg:w-28 h-px bg-heading/75" />
             </div>
             <div className="liquid-glass-card px-5 py-4 max-w-[260px] rounded-[18px]">
-              <span className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#F4D9A0]/78 mb-1">
+              <span className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-heading/78 mb-1">
                 02 • Smart IC
               </span>
-              <p className="font-serif text-base text-[#F4D9A0] leading-snug">
+              <p className="font-serif text-base text-heading leading-snug">
                 Smart chip — charges fast, cuts off safe
               </p>
             </div>
@@ -732,16 +732,16 @@ export default function ExplodedShowcase({
             className="hidden md:flex items-center absolute left-2 lg:left-6 bottom-[18%] z-20 opacity-0 pointer-events-none will-change-transform"
           >
             <div className="liquid-glass-card px-5 py-4 max-w-[260px] rounded-[18px]">
-              <span className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#F4D9A0]/78 mb-1">
+              <span className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-heading/78 mb-1">
                 03 • Certified Core
               </span>
-              <p className="font-serif text-base text-[#F4D9A0] leading-snug">
+              <p className="font-serif text-base text-heading leading-snug">
                 Certified core — tested, not claimed
               </p>
             </div>
             <div className="flex items-center">
-              <span className="block w-16 lg:w-28 h-px bg-[#F4D9A0]/75" />
-              <span className="block w-2.5 h-2.5 rounded-full bg-[#C8792C] ring-4 ring-[#C8792C]/25" />
+              <span className="block w-16 lg:w-28 h-px bg-heading/75" />
+              <span className="block w-2.5 h-2.5 rounded-full bg-accent ring-4 ring-accent/25" />
             </div>
           </div>
         </div>
@@ -755,10 +755,10 @@ export default function ExplodedShowcase({
             className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 will-change-transform"
           >
             <div className="liquid-glass-card px-5 py-3.5 w-full text-center rounded-[18px]">
-              <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#F4D9A0]/78 mb-0.5">
+              <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-heading/78 mb-0.5">
                 01 • Outer Shell
               </span>
-              <p className="font-serif text-sm text-[#F4D9A0]">
+              <p className="font-serif text-sm text-heading">
                 Fire-retardant shell — built to stay cool
               </p>
             </div>
@@ -769,10 +769,10 @@ export default function ExplodedShowcase({
             className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 will-change-transform"
           >
             <div className="liquid-glass-card px-5 py-3.5 w-full text-center rounded-[18px]">
-              <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#F4D9A0]/78 mb-0.5">
+              <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-heading/78 mb-0.5">
                 02 • Smart IC
               </span>
-              <p className="font-serif text-sm text-[#F4D9A0]">
+              <p className="font-serif text-sm text-heading">
                 Smart chip — charges fast, cuts off safe
               </p>
             </div>
@@ -783,10 +783,10 @@ export default function ExplodedShowcase({
             className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 will-change-transform"
           >
             <div className="liquid-glass-card px-5 py-3.5 w-full text-center rounded-[18px]">
-              <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#F4D9A0]/78 mb-0.5">
+              <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-heading/78 mb-0.5">
                 03 • Certified Core
               </span>
-              <p className="font-serif text-sm text-[#F4D9A0]">
+              <p className="font-serif text-sm text-heading">
                 Certified core — tested, not claimed
               </p>
             </div>
@@ -802,17 +802,17 @@ export default function ExplodedShowcase({
         >
           <div className="liquid-glass-card px-6 py-4 sm:px-8 sm:py-5 rounded-[20px] flex flex-wrap items-center justify-center gap-4 sm:gap-6 max-w-xl">
             <div className="text-center sm:text-left">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#F4D9A0]/76">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-heading/76">
                 Ready to Experience
               </p>
               <div className="flex items-baseline justify-center sm:justify-start gap-2.5">
                 {productPrice != null && (
-                  <span className="text-xl sm:text-2xl font-semibold text-[#F4D9A0]">
+                  <span className="text-xl sm:text-2xl font-semibold text-heading">
                     {formatPrice(productPrice)}
                   </span>
                 )}
                 {productPrice != null && productMrp && productMrp > productPrice && (
-                  <span className="text-xs text-[#F4D9A0]/70 line-through">
+                  <span className="text-xs text-heading/70 line-through">
                     {formatPrice(productMrp)}
                   </span>
                 )}
@@ -821,7 +821,7 @@ export default function ExplodedShowcase({
 
             <Link
               href={productHref}
-              className="amber-shine-btn group inline-flex items-center justify-center gap-2 bg-[#C8792C] hover:bg-[#D68536] text-[#23170D] font-bold text-sm min-h-[44px] px-6 py-2.5 rounded-[14px] shadow-[0_12px_28px_rgba(200,121,44,0.34)] transition-all duration-300 hover:-translate-y-0.5"
+              className="amber-shine-btn group inline-flex items-center justify-center gap-2 bg-btn-primary hover:bg-btn-primary-hover text-btn-primary-fg font-bold text-sm min-h-[44px] px-6 py-2.5 rounded-[14px] shadow-cta-sm transition-all duration-300 hover:-translate-y-0.5"
             >
               <span className="relative z-10">Shop Now</span>
               <ArrowRight className="h-4 w-4 relative z-10 group-hover:translate-x-1 transition-transform duration-300" />
@@ -832,11 +832,11 @@ export default function ExplodedShowcase({
         {/* THIN AMBER SCROLL PROGRESS LINE AT STAGE BOTTOM */}
         <div
           aria-hidden="true"
-          className="absolute bottom-0 inset-x-0 h-[2px] bg-[rgba(244,217,160,0.14)] z-30"
+          className="absolute bottom-0 inset-x-0 h-[2px] bg-surface-glass-mid z-30"
         >
           <div
             ref={progressBarRef}
-            className="h-full w-full bg-[#C8792C] origin-left will-change-transform"
+            className="h-full w-full bg-accent origin-left will-change-transform"
             style={{ transform: "scaleX(0)" }}
           />
         </div>

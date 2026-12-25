@@ -179,12 +179,12 @@ export default function AdminProductsPage() {
               setSearch(e.target.value);
               setPage(1);
             }}
-            className="h-9 w-full sm:w-[220px] rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
+            className="h-9 w-full sm:w-[220px] rounded-md border border-admin-gray-200 dark:border-admin-gray-700 bg-admin-white dark:bg-admin-gray-800 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-admin-blue-500 dark:focus:ring-admin-blue-400"
           />
 
           <Link
             href="/admin/products/new"
-            className="px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-md text-center transition"
+            className="px-4 py-2 bg-admin-blue-500 hover:bg-admin-blue-600 text-admin-white rounded-md text-center transition"
           >
             + Add Product
           </Link>
@@ -193,15 +193,15 @@ export default function AdminProductsPage() {
 
       {loading ? (
         <div className="flex justify-center py-12">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500"></div>
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-admin-blue-500"></div>
         </div>
       ) : products.length === 0 ? (
-        <p className="text-gray-500 dark:text-gray-400">No products found.</p>
+        <p className="text-admin-gray-500 dark:text-admin-gray-400">No products found.</p>
       ) : (
-        <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow overflow-x-auto">
+        <div className="rounded-lg border border-admin-gray-200 dark:border-admin-gray-700 bg-admin-white dark:bg-admin-gray-900 shadow overflow-x-auto">
           <Table>
             <TableHeader>
-              <TableRow className="bg-gray-50 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
+              <TableRow className="bg-admin-gray-50 dark:bg-admin-gray-800 border-b border-admin-gray-200 dark:border-admin-gray-700">
                 <TableHead className="text-center">Image</TableHead>
                 <TableHead className="text-center w-[150px]">Title</TableHead>
                 <TableHead className="text-center">Brand</TableHead>
@@ -216,7 +216,7 @@ export default function AdminProductsPage() {
                         p === "asc" ? "desc" : p === "desc" ? null : "asc",
                       )
                     }
-                    className="flex items-center justify-center gap-1 w-full hover:text-blue-600 dark:hover:text-blue-400"
+                    className="flex items-center justify-center gap-1 w-full hover:text-admin-blue-600 dark:hover:text-admin-blue-400"
                   >
                     Profit
                     {sortProfit === "asc" && <ArrowUp className="h-4 w-4" />}
@@ -242,13 +242,13 @@ export default function AdminProductsPage() {
                 return (
                   <TableRow
                     key={p._id}
-                    className="text-sm text-center border-b border-gray-100 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-800/50 transition"
+                    className="text-sm text-center border-b border-admin-gray-100 dark:border-admin-gray-800 hover:bg-admin-gray-50 dark:hover:bg-admin-gray-800/50 transition"
                   >
                     {/* IMAGE */}
                     <TableCell>
                       <img
                         src={p.images?.[0] || "/placeholder.png"}
-                        className="w-12 h-12 object-cover rounded mx-auto border border-gray-200 dark:border-gray-700"
+                        className="w-12 h-12 object-cover rounded mx-auto border border-admin-gray-200 dark:border-admin-gray-700"
                         alt={p.title}
                       />
                     </TableCell>
@@ -257,15 +257,15 @@ export default function AdminProductsPage() {
                     <TableCell>{p.brand}</TableCell>
                     <TableCell className="capitalize">{p.category}</TableCell>
 
-                    <TableCell className="text-gray-500 dark:text-gray-400">
+                    <TableCell className="text-admin-gray-500 dark:text-admin-gray-400">
                       {p.mrp ? `₹${p.mrp}` : "-"}
                     </TableCell>
 
-                    <TableCell className="font-semibold text-green-600 dark:text-green-400">
+                    <TableCell className="font-semibold text-admin-green-600 dark:text-admin-green-400">
                       ₹{p.price}
                     </TableCell>
 
-                    <TableCell className="text-gray-600 dark:text-gray-400">
+                    <TableCell className="text-admin-gray-600 dark:text-admin-gray-400">
                       {p.actualCost ? `₹${p.actualCost}` : "-"}
                     </TableCell>
 
@@ -273,10 +273,10 @@ export default function AdminProductsPage() {
                     <TableCell
                       className={`font-semibold ${
                         profit === null
-                          ? "text-gray-400 dark:text-gray-500"
+                          ? "text-admin-gray-400 dark:text-admin-gray-500"
                           : profit >= 0
-                            ? "text-green-600 dark:text-green-400"
-                            : "text-red-600 dark:text-red-400"
+                            ? "text-admin-green-600 dark:text-admin-green-400"
+                            : "text-admin-red-600 dark:text-admin-red-400"
                       }`}
                     >
                       {profit === null ? "-" : `₹${profit}`}
@@ -286,15 +286,15 @@ export default function AdminProductsPage() {
                     <TableCell>
                       {typeof p.stock === "number" ? (
                         p.stock === 0 ? (
-                          <span className="text-red-600 dark:text-red-400 font-semibold">
+                          <span className="text-admin-red-600 dark:text-admin-red-400 font-semibold">
                             ● Out of Stock
                           </span>
                         ) : p.stock <= 5 ? (
-                          <span className="text-yellow-600 dark:text-yellow-400 font-semibold">
+                          <span className="text-admin-yellow-600 dark:text-admin-yellow-400 font-semibold">
                             ● Low ({p.stock})
                           </span>
                         ) : (
-                          <span className="text-green-600 dark:text-green-400 font-semibold">
+                          <span className="text-admin-green-600 dark:text-admin-green-400 font-semibold">
                             ● {p.stock}
                           </span>
                         )
@@ -309,8 +309,8 @@ export default function AdminProductsPage() {
                         onClick={() => toggleFeatured(p._id)}
                         className={`px-3 py-1 text-xs font-bold rounded-full transition-all duration-200 flex items-center justify-center gap-1 mx-auto ${
                           p.isFeatured
-                            ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-400 dark:border-emerald-700 hover:scale-105 shadow-sm"
-                            : "bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400 border border-gray-300 dark:border-gray-700 hover:border-emerald-400 hover:text-emerald-600 dark:hover:text-emerald-400"
+                            ? "bg-admin-emerald-100 text-admin-emerald-800 dark:bg-admin-emerald-950/80 dark:text-admin-emerald-300 border border-admin-emerald-400 dark:border-admin-emerald-700 hover:scale-105 shadow-sm"
+                            : "bg-admin-gray-100 text-admin-gray-600 dark:bg-admin-gray-800 dark:text-admin-gray-400 border border-admin-gray-300 dark:border-admin-gray-700 hover:border-admin-emerald-400 hover:text-admin-emerald-600 dark:hover:text-admin-emerald-400"
                         }`}
                       >
                         {p.isFeatured ? "★ Active Ad" : "+ Run Ad"}
@@ -325,7 +325,7 @@ export default function AdminProductsPage() {
                           <Button
                             size="sm"
                             variant="default"
-                            className="w-16 bg-blue-500 hover:bg-blue-600 text-white"
+                            className="w-16 bg-admin-blue-500 hover:bg-admin-blue-600 text-admin-white"
                           >
                             Edit
                           </Button>
@@ -349,7 +349,7 @@ export default function AdminProductsPage() {
 
           {/* Pagination */}
           {totalPages > 1 && (
-            <div className="mt-4 flex justify-center py-4 border-t border-gray-200 dark:border-gray-700">
+            <div className="mt-4 flex justify-center py-4 border-t border-admin-gray-200 dark:border-admin-gray-700">
               <Pagination>
                 <PaginationContent>
                   <PaginationItem>

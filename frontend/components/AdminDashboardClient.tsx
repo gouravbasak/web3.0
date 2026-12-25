@@ -57,11 +57,11 @@ const API = getApiBaseUrl();
 
 /* ================= BLUE GRADIENT ================= */
 const BLUE_GRADIENT = [
-  "#1E3A8A", // darkest blue
-  "#1D4ED8",
-  "#2563EB",
-  "#3B82F6",
-  "#93C5FD", // lightest blue
+  "var(--palette-admin-chart-navy)", // darkest blue
+  "var(--palette-admin-chart-blue-dark)",
+  "var(--palette-admin-chart-blue)",
+  "var(--palette-admin-chart-blue-mid)",
+  "var(--palette-admin-chart-blue-light)", // lightest blue
 ];
 
 /* ================= COMPONENT ================= */
@@ -219,12 +219,12 @@ export default function AdminDashboardClient() {
       {
         name: "Sales",
         value: salesVsExpense.sales,
-        fill: "#10B981", // Emerald-500
+        fill: "var(--palette-admin-chart-emerald)", // Emerald-500
       },
       {
         name: "Cost",
         value: salesVsExpense.expense,
-        fill: "#EF4444", // Red-500
+        fill: "var(--palette-admin-chart-red)", // Red-500
       },
     ],
     [salesVsExpense],
@@ -233,11 +233,11 @@ export default function AdminDashboardClient() {
   const salesExpenseChartConfig = {
     Sales: {
       label: "Sales",
-      color: "#10B981",
+      color: "var(--palette-admin-chart-emerald)",
     },
     Cost: {
       label: "Cost",
-      color: "#EF4444",
+      color: "var(--palette-admin-chart-red)",
     },
   } satisfies ChartConfig;
 
@@ -305,14 +305,14 @@ export default function AdminDashboardClient() {
   const revenueChartConfig = {
     revenue: {
       label: "Revenue",
-      color: "#3B82F6",
+      color: "var(--palette-admin-chart-blue-mid)",
     },
   } satisfies ChartConfig;
 
   const projectionChartConfig = {
     value: {
       label: "Projected Sales",
-      color: "#8B5CF6",
+      color: "var(--palette-admin-chart-violet)",
     },
   } satisfies ChartConfig;
 
@@ -455,8 +455,8 @@ export default function AdminDashboardClient() {
   const CustomTooltip = ({ active, payload, label, formatter }: any) => {
     if (active && payload && payload.length) {
       return (
-        <div className="bg-gray-900 border border-gray-700 p-3 rounded-lg shadow-lg">
-          <p className="text-sm font-medium text-gray-300">{label}</p>
+        <div className="bg-admin-gray-900 border border-admin-gray-700 p-3 rounded-lg shadow-lg">
+          <p className="text-sm font-medium text-admin-gray-300">{label}</p>
           {payload.map((entry: any, index: number) => (
             <p key={index} className="text-sm" style={{ color: entry.color }}>
               {entry.name}: ₹{Number(entry.value).toLocaleString('en-IN')}
@@ -489,10 +489,10 @@ export default function AdminDashboardClient() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#0F172A] flex items-center justify-center">
+      <div className="min-h-screen bg-admin-chart-slate-900 flex items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500 mx-auto mb-4"></div>
-          <p className="text-gray-300">Loading dashboard data...</p>
+          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-admin-blue-500 mx-auto mb-4"></div>
+          <p className="text-admin-gray-300">Loading dashboard data...</p>
         </div>
       </div>
     );
@@ -501,23 +501,23 @@ export default function AdminDashboardClient() {
   return (
     <>
       {/* Header + CONTROLS */}
-      <div className="sticky top-0 z-10 bg-[#1E293B] border-b border-gray-800 p-4 mb-6 rounded-lg no-print">
+      <div className="sticky top-0 z-10 bg-admin-chart-slate-800 border-b border-admin-gray-800 p-4 mb-6 rounded-lg no-print">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-white">Admin Dashboard</h1>
-            <p className="text-sm text-gray-400 mt-1">
+            <h1 className="text-2xl font-bold text-admin-white">Admin Dashboard</h1>
+            <p className="text-sm text-admin-gray-400 mt-1">
               Real-time analytics and insights
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
             {/* Date Range Filter */}
-            <div className="flex items-center gap-2 bg-[#2D3748] px-3 py-2 rounded-lg">
-              <Calendar className="h-4 w-4 text-gray-400" />
+            <div className="flex items-center gap-2 bg-admin-chart-gray-750 px-3 py-2 rounded-lg">
+              <Calendar className="h-4 w-4 text-admin-gray-400" />
               <select
                 value={filterDateRange}
                 onChange={(e) => setFilterDateRange(e.target.value)}
-                className="bg-transparent text-sm text-white focus:outline-none cursor-pointer"
+                className="bg-transparent text-sm text-admin-white focus:outline-none cursor-pointer"
               >
                 <option value="all">All Time</option>
                 <option value="month">Last Month</option>
@@ -529,14 +529,14 @@ export default function AdminDashboardClient() {
             {/* Toggle Expenses */}
             <button
               onClick={() => setShowExpenses(!showExpenses)}
-              className="flex items-center gap-2 bg-[#2D3748] hover:bg-[#374151] px-3 py-2 rounded-lg transition-colors"
+              className="flex items-center gap-2 bg-admin-chart-gray-750 hover:bg-admin-chart-gray-700 px-3 py-2 rounded-lg transition-colors"
             >
               {showExpenses ? (
-                <Eye className="h-4 w-4 text-green-400" />
+                <Eye className="h-4 w-4 text-admin-green-400" />
               ) : (
-                <EyeOff className="h-4 w-4 text-gray-400" />
+                <EyeOff className="h-4 w-4 text-admin-gray-400" />
               )}
-              <span className="text-sm text-white">
+              <span className="text-sm text-admin-white">
                 {showExpenses ? "Hide Expenses" : "Show Expenses"}
               </span>
             </button>
@@ -545,19 +545,19 @@ export default function AdminDashboardClient() {
             <button
               onClick={fetchData}
               disabled={isRefreshing}
-              className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 px-3 py-2 rounded-lg transition-colors disabled:opacity-50"
+              className="flex items-center gap-2 bg-admin-blue-600 hover:bg-admin-blue-700 px-3 py-2 rounded-lg transition-colors disabled:opacity-50"
             >
-              <RefreshCw className={`h-4 w-4 text-white ${isRefreshing ? "animate-spin" : ""}`} />
-              <span className="text-sm text-white">Refresh</span>
+              <RefreshCw className={`h-4 w-4 text-admin-white ${isRefreshing ? "animate-spin" : ""}`} />
+              <span className="text-sm text-admin-white">Refresh</span>
             </button>
 
             {/* Download PDF */}
             <button
               onClick={handlePrint}
-              className="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 px-4 py-2 rounded-lg transition-colors"
+              className="flex items-center gap-2 bg-admin-emerald-600 hover:bg-admin-emerald-700 px-4 py-2 rounded-lg transition-colors"
             >
-              <Download className="h-4 w-4 text-white" />
-              <span className="text-sm text-white font-medium">Export PDF</span>
+              <Download className="h-4 w-4 text-admin-white" />
+              <span className="text-sm text-admin-white font-medium">Export PDF</span>
             </button>
           </div>
         </div>
@@ -566,12 +566,12 @@ export default function AdminDashboardClient() {
       {/* DASHBOARD */}
       <div
         ref={dashboardRef}
-        className="space-y-6 p-4 md:p-6 bg-[#0F172A] text-white"
+        className="space-y-6 p-4 md:p-6 bg-admin-chart-slate-900 text-admin-white"
       >
         {/* BUSINESS OVERVIEW CARDS - Reduced padding */}
         <section>
           <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
-            <div className="w-1 h-6 bg-blue-500 rounded-full"></div>
+            <div className="w-1 h-6 bg-admin-blue-500 rounded-full"></div>
             Business Overview
           </h2>
 
@@ -619,7 +619,7 @@ export default function AdminDashboardClient() {
         {/* SALES TRENDS - Fixed chart heights and year selector */}
         <section>
           <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
-            <div className="w-1 h-6 bg-emerald-500 rounded-full"></div>
+            <div className="w-1 h-6 bg-admin-emerald-500 rounded-full"></div>
             Sales Trends & Analytics
           </h2>
 
@@ -633,13 +633,13 @@ export default function AdminDashboardClient() {
                   <select
                     value={selectedYear}
                     onChange={(e) => setSelectedYear(Number(e.target.value))}
-                    className="appearance-none text-xs bg-[#1E293B] border border-gray-700 rounded pl-2 pr-6 py-1 focus:outline-none cursor-pointer"
+                    className="appearance-none text-xs bg-admin-chart-slate-800 border border-admin-gray-700 rounded pl-2 pr-6 py-1 focus:outline-none cursor-pointer"
                   >
                     {availableYears.map(year => (
                       <option key={year} value={year}>{year}</option>
                     ))}
                   </select>
-                  <ChevronDown className="absolute right-1 top-1/2 transform -translate-y-1/2 h-3 w-3 text-gray-400 pointer-events-none" />
+                  <ChevronDown className="absolute right-1 top-1/2 transform -translate-y-1/2 h-3 w-3 text-admin-gray-400 pointer-events-none" />
                 </div>
               }
             >
@@ -647,23 +647,23 @@ export default function AdminDashboardClient() {
                 <ChartContainer config={revenueChartConfig}>
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={revenueChartData}>
-                      <CartesianGrid vertical={false} stroke="#334155" strokeDasharray="3 3" />
+                      <CartesianGrid vertical={false} stroke="var(--palette-admin-chart-slate-700)" strokeDasharray="3 3" />
                       <XAxis
                         dataKey="month"
                         tickLine={false}
                         axisLine={false}
-                        tick={{ fill: '#94A3B8', fontSize: 11 }}
+                        tick={{ fill: 'var(--palette-admin-chart-slate-400)', fontSize: 11 }}
                       />
                       <YAxis
                         tickLine={false}
                         axisLine={false}
-                        tick={{ fill: '#94A3B8', fontSize: 11 }}
+                        tick={{ fill: 'var(--palette-admin-chart-slate-400)', fontSize: 11 }}
                         tickFormatter={(value) => value >= 1000 ? `₹${(value/1000).toFixed(0)}K` : `₹${value}`}
                         width={40}
                       />
                       <Tooltip 
                         content={<CustomTooltip />}
-                        cursor={{ fill: 'rgba(59, 130, 246, 0.1)' }}
+                        cursor={{ fill: 'var(--admin-tooltip-bg)' }}
                       />
                       <Bar
                         dataKey="revenue"
@@ -672,8 +672,8 @@ export default function AdminDashboardClient() {
                       />
                       <defs>
                         <linearGradient id="blueGradient" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%" stopColor="#3B82F6" stopOpacity={0.9}/>
-                          <stop offset="95%" stopColor="#1D4ED8" stopOpacity={0.4}/>
+                          <stop offset="5%" stopColor="var(--palette-admin-chart-blue-mid)" stopOpacity={0.9}/>
+                          <stop offset="95%" stopColor="var(--palette-admin-chart-blue-dark)" stopOpacity={0.4}/>
                         </linearGradient>
                       </defs>
                     </BarChart>
@@ -688,10 +688,10 @@ export default function AdminDashboardClient() {
               subtitle="Sales revenue vs product costs"
               action={
                 <div className="flex items-center gap-1">
-                  <div className="w-2 h-2 rounded-full bg-emerald-500"></div>
-                  <span className="text-xs text-gray-400">Sales</span>
-                  <div className="w-2 h-2 rounded-full bg-red-500 ml-2"></div>
-                  <span className="text-xs text-gray-400">Cost</span>
+                  <div className="w-2 h-2 rounded-full bg-admin-emerald-500"></div>
+                  <span className="text-xs text-admin-gray-400">Sales</span>
+                  <div className="w-2 h-2 rounded-full bg-admin-red-500 ml-2"></div>
+                  <span className="text-xs text-admin-gray-400">Cost</span>
                 </div>
               }
             >
@@ -728,15 +728,15 @@ export default function AdminDashboardClient() {
                 </div>
                 
                 {/* Profit Margin Display */}
-                <div className="mt-2 p-3 bg-[#1E293B] rounded-lg">
+                <div className="mt-2 p-3 bg-admin-chart-slate-800 rounded-lg">
                   <div className="flex justify-between items-center">
                     <div>
-                      <div className="text-xs text-gray-400">Profit Margin</div>
-                      <div className="text-lg font-bold text-green-400">
+                      <div className="text-xs text-admin-gray-400">Profit Margin</div>
+                      <div className="text-lg font-bold text-admin-green-400">
                         {profitPercentage.toFixed(2)}%
                       </div>
                     </div>
-                    <TrendingUp className="h-4 w-4 text-green-400" />
+                    <TrendingUp className="h-4 w-4 text-admin-green-400" />
                   </div>
                 </div>
               </div>
@@ -747,7 +747,7 @@ export default function AdminDashboardClient() {
               title="Sales Forecast"
               subtitle="Next 6 months projection"
               action={
-                <span className="text-xs text-emerald-400">
+                <span className="text-xs text-admin-emerald-400">
                   Based on last 3 months
                 </span>
               }
@@ -756,39 +756,39 @@ export default function AdminDashboardClient() {
                 <ChartContainer config={projectionChartConfig}>
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={projectionChartData}>
-                      <CartesianGrid stroke="#334155" strokeDasharray="3 3" />
+                      <CartesianGrid stroke="var(--palette-admin-chart-slate-700)" strokeDasharray="3 3" />
                       <XAxis
                         dataKey="month"
                         tickLine={false}
                         axisLine={false}
-                        tick={{ fill: '#94A3B8', fontSize: 11 }}
+                        tick={{ fill: 'var(--palette-admin-chart-slate-400)', fontSize: 11 }}
                       />
                       <YAxis
                         tickLine={false}
                         axisLine={false}
-                        tick={{ fill: '#94A3B8', fontSize: 11 }}
+                        tick={{ fill: 'var(--palette-admin-chart-slate-400)', fontSize: 11 }}
                         tickFormatter={(value) => value >= 1000 ? `₹${(value/1000).toFixed(0)}K` : `₹${value}`}
                         width={40}
                       />
                       <Tooltip 
                         content={<CustomTooltip />}
-                        cursor={{ stroke: '#8B5CF6', strokeWidth: 1, strokeDasharray: '3 3' }}
+                        cursor={{ stroke: 'var(--palette-admin-chart-violet)', strokeWidth: 1, strokeDasharray: '3 3' }}
                       />
                       <RechartsLine
                         type="monotone"
                         dataKey="value"
-                        stroke="#8B5CF6"
+                        stroke="var(--palette-admin-chart-violet)"
                         strokeWidth={2}
-                        dot={{ fill: "#8B5CF6", r: 3 }}
-                        activeDot={{ r: 5, fill: "#8B5CF6" }}
+                        dot={{ fill: "var(--palette-admin-chart-violet)", r: 3 }}
+                        activeDot={{ r: 5, fill: "var(--palette-admin-chart-violet)" }}
                       />
                     </LineChart>
                   </ResponsiveContainer>
                 </ChartContainer>
               </div>
               <div className="mt-2 flex items-center justify-between text-xs">
-                <span className="text-gray-400">Growth Trend</span>
-                <span className="text-emerald-400 flex items-center gap-1">
+                <span className="text-admin-gray-400">Growth Trend</span>
+                <span className="text-admin-emerald-400 flex items-center gap-1">
                   <TrendingUp className="h-3 w-3" />
                   Upward
                 </span>
@@ -800,7 +800,7 @@ export default function AdminDashboardClient() {
         {/* OPERATIONAL INSIGHTS */}
         <section>
           <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
-            <div className="w-1 h-6 bg-purple-500 rounded-full"></div>
+            <div className="w-1 h-6 bg-admin-purple-500 rounded-full"></div>
             Operational Insights
           </h2>
 
@@ -810,7 +810,7 @@ export default function AdminDashboardClient() {
               title="Top Products"
               subtitle="By quantity sold"
               action={
-                <span className="text-xs text-blue-400">
+                <span className="text-xs text-admin-blue-400">
                   {mostSoldProducts.reduce((sum, p) => sum + p.qty, 0)} total units
                 </span>
               }
@@ -819,22 +819,22 @@ export default function AdminDashboardClient() {
                 {mostSoldProducts.map((p, i) => (
                   <div
                     key={i}
-                    className="flex items-center justify-between p-2 hover:bg-[#1E293B] rounded-lg transition-colors group"
+                    className="flex items-center justify-between p-2 hover:bg-admin-chart-slate-800 rounded-lg transition-colors group"
                   >
                     <div className="flex items-center gap-2">
-                      <div className="w-6 h-6 rounded-lg bg-blue-900/30 flex items-center justify-center">
-                        <span className="text-xs font-bold text-blue-400">
+                      <div className="w-6 h-6 rounded-lg bg-admin-blue-900/30 flex items-center justify-center">
+                        <span className="text-xs font-bold text-admin-blue-400">
                           {i + 1}
                         </span>
                       </div>
                       <div>
                         <div className="font-medium text-sm truncate max-w-[120px]">{p.title}</div>
-                        <div className="text-xs text-gray-400">
+                        <div className="text-xs text-admin-gray-400">
                           {p.qty} units
                         </div>
                       </div>
                     </div>
-                    <div className="font-bold text-sm text-blue-300">
+                    <div className="font-bold text-sm text-admin-blue-300">
                       ₹{p.revenue.toLocaleString("en-IN")}
                     </div>
                   </div>
@@ -847,7 +847,7 @@ export default function AdminDashboardClient() {
               title="Order Status"
               subtitle="Distribution by status"
               action={
-                <span className="text-xs text-blue-400">
+                <span className="text-xs text-admin-blue-400">
                   {Object.values(ordersByStatus).reduce((a, b) => a + b, 0)} total orders
                 </span>
               }
@@ -883,14 +883,14 @@ export default function AdminDashboardClient() {
                 {ordersStatusPieData.map((status, index) => (
                   <div
                     key={status.status}
-                    className="flex items-center justify-between p-1.5 bg-[#1E293B] rounded text-xs"
+                    className="flex items-center justify-between p-1.5 bg-admin-chart-slate-800 rounded text-xs"
                   >
                     <div className="flex items-center gap-1">
                       <div
                         className="w-2 h-2 rounded-full"
                         style={{ backgroundColor: BLUE_GRADIENT[index % BLUE_GRADIENT.length] }}
                       />
-                      <span className="text-gray-300 truncate">{status.status}</span>
+                      <span className="text-admin-gray-300 truncate">{status.status}</span>
                     </div>
                     <span className="font-bold">{status.count}</span>
                   </div>
@@ -903,7 +903,7 @@ export default function AdminDashboardClient() {
               title="Payment Methods"
               subtitle="Preferred payment options"
               action={
-                <span className="text-xs text-emerald-400">
+                <span className="text-xs text-admin-emerald-400">
                   Most used: {Object.entries(paymentModes).sort((a,b) => b[1]-a[1])[0]?.[0]}
                 </span>
               }
@@ -916,12 +916,12 @@ export default function AdminDashboardClient() {
                   return (
                     <div key={mode} className="space-y-1">
                       <div className="flex justify-between text-sm">
-                        <span className="text-gray-300">{mode}</span>
+                        <span className="text-admin-gray-300">{mode}</span>
                         <span className="font-bold">{count} ({percentage.toFixed(0)}%)</span>
                       </div>
-                      <div className="h-1.5 bg-gray-800 rounded-full overflow-hidden">
+                      <div className="h-1.5 bg-admin-gray-800 rounded-full overflow-hidden">
                         <div
-                          className="h-full bg-gradient-to-r from-blue-500 to-purple-500 rounded-full transition-all duration-500"
+                          className="h-full bg-gradient-to-r from-admin-blue-500 to-admin-purple-500 rounded-full transition-all duration-500"
                           style={{ width: `${percentage}%` }}
                         />
                       </div>
@@ -934,15 +934,15 @@ export default function AdminDashboardClient() {
         </section>
 
         {/* SUMMARY */}
-        <div className="mt-6 p-4 bg-gradient-to-r from-blue-900/30 to-purple-900/30 rounded-xl border border-blue-800/30">
+        <div className="mt-6 p-4 bg-gradient-to-r from-admin-blue-900/30 to-admin-purple-900/30 rounded-xl border border-admin-blue-800/30">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div>
               <h3 className="text-base font-bold">Performance Summary</h3>
-              <p className="text-gray-300 text-xs mt-0.5">
+              <p className="text-admin-gray-300 text-xs mt-0.5">
                 {profitPercentage > 20 ? "Excellent" : profitPercentage > 10 ? "Good" : "Needs Improvement"} performance with {profitPercentage.toFixed(1)}% profit margin
               </p>
             </div>
-            <button className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors text-sm font-medium">
+            <button className="px-3 py-1.5 bg-admin-blue-600 hover:bg-admin-blue-700 rounded-lg transition-colors text-sm font-medium">
               View Detailed Report
             </button>
           </div>
@@ -970,22 +970,22 @@ function KPICard({
   description: string;
 }) {
   const colorClasses = {
-    blue: "from-blue-500 to-blue-700",
-    green: "from-emerald-500 to-emerald-700",
-    purple: "from-purple-500 to-purple-700",
-    orange: "from-orange-500 to-orange-700",
-    red: "from-red-500 to-red-700",
+    blue: "from-admin-blue-500 to-admin-blue-700",
+    green: "from-admin-emerald-500 to-admin-emerald-700",
+    purple: "from-admin-purple-500 to-admin-purple-700",
+    orange: "from-admin-orange-500 to-admin-orange-700",
+    red: "from-admin-red-500 to-admin-red-700",
   };
 
   return (
-    <div className="group relative overflow-hidden rounded-lg bg-[#1E293B] p-4 transition-all duration-300 hover:scale-[1.02] hover:shadow-lg">
-      <div className="absolute top-0 right-0 w-16 h-16 bg-gradient-to-br from-blue-500/10 to-transparent rounded-full -translate-y-8 translate-x-8" />
+    <div className="group relative overflow-hidden rounded-lg bg-admin-chart-slate-800 p-4 transition-all duration-300 hover:scale-[1.02] hover:shadow-lg">
+      <div className="absolute top-0 right-0 w-16 h-16 bg-gradient-to-br from-admin-blue-500/10 to-transparent rounded-full -translate-y-8 translate-x-8" />
       
       <div className="relative z-10">
         <div className="flex items-start justify-between mb-3">
           <div>
-            <div className="text-xs text-gray-400 mb-0.5">{title}</div>
-            <div className="text-xl font-bold text-white">{value}</div>
+            <div className="text-xs text-admin-gray-400 mb-0.5">{title}</div>
+            <div className="text-xl font-bold text-admin-white">{value}</div>
           </div>
           <div className={`text-xl p-1.5 rounded-lg bg-gradient-to-br ${colorClasses[color]} bg-opacity-20`}>
             {icon}
@@ -993,11 +993,11 @@ function KPICard({
         </div>
         
         <div className="flex items-center justify-between mt-2">
-          <span className="text-xs text-gray-400">{description}</span>
+          <span className="text-xs text-admin-gray-400">{description}</span>
           <span className={`text-xs font-medium px-1.5 py-0.5 rounded-full ${
             change.includes('+') 
-              ? 'bg-emerald-900/30 text-emerald-300' 
-              : 'bg-blue-900/30 text-blue-300'
+              ? 'bg-admin-emerald-900/30 text-admin-emerald-300' 
+              : 'bg-admin-blue-900/30 text-admin-blue-300'
           }`}>
             {change}
           </span>
@@ -1019,13 +1019,13 @@ function DashboardCard({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-lg bg-[#1E293B] border border-gray-800 overflow-hidden">
-      <div className="p-4 border-b border-gray-800">
+    <div className="rounded-lg bg-admin-chart-slate-800 border border-admin-gray-800 overflow-hidden">
+      <div className="p-4 border-b border-admin-gray-800">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="font-bold text-white text-sm">{title}</h3>
+            <h3 className="font-bold text-admin-white text-sm">{title}</h3>
             {subtitle && (
-              <p className="text-xs text-gray-400 mt-0.5">{subtitle}</p>
+              <p className="text-xs text-admin-gray-400 mt-0.5">{subtitle}</p>
             )}
           </div>
           {action && <div>{action}</div>}

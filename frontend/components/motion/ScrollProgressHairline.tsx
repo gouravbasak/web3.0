@@ -14,7 +14,7 @@ export default function ScrollProgressHairline() {
     <motion.div
       aria-hidden="true"
       style={{ scaleX }}
-      className="fixed top-0 left-0 right-0 h-[2px] origin-left z-[60] pointer-events-none bg-gradient-to-r from-[#C8792C] via-[#F4D9A0] to-[#C8792C]"
+      className="fixed top-0 left-0 right-0 h-[2px] origin-left z-[60] pointer-events-none bg-gradient-to-r from-accent via-heading to-accent"
     />
   );
 }

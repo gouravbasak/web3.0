@@ -146,20 +146,20 @@ function AdminLoginForm() {
   };
 
   return (
-    <div className="w-full max-w-md bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-3xl shadow-2xl p-8 space-y-6 relative overflow-hidden">
+    <div className="w-full max-w-md bg-admin-white dark:bg-admin-zinc-900 border border-admin-slate-200/80 dark:border-admin-zinc-800 rounded-3xl shadow-2xl p-8 space-y-6 relative overflow-hidden">
       
       {/* HEADER AMBIENT GLOW */}
-      <div className="absolute -top-24 -right-24 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -top-24 -right-24 w-48 h-48 bg-admin-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
 
       {/* HEADER TITLE */}
       <div className="space-y-2 text-center">
-        <div className="w-14 h-14 mx-auto rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-300 flex items-center justify-center border border-emerald-200 dark:border-emerald-800 shadow-inner">
+        <div className="w-14 h-14 mx-auto rounded-2xl bg-admin-emerald-50 dark:bg-admin-emerald-950/60 text-admin-emerald-600 dark:text-admin-emerald-300 flex items-center justify-center border border-admin-emerald-200 dark:border-admin-emerald-800 shadow-inner">
           <ShieldCheck className="h-7 w-7" />
         </div>
-        <h2 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white">
+        <h2 className="text-2xl font-black tracking-tight text-admin-slate-900 dark:text-admin-white">
           Admin Portal Authentication
         </h2>
-        <p className="text-xs text-slate-500 dark:text-slate-400">
+        <p className="text-xs text-admin-slate-500 dark:text-admin-slate-400">
           {step === "email" && "Enter your admin email address to receive an access code."}
           {step === "otp" && `Enter the 6-digit access code sent to ${email}`}
           {step === "password" && "Enter your secret master admin password."}
@@ -168,14 +168,14 @@ function AdminLoginForm() {
 
       {/* ALERT ERROR */}
       {error && (
-        <div className="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-400 text-xs font-bold flex items-center gap-2">
+        <div className="p-3.5 rounded-2xl bg-admin-rose-50 dark:bg-admin-rose-950/50 border border-admin-rose-200 dark:border-admin-rose-800 text-admin-rose-600 dark:text-admin-rose-400 text-xs font-bold flex items-center gap-2">
           <AlertCircle className="h-4 w-4 shrink-0" /> {error}
         </div>
       )}
 
       {/* ALERT SUCCESS */}
       {successMsg && (
-        <div className="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-600 dark:text-emerald-400 text-xs font-bold flex items-center gap-2">
+        <div className="p-3.5 rounded-2xl bg-admin-emerald-50 dark:bg-admin-emerald-950/50 border border-admin-emerald-200 dark:border-admin-emerald-800 text-admin-emerald-600 dark:text-admin-emerald-400 text-xs font-bold flex items-center gap-2">
           <CheckCircle2 className="h-4 w-4 shrink-0" /> {successMsg}
         </div>
       )}
@@ -184,17 +184,17 @@ function AdminLoginForm() {
       {step === "email" && (
         <form onSubmit={handleRequestOtp} className="space-y-4">
           <div className="space-y-1.5">
-            <label className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+            <label className="text-xs font-bold uppercase tracking-wider text-admin-slate-600 dark:text-admin-slate-300">
               Admin Email Address
             </label>
             <div className="relative">
-              <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+              <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-admin-slate-400" />
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@example.com"
-                className="w-full pl-10 pr-4 py-3 bg-slate-50 dark:bg-zinc-800/80 border border-slate-200 dark:border-zinc-700 rounded-xl text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-sm"
+                className="w-full pl-10 pr-4 py-3 bg-admin-slate-50 dark:bg-admin-zinc-800/80 border border-admin-slate-200 dark:border-admin-zinc-700 rounded-xl text-xs font-bold text-admin-slate-900 dark:text-admin-white focus:outline-none focus:ring-2 focus:ring-admin-emerald-500 shadow-sm"
                 required
                 autoFocus
               />
@@ -204,7 +204,7 @@ function AdminLoginForm() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3.5 rounded-xl font-bold text-xs shadow-lg transition flex items-center justify-center gap-2 disabled:opacity-50"
+            className="w-full bg-admin-emerald-600 hover:bg-admin-emerald-700 text-admin-white py-3.5 rounded-xl font-bold text-xs shadow-lg transition flex items-center justify-center gap-2 disabled:opacity-50"
           >
             {loading ? (
               <>
@@ -221,7 +221,7 @@ function AdminLoginForm() {
             <button
               type="button"
               onClick={() => setStep("password")}
-              className="text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-300 transition"
+              className="text-xs font-bold text-admin-slate-500 dark:text-admin-slate-400 hover:text-admin-emerald-600 dark:hover:text-admin-emerald-300 transition"
             >
               Sign in with password instead →
             </button>
@@ -233,24 +233,24 @@ function AdminLoginForm() {
       {step === "otp" && (
         <form onSubmit={handleVerifyOtp} className="space-y-4">
           <div className="space-y-1.5">
-            <label className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 flex items-center justify-between">
+            <label className="text-xs font-bold uppercase tracking-wider text-admin-slate-600 dark:text-admin-slate-300 flex items-center justify-between">
               <span>6-Digit Verification Code</span>
               <button
                 type="button"
                 onClick={() => setStep("email")}
-                className="text-[10px] font-bold text-emerald-600 dark:text-emerald-300 hover:underline"
+                className="text-[10px] font-bold text-admin-emerald-600 dark:text-admin-emerald-300 hover:underline"
               >
                 Change Email
               </button>
             </label>
             <div className="relative">
-              <KeyRound className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+              <KeyRound className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-admin-slate-400" />
               <input
                 type="text"
                 value={otp}
                 onChange={(e) => setOtp(e.target.value.replace(/[^0-9]/g, "").slice(0, 6))}
                 placeholder="123456"
-                className="w-full pl-10 pr-4 py-3.5 bg-slate-50 dark:bg-zinc-800/80 border border-slate-200 dark:border-zinc-700 rounded-xl text-center text-lg font-mono font-black tracking-widest text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-inner"
+                className="w-full pl-10 pr-4 py-3.5 bg-admin-slate-50 dark:bg-admin-zinc-800/80 border border-admin-slate-200 dark:border-admin-zinc-700 rounded-xl text-center text-lg font-mono font-black tracking-widest text-admin-slate-900 dark:text-admin-white focus:outline-none focus:ring-2 focus:ring-admin-emerald-500 shadow-inner"
                 maxLength={6}
                 required
                 autoFocus
@@ -261,7 +261,7 @@ function AdminLoginForm() {
           <button
             type="submit"
             disabled={loading || otp.length !== 6}
-            className="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3.5 rounded-xl font-bold text-xs shadow-lg transition flex items-center justify-center gap-2 disabled:opacity-50"
+            className="w-full bg-admin-emerald-600 hover:bg-admin-emerald-700 text-admin-white py-3.5 rounded-xl font-bold text-xs shadow-lg transition flex items-center justify-center gap-2 disabled:opacity-50"
           >
             {loading ? (
               <>
@@ -279,14 +279,14 @@ function AdminLoginForm() {
               type="button"
               onClick={handleRequestOtp}
               disabled={loading}
-              className="font-bold text-emerald-600 dark:text-emerald-300 hover:underline"
+              className="font-bold text-admin-emerald-600 dark:text-admin-emerald-300 hover:underline"
             >
               Resend Code
             </button>
             <button
               type="button"
               onClick={() => setStep("password")}
-              className="font-bold text-slate-500 dark:text-slate-400 hover:underline"
+              className="font-bold text-admin-slate-500 dark:text-admin-slate-400 hover:underline"
             >
               Use Password
             </button>
@@ -298,34 +298,34 @@ function AdminLoginForm() {
       {step === "password" && (
         <form onSubmit={handlePasswordLogin} className="space-y-4">
           <div className="space-y-1.5">
-            <label className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+            <label className="text-xs font-bold uppercase tracking-wider text-admin-slate-600 dark:text-admin-slate-300">
               Admin Email
             </label>
             <div className="relative">
-              <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+              <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-admin-slate-400" />
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@example.com"
-                className="w-full pl-10 pr-4 py-3 bg-slate-50 dark:bg-zinc-800/80 border border-slate-200 dark:border-zinc-700 rounded-xl text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="w-full pl-10 pr-4 py-3 bg-admin-slate-50 dark:bg-admin-zinc-800/80 border border-admin-slate-200 dark:border-admin-zinc-700 rounded-xl text-xs font-bold text-admin-slate-900 dark:text-admin-white focus:outline-none focus:ring-2 focus:ring-admin-emerald-500"
                 required
               />
             </div>
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+            <label className="text-xs font-bold uppercase tracking-wider text-admin-slate-600 dark:text-admin-slate-300">
               Password
             </label>
             <div className="relative">
-              <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+              <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-admin-slate-400" />
               <input
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Master Admin Password"
-                className="w-full pl-10 pr-4 py-3 bg-slate-50 dark:bg-zinc-800/80 border border-slate-200 dark:border-zinc-700 rounded-xl text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="w-full pl-10 pr-4 py-3 bg-admin-slate-50 dark:bg-admin-zinc-800/80 border border-admin-slate-200 dark:border-admin-zinc-700 rounded-xl text-xs font-bold text-admin-slate-900 dark:text-admin-white focus:outline-none focus:ring-2 focus:ring-admin-emerald-500"
                 required
                 autoFocus
               />
@@ -335,7 +335,7 @@ function AdminLoginForm() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3.5 rounded-xl font-bold text-xs shadow-lg transition flex items-center justify-center gap-2 disabled:opacity-50"
+            className="w-full bg-admin-emerald-600 hover:bg-admin-emerald-700 text-admin-white py-3.5 rounded-xl font-bold text-xs shadow-lg transition flex items-center justify-center gap-2 disabled:opacity-50"
           >
             {loading ? "Signing in..." : "Sign In with Password"}
           </button>
@@ -344,7 +344,7 @@ function AdminLoginForm() {
             <button
               type="button"
               onClick={() => setStep("email")}
-              className="text-xs font-bold text-indigo-600 dark:text-cyan-300 hover:underline"
+              className="text-xs font-bold text-admin-indigo-600 dark:text-admin-cyan-300 hover:underline"
             >
               ← Back to Email Verification Code Login
             </button>
@@ -358,8 +358,8 @@ function AdminLoginForm() {
 
 export default function AdminLoginPage() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-[#060814] text-slate-900 dark:text-white p-4 transition-colors duration-300">
-      <Suspense fallback={<div className="text-xs text-slate-500 font-bold">Loading Admin Portal...</div>}>
+    <div className="min-h-screen flex items-center justify-center bg-admin-slate-50 dark:bg-admin-night text-admin-slate-900 dark:text-admin-white p-4 transition-colors duration-300">
+      <Suspense fallback={<div className="text-xs text-admin-slate-500 font-bold">Loading Admin Portal...</div>}>
         <AdminLoginForm />
       </Suspense>
     </div>

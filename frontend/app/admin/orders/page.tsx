@@ -158,7 +158,7 @@ export default function AdminOrdersPage() {
             setSearch(e.target.value);
             setPage(1);
           }}
-          className="max-w-sm bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700"
+          className="max-w-sm bg-admin-white dark:bg-admin-gray-800 border-admin-gray-200 dark:border-admin-gray-700"
         />
 
         {/* STATUS FILTER */}
@@ -169,10 +169,10 @@ export default function AdminOrdersPage() {
             setPage(1);
           }}
         >
-          <SelectTrigger className="w-[160px] bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700">
+          <SelectTrigger className="w-[160px] bg-admin-white dark:bg-admin-gray-800 border-admin-gray-200 dark:border-admin-gray-700">
             <SelectValue placeholder="All Status" />
           </SelectTrigger>
-          <SelectContent className="bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700">
+          <SelectContent className="bg-admin-white dark:bg-admin-gray-800 border-admin-gray-200 dark:border-admin-gray-700">
             <SelectItem value="all">All Status</SelectItem>
             <SelectItem value="Pending">Pending</SelectItem>
             <SelectItem value="Processing">Processing</SelectItem>
@@ -183,7 +183,7 @@ export default function AdminOrdersPage() {
         </Select>
 
         {/* LAST 7 DAYS */}
-        <div className="flex items-center gap-2 rounded-md border border-gray-200 dark:border-gray-700 px-3 h-9 bg-white dark:bg-gray-800">
+        <div className="flex items-center gap-2 rounded-md border border-admin-gray-200 dark:border-admin-gray-700 px-3 h-9 bg-admin-white dark:bg-admin-gray-800">
           <Checkbox
             id="last7days"
             checked={lastWeekOnly}
@@ -192,13 +192,13 @@ export default function AdminOrdersPage() {
               setPage(1);
             }}
           />
-          <Label htmlFor="last7days" className="text-sm cursor-pointer text-gray-700 dark:text-gray-300">
+          <Label htmlFor="last7days" className="text-sm cursor-pointer text-admin-gray-700 dark:text-admin-gray-300">
             Last 7 days
           </Label>
         </div>
 
         {/* AMOUNT > 10K */}
-        <div className="flex items-center gap-2 rounded-md border border-gray-200 dark:border-gray-700 px-3 h-9 bg-white dark:bg-gray-800">
+        <div className="flex items-center gap-2 rounded-md border border-admin-gray-200 dark:border-admin-gray-700 px-3 h-9 bg-admin-white dark:bg-admin-gray-800">
           <Checkbox
             id="highAmount"
             checked={highAmountOnly}
@@ -207,7 +207,7 @@ export default function AdminOrdersPage() {
               setPage(1);
             }}
           />
-          <Label htmlFor="highAmount" className="text-sm cursor-pointer text-gray-700 dark:text-gray-300">
+          <Label htmlFor="highAmount" className="text-sm cursor-pointer text-admin-gray-700 dark:text-admin-gray-300">
             Amount &gt; ₹10,000
           </Label>
         </div>
@@ -224,24 +224,24 @@ export default function AdminOrdersPage() {
 
       {loading ? (
         <div className="flex justify-center py-12">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500"></div>
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-admin-blue-500"></div>
         </div>
       ) : filteredOrders.length === 0 ? (
         <p className="text-muted-foreground">No orders found.</p>
       ) : (
         <>
           {/* ================= TABLE ================= */}
-          <div className="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 overflow-x-auto">
+          <div className="rounded-xl border border-admin-gray-200 dark:border-admin-gray-700 bg-admin-white dark:bg-admin-gray-900 overflow-x-auto">
             <Table>
               <TableHeader>
-                <TableRow className="bg-gray-50 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
-                  <TableHead className="text-gray-700 dark:text-gray-300">Order ID</TableHead>
-                  <TableHead className="text-gray-700 dark:text-gray-300">Customer</TableHead>
-                  <TableHead className="text-gray-700 dark:text-gray-300">Items</TableHead>
-                  <TableHead className="text-gray-700 dark:text-gray-300">Total</TableHead>
-                  <TableHead className="text-gray-700 dark:text-gray-300">Date</TableHead>
-                  <TableHead className="text-gray-700 dark:text-gray-300">Status</TableHead>
-                  <TableHead className="text-right text-gray-700 dark:text-gray-300">Actions</TableHead>
+                <TableRow className="bg-admin-gray-50 dark:bg-admin-gray-800 border-b border-admin-gray-200 dark:border-admin-gray-700">
+                  <TableHead className="text-admin-gray-700 dark:text-admin-gray-300">Order ID</TableHead>
+                  <TableHead className="text-admin-gray-700 dark:text-admin-gray-300">Customer</TableHead>
+                  <TableHead className="text-admin-gray-700 dark:text-admin-gray-300">Items</TableHead>
+                  <TableHead className="text-admin-gray-700 dark:text-admin-gray-300">Total</TableHead>
+                  <TableHead className="text-admin-gray-700 dark:text-admin-gray-300">Date</TableHead>
+                  <TableHead className="text-admin-gray-700 dark:text-admin-gray-300">Status</TableHead>
+                  <TableHead className="text-right text-admin-gray-700 dark:text-admin-gray-300">Actions</TableHead>
                 </TableRow>
               </TableHeader>
 
@@ -249,33 +249,33 @@ export default function AdminOrdersPage() {
                 {paginatedOrders.map((order) => (
                   <TableRow 
                     key={order._id} 
-                    className="border-b border-gray-100 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-800/50 transition"
+                    className="border-b border-admin-gray-100 dark:border-admin-gray-800 hover:bg-admin-gray-50 dark:hover:bg-admin-gray-800/50 transition"
                   >
-                    <TableCell className="font-mono text-gray-900 dark:text-gray-100">
+                    <TableCell className="font-mono text-admin-gray-900 dark:text-admin-gray-100">
                       {order.orderId}
                     </TableCell>
 
                     <TableCell>
-                      <div className="font-medium text-gray-900 dark:text-gray-100">
+                      <div className="font-medium text-admin-gray-900 dark:text-admin-gray-100">
                         {order.billing?.fullName ||
                           order.billing?.name ||
                           order.userId?.name ||
                           "Guest"}
                       </div>
-                      <div className="text-xs text-gray-500 dark:text-gray-400">
+                      <div className="text-xs text-admin-gray-500 dark:text-admin-gray-400">
                         {order.billing?.email || "No email"}
                       </div>
                     </TableCell>
 
-                    <TableCell className="text-gray-600 dark:text-gray-400">
+                    <TableCell className="text-admin-gray-600 dark:text-admin-gray-400">
                       {order.items.length} items
                     </TableCell>
 
-                    <TableCell className="font-semibold text-green-600 dark:text-green-400">
+                    <TableCell className="font-semibold text-admin-green-600 dark:text-admin-green-400">
                       ₹{order.total}
                     </TableCell>
 
-                    <TableCell className="text-gray-600 dark:text-gray-400">
+                    <TableCell className="text-admin-gray-600 dark:text-admin-gray-400">
                       {new Date(order.createdAt).toLocaleDateString()}
                     </TableCell>
 
@@ -299,7 +299,7 @@ export default function AdminOrdersPage() {
                     <TableCell className="text-right">
                       <Link
                         href={`/admin/orders/${order._id}`}
-                        className="w-20 h-8 inline-flex items-center justify-center bg-blue-500 hover:bg-blue-600 text-white rounded-md text-xs font-medium transition"
+                        className="w-20 h-8 inline-flex items-center justify-center bg-admin-blue-500 hover:bg-admin-blue-600 text-admin-white rounded-md text-xs font-medium transition"
                       >
                         View
                       </Link>
@@ -318,7 +318,7 @@ export default function AdminOrdersPage() {
                   <PaginationItem>
                     <PaginationPrevious
                       onClick={() => setPage((p) => Math.max(1, p - 1))}
-                      className="cursor-pointer border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700"
+                      className="cursor-pointer border border-admin-gray-200 dark:border-admin-gray-700 bg-admin-white dark:bg-admin-gray-800 hover:bg-admin-gray-50 dark:hover:bg-admin-gray-700"
                     />
                   </PaginationItem>
 
@@ -338,7 +338,7 @@ export default function AdminOrdersPage() {
                         <PaginationLink
                           isActive={page === pageNum}
                           onClick={() => setPage(pageNum)}
-                          className="cursor-pointer border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700"
+                          className="cursor-pointer border border-admin-gray-200 dark:border-admin-gray-700 bg-admin-white dark:bg-admin-gray-800 hover:bg-admin-gray-50 dark:hover:bg-admin-gray-700"
                         >
                           {pageNum}
                         </PaginationLink>
@@ -349,7 +349,7 @@ export default function AdminOrdersPage() {
                   <PaginationItem>
                     <PaginationNext
                       onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                      className="cursor-pointer border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700"
+                      className="cursor-pointer border border-admin-gray-200 dark:border-admin-gray-700 bg-admin-white dark:bg-admin-gray-800 hover:bg-admin-gray-50 dark:hover:bg-admin-gray-700"
                     />
                   </PaginationItem>
                 </PaginationContent>

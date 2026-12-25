@@ -28,12 +28,12 @@ export default function EditorialRibbon() {
     <section
       ref={ref}
       aria-label="IONYX craftsmanship highlights"
-      className="relative w-full py-10 sm:py-14 overflow-x-clip border-b border-[rgba(244,217,160,0.16)] bg-[linear-gradient(180deg,rgba(59,44,30,0.55)_0%,rgba(91,70,50,0.22)_50%,rgba(59,44,30,0.55)_100%)]"
+      className="relative w-full py-10 sm:py-14 overflow-x-clip border-b border-border-subtle bg-ribbon"
     >
       {/* Subtle amber ambient band */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 h-24 bg-[radial-gradient(ellipse_60%_100%_at_50%_50%,rgba(200,121,44,0.2),transparent_75%)] blur-2xl"
+        className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 h-24 bg-glow-soft blur-2xl rounded-full"
       />
 
       <div className="space-y-3 relative z-10 select-none">
@@ -48,12 +48,12 @@ export default function EditorialRibbon() {
                 key={`f-${idx}`}
                 className="inline-flex items-center gap-8 sm:gap-12"
               >
-                <span className="font-serif text-2xl sm:text-4xl font-semibold tracking-tight text-[#F4D9A0]/88">
+                <span className="font-serif text-2xl sm:text-4xl font-semibold tracking-tight text-heading/88">
                   {phrase}
                 </span>
                 <Sparkles
                   aria-hidden="true"
-                  className="h-4 w-4 sm:h-5 sm:w-5 text-[#C8792C] shrink-0"
+                  className="h-4 w-4 sm:h-5 sm:w-5 text-accent shrink-0"
                 />
               </span>
             ))}
@@ -72,12 +72,12 @@ export default function EditorialRibbon() {
                   key={`r-${idx}`}
                   className="inline-flex items-center gap-8 sm:gap-10"
                 >
-                  <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.28em] text-[#F4D9A0]/72">
+                  <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.28em] text-heading/72">
                     {phrase}
                   </span>
                   <span
                     aria-hidden="true"
-                    className="w-1.5 h-1.5 rounded-full bg-[#C8792C]/85"
+                    className="w-1.5 h-1.5 rounded-full bg-accent/85"
                   />
                 </span>
               )

@@ -32,7 +32,7 @@ export default function AppShell({ children }: Props) {
       <div
         className={`min-h-screen transition-colors duration-300 flex flex-col justify-between ${
           isHome
-            ? "luxury-mocha-bg text-[#F7EFE3]"
+            ? "luxury-mocha-bg text-text"
             : "bg-background text-foreground"
         }`}
       >

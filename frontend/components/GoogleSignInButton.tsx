@@ -101,7 +101,7 @@ export default function GoogleSignInButton() {
               icon: "🔑",
             })
           }
-          className="w-full flex items-center justify-center gap-3 px-4 py-3 border border-slate-200 dark:border-zinc-700 rounded-xl bg-white dark:bg-zinc-800 text-slate-700 dark:text-slate-200 font-semibold text-sm hover:bg-slate-50 dark:hover:bg-zinc-700/60 transition shadow-sm"
+          className="w-full flex items-center justify-center gap-3 px-4 py-3 border border-legacy-slate-200 dark:border-legacy-zinc-700 rounded-xl bg-legacy-white dark:bg-legacy-zinc-800 text-legacy-slate-700 dark:text-legacy-slate-200 font-semibold text-sm hover:bg-legacy-slate-50 dark:hover:bg-legacy-zinc-700/60 transition shadow-sm"
         >
           <svg className="w-5 h-5" viewBox="0 0 24 24">
             <path

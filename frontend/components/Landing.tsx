@@ -194,7 +194,7 @@ export default function UniversalLanding({
       {/* ================= HERO SHOWCASE (ASYMMETRIC ATELIER) ================= */}
       <section
         ref={heroRef}
-        className="relative w-full min-h-0 lg:min-h-[90vh] text-[#F7EFE3] overflow-x-clip flex items-center pt-8 pb-16 sm:pt-12 sm:pb-24 lg:py-24 px-4 sm:px-6 lg:px-12 border-b border-[rgba(244,217,160,0.16)]"
+        className="relative w-full min-h-0 lg:min-h-[90vh] text-text overflow-x-clip flex items-center pt-8 pb-16 sm:pt-12 sm:pb-24 lg:py-24 px-4 sm:px-6 lg:px-12 border-b border-border-subtle"
       >
         {/* Subtle Tactile Luxury Film Grain */}
         <div
@@ -205,24 +205,24 @@ export default function UniversalLanding({
         {/* Subtle Architectural Grid Lines */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-[0.06] bg-[linear-gradient(to_right,rgba(244,217,160,0.4)_1px,transparent_1px),linear-gradient(to_bottom,rgba(244,217,160,0.4)_1px,transparent_1px)] bg-[size:88px_88px] [mask-image:radial-gradient(ellipse_80%_70%_at_50%_40%,#000_25%,transparent_80%)]"
+          className="pointer-events-none absolute inset-0 opacity-[0.06] bg-hero-grid"
         />
 
         {/* Drifting Ambient Orbs with Scroll Parallax */}
         <motion.div
           aria-hidden="true"
           style={{ y: orbParallaxY }}
-          className="pointer-events-none absolute -top-20 left-1/4 w-[20rem] h-[20rem] sm:w-[38rem] sm:h-[38rem] rounded-full bg-[#C8792C]/22 blur-[90px] sm:blur-[140px] orb-drift-a"
+          className="pointer-events-none absolute -top-20 left-1/4 w-[20rem] h-[20rem] sm:w-[38rem] sm:h-[38rem] rounded-full bg-accent/22 blur-[90px] sm:blur-[140px] orb-drift-a"
         />
         <motion.div
           aria-hidden="true"
           style={{ y: orbParallaxSlowY }}
-          className="pointer-events-none absolute top-24 -right-24 w-[18rem] h-[18rem] sm:w-[34rem] sm:h-[34rem] rounded-full bg-[#F4D9A0]/16 blur-[90px] sm:blur-[140px] orb-drift-b"
+          className="pointer-events-none absolute top-24 -right-24 w-[18rem] h-[18rem] sm:w-[34rem] sm:h-[34rem] rounded-full bg-heading/16 blur-[90px] sm:blur-[140px] orb-drift-b"
         />
         <motion.div
           aria-hidden="true"
           style={{ y: orbParallaxY }}
-          className="pointer-events-none absolute -bottom-24 left-8 w-[16rem] h-[16rem] sm:w-[28rem] sm:h-[28rem] rounded-full bg-[#C8792C]/16 blur-[80px] sm:blur-[130px] orb-drift-b"
+          className="pointer-events-none absolute -bottom-24 left-8 w-[16rem] h-[16rem] sm:w-[28rem] sm:h-[28rem] rounded-full bg-accent/16 blur-[80px] sm:blur-[130px] orb-drift-b"
         />
 
         <div className="max-w-7xl mx-auto relative z-10 w-full min-w-0">
@@ -237,18 +237,18 @@ export default function UniversalLanding({
                 initial={{ opacity: 0, y: 16, filter: "blur(6px)" }}
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 transition={{ duration: 0.65, ease: EASE_LUXE }}
-                className="liquid-glass-pill inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-2xl sm:rounded-full text-[#F4D9A0]/90 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.1em] sm:tracking-[0.2em] leading-snug max-w-full"
+                className="liquid-glass-pill inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-2xl sm:rounded-full text-heading/90 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.1em] sm:tracking-[0.2em] leading-snug max-w-full"
               >
                 <Sparkles
                   aria-hidden="true"
-                  className="h-3.5 w-3.5 text-[#C8792C] shrink-0"
+                  className="h-3.5 w-3.5 text-accent shrink-0"
                 />
                 <span>Certified Fast Power • Pro Audio • Curated Gear</span>
               </motion.div>
 
               {/* Main Word-by-Word Serif Headline */}
               <h1
-                className="font-serif font-semibold tracking-tight leading-[1.06] text-[#F4D9A0]"
+                className="font-serif font-semibold tracking-tight leading-[1.06] text-heading"
                 style={{ fontSize: "clamp(2.1rem, 6vw, 4.9rem)" }}
               >
                 <span className="flex flex-wrap gap-x-[0.24em]">
@@ -268,7 +268,7 @@ export default function UniversalLanding({
                     </motion.span>
                   ))}
                 </span>
-                <span className="flex flex-wrap gap-x-[0.24em] text-[#F7EFE3]">
+                <span className="flex flex-wrap gap-x-[0.24em] text-text">
                   {HEADLINE_LINE_2.map((word, idx) => (
                     <motion.span
                       key={word}
@@ -292,7 +292,7 @@ export default function UniversalLanding({
                 initial={{ opacity: 0, y: 18, filter: "blur(6px)" }}
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 transition={{ duration: 0.7, delay: 0.56, ease: EASE_LUXE }}
-                className="text-[#F7EFE3]/92 text-base sm:text-lg max-w-xl leading-relaxed"
+                className="text-text/92 text-base sm:text-lg max-w-xl leading-relaxed"
               >
                 Elevate your daily setup with high-speed MagSafe power banks,
                 240W fast-charging cables, ergonomic gear, and high-fidelity
@@ -309,7 +309,7 @@ export default function UniversalLanding({
                 <MagneticButton>
                   <Link
                     href="/products"
-                    className="amber-shine-btn group w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-[#C8792C] hover:bg-[#D68536] text-[#23170D] font-bold text-base min-h-[52px] px-8 py-4 rounded-[20px] shadow-[0_14px_34px_rgba(200,121,44,0.34)] transition-all duration-300 hover:-translate-y-0.5 cursor-pointer"
+                    className="amber-shine-btn group w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-btn-primary hover:bg-btn-primary-hover text-btn-primary-fg font-bold text-base min-h-[52px] px-8 py-4 rounded-[20px] shadow-cta transition-all duration-300 hover:-translate-y-0.5 cursor-pointer"
                   >
                     <ShoppingBag
                       aria-hidden="true"
@@ -325,9 +325,9 @@ export default function UniversalLanding({
 
                 <Link
                   href="/products?sort=newest"
-                  className="liquid-glass-pill group inline-flex items-center justify-center gap-2.5 hover:border-[#C8792C]/65 hover:bg-[rgba(244,217,160,0.12)] text-[#F7EFE3] font-semibold text-base min-h-[52px] px-7 py-4 rounded-[20px] transition-all duration-300 hover:-translate-y-0.5 cursor-pointer"
+                  className="liquid-glass-pill group inline-flex items-center justify-center gap-2.5 hover:border-accent/65 hover:bg-surface-glass-hover text-text font-semibold text-base min-h-[52px] px-7 py-4 rounded-[20px] transition-all duration-300 hover:-translate-y-0.5 cursor-pointer"
                 >
-                  <Flame aria-hidden="true" className="h-5 w-5 text-[#C8792C]" />
+                  <Flame aria-hidden="true" className="h-5 w-5 text-accent" />
                   <span>New Arrivals</span>
                 </Link>
               </motion.div>
@@ -337,23 +337,23 @@ export default function UniversalLanding({
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.8, ease: EASE_LUXE }}
-                className="pt-5 flex flex-wrap items-center gap-x-7 gap-y-3 text-xs text-[#F4D9A0]/84 border-t border-[rgba(244,217,160,0.18)]"
+                className="pt-5 flex flex-wrap items-center gap-x-7 gap-y-3 text-xs text-heading/84 border-t border-border-divider"
               >
                 <span className="flex items-center gap-2 font-medium">
-                  <Truck aria-hidden="true" className="h-4 w-4 text-[#C8792C]" />
+                  <Truck aria-hidden="true" className="h-4 w-4 text-accent" />
                   Express 24h Shipping
                 </span>
                 <span className="flex items-center gap-2 font-medium">
                   <ShieldCheck
                     aria-hidden="true"
-                    className="h-4 w-4 text-[#C8792C]"
+                    className="h-4 w-4 text-accent"
                   />
                   1-Year Official Warranty
                 </span>
                 <span className="flex items-center gap-2 font-medium">
                   <RotateCcw
                     aria-hidden="true"
-                    className="h-4 w-4 text-[#C8792C]"
+                    className="h-4 w-4 text-accent"
                   />
                   7-Day Easy Exchange
                 </span>
@@ -383,7 +383,7 @@ export default function UniversalLanding({
                   {/* Soft Amber + Champagne Glow directly behind the glass card */}
                   <div
                     aria-hidden="true"
-                    className="absolute -inset-3 sm:-inset-6 rounded-[28px] sm:rounded-[36px] bg-[radial-gradient(circle_at_35%_25%,rgba(200,121,44,0.44),transparent_62%),radial-gradient(circle_at_75%_80%,rgba(244,217,160,0.3),transparent_58%)] blur-xl sm:blur-2xl opacity-80 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+                    className="absolute -inset-3 sm:-inset-6 rounded-[28px] sm:rounded-[36px] bg-hero-card-glow blur-xl sm:blur-2xl opacity-80 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
                   />
 
                   {/* Rotating Circular Atelier Seal (desktop) */}
@@ -391,7 +391,7 @@ export default function UniversalLanding({
                     aria-hidden="true"
                     className="hidden sm:flex items-center justify-center absolute -top-9 -right-9 w-24 h-24 rounded-full z-20 pointer-events-none"
                   >
-                    <div className="absolute inset-1 rounded-full bg-[#3B2C1E]/85 border border-[rgba(244,217,160,0.35)] backdrop-blur-md" />
+                    <div className="absolute inset-1 rounded-full bg-bg-deep/85 border border-border-strong backdrop-blur-md" />
                     <svg
                       viewBox="0 0 100 100"
                       className="w-full h-full animate-spin-slow relative z-10"
@@ -403,7 +403,7 @@ export default function UniversalLanding({
                         />
                       </defs>
                       <text
-                        fill="#F4D9A0"
+                        fill="var(--color-heading)"
                         fontSize="8.4"
                         fontWeight="600"
                         letterSpacing="2.4"
@@ -413,7 +413,7 @@ export default function UniversalLanding({
                         </textPath>
                       </text>
                     </svg>
-                    <Sparkles className="absolute w-4 h-4 text-[#C8792C] z-20" />
+                    <Sparkles className="absolute w-4 h-4 text-accent z-20" />
                   </div>
 
                   <GlassCard className="p-4 sm:p-7 hover:-translate-y-1.5 min-h-0 sm:min-h-[468px] flex flex-col justify-between">
@@ -428,10 +428,10 @@ export default function UniversalLanding({
                       >
                         {/* Top Badge & Rating */}
                         <div className="flex flex-wrap items-center justify-between gap-2 mb-4 sm:mb-5 pr-0 sm:pr-6">
-                          <span className="liquid-glass-pill px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] rounded-full text-[#F4D9A0] flex items-center gap-1.5">
+                          <span className="liquid-glass-pill px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] rounded-full text-heading flex items-center gap-1.5">
                             <span className="relative flex h-2 w-2">
-                              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C8792C] opacity-75" />
-                              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#C8792C]" />
+                              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75" />
+                              <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
                             </span>
                             {hasAdminSelectedAds
                               ? `Featured ${
@@ -444,10 +444,10 @@ export default function UniversalLanding({
 
                           {currentAd.averageRating != null &&
                           currentAd.averageRating > 0 ? (
-                            <span className="flex items-center gap-1 text-xs font-semibold text-[#F4D9A0] shrink-0">
+                            <span className="flex items-center gap-1 text-xs font-semibold text-heading shrink-0">
                               <Star
                                 aria-hidden="true"
-                                className="h-3.5 w-3.5 fill-[#C8792C] text-[#C8792C]"
+                                className="h-3.5 w-3.5 fill-accent text-accent"
                               />
                               {currentAd.averageRating}
                               {currentAd.reviewCount
@@ -455,10 +455,10 @@ export default function UniversalLanding({
                                 : ""}
                             </span>
                           ) : (
-                            <span className="flex items-center gap-1 text-[11px] font-medium text-[#F4D9A0]/80 shrink-0">
+                            <span className="flex items-center gap-1 text-[11px] font-medium text-heading/80 shrink-0">
                               <Star
                                 aria-hidden="true"
-                                className="h-3.5 w-3.5 fill-[#C8792C] text-[#C8792C]"
+                                className="h-3.5 w-3.5 fill-accent text-accent"
                               />
                               Verified
                             </span>
@@ -466,7 +466,7 @@ export default function UniversalLanding({
                         </div>
 
                         {/* Warm Mocha Glass Image Frame */}
-                        <div className="w-full h-52 sm:h-60 rounded-[16px] overflow-hidden mb-4 sm:mb-5 relative bg-[rgba(59,44,30,0.48)] border border-[rgba(244,217,160,0.16)]">
+                        <div className="w-full h-52 sm:h-60 rounded-[16px] overflow-hidden mb-4 sm:mb-5 relative bg-surface-subtle border border-border-subtle">
                           <motion.div
                             style={{ y: featuredImageY }}
                             className="relative w-full h-[112%] -top-[6%]"
@@ -487,10 +487,10 @@ export default function UniversalLanding({
                           </motion.div>
                           <div
                             aria-hidden="true"
-                            className="absolute inset-0 bg-gradient-to-t from-[#3B2C1E]/85 via-[#5B4632]/25 to-transparent pointer-events-none"
+                            className="absolute inset-0 bg-gradient-to-t from-bg-deep/85 via-bg/25 to-transparent pointer-events-none"
                           />
                           {discount > 0 && (
-                            <span className="absolute top-3 left-3 bg-[#C8792C] text-[#23170D] font-bold text-[10px] px-3 py-1 rounded-full uppercase tracking-[0.14em] shadow-md">
+                            <span className="absolute top-3 left-3 bg-badge text-on-accent font-bold text-[10px] px-3 py-1 rounded-full uppercase tracking-[0.14em] shadow-md">
                               {discount}% OFF
                             </span>
                           )}
@@ -498,33 +498,33 @@ export default function UniversalLanding({
 
                         {/* Editorial Copy */}
                         <div className="space-y-2">
-                          <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F4D9A0]/82 block">
+                          <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-heading/82 block">
                             {currentAd.brand || "IONYX Select"} •{" "}
                             {currentAd.category}
                           </span>
-                          <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#F4D9A0] leading-snug line-clamp-2 min-h-[2.6em]">
+                          <h2 className="font-serif text-xl sm:text-2xl font-semibold text-heading leading-snug line-clamp-2 min-h-[2.6em]">
                             {currentAd.title}
                           </h2>
                           {currentAd.description && (
-                            <p className="text-xs sm:text-sm text-[#F7EFE3]/84 line-clamp-2 leading-relaxed">
+                            <p className="text-xs sm:text-sm text-text/84 line-clamp-2 leading-relaxed">
                               {currentAd.description}
                             </p>
                           )}
                         </div>
 
                         {/* Bottom Price & CTA */}
-                        <div className="mt-4 sm:mt-5 pt-4 border-t border-[rgba(244,217,160,0.2)] flex flex-wrap items-center justify-between gap-3">
+                        <div className="mt-4 sm:mt-5 pt-4 border-t border-border-muted flex flex-wrap items-center justify-between gap-3">
                           <div>
-                            <span className="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#F4D9A0]/76 block">
+                            <span className="text-[10px] uppercase tracking-[0.16em] font-semibold text-heading/76 block">
                               Special Offer
                             </span>
                             <div className="flex items-baseline gap-2.5">
-                              <span className="text-2xl font-semibold text-[#F4D9A0] tracking-tight">
+                              <span className="text-2xl font-semibold text-heading tracking-tight">
                                 {formatPrice(currentAd.price)}
                               </span>
                               {currentAd.mrp &&
                                 currentAd.mrp > currentAd.price && (
-                                  <span className="text-xs text-[#F4D9A0]/70 line-through">
+                                  <span className="text-xs text-heading/70 line-through">
                                     {formatPrice(currentAd.mrp)}
                                   </span>
                                 )}
@@ -533,7 +533,7 @@ export default function UniversalLanding({
 
                           <Link
                             href={`/products/${currentAd._id}`}
-                            className="amber-shine-btn group/cta inline-flex items-center justify-center gap-1.5 bg-[#C8792C] hover:bg-[#D68536] text-[#23170D] font-bold text-xs min-h-[44px] px-5 py-2.5 rounded-[14px] transition-all duration-300 shadow-[0_10px_24px_rgba(200,121,44,0.3)] hover:-translate-y-0.5 shrink-0 cursor-pointer"
+                            className="amber-shine-btn group/cta inline-flex items-center justify-center gap-1.5 bg-btn-primary hover:bg-btn-primary-hover text-btn-primary-fg font-bold text-xs min-h-[44px] px-5 py-2.5 rounded-[14px] transition-all duration-300 shadow-cta-sm hover:-translate-y-0.5 shrink-0 cursor-pointer"
                           >
                             <span className="relative z-10">Shop Now</span>
                             <ChevronRight
@@ -558,8 +558,8 @@ export default function UniversalLanding({
                                 <span
                                   className={`h-1.5 rounded-full transition-all duration-300 ${
                                     i === activeAdIndex
-                                      ? "w-6 bg-[#C8792C]"
-                                      : "w-1.5 bg-[#F4D9A0]/35"
+                                      ? "w-6 bg-accent"
+                                      : "w-1.5 bg-heading/35"
                                   }`}
                                 />
                               </button>
@@ -573,7 +573,7 @@ export default function UniversalLanding({
                                   : "Pause featured carousel"
                               }
                               aria-pressed={isPaused}
-                              className="ml-1 min-w-[28px] min-h-[28px] rounded-full border border-[rgba(244,217,160,0.28)] flex items-center justify-center text-[#F4D9A0] hover:border-[#C8792C] transition cursor-pointer"
+                              className="ml-1 min-w-[28px] min-h-[28px] rounded-full border border-border-card flex items-center justify-center text-heading hover:border-accent transition cursor-pointer"
                             >
                               {isPaused ? (
                                 <Play className="h-3 w-3" />
@@ -596,11 +596,11 @@ export default function UniversalLanding({
             aria-hidden="true"
             className="hidden lg:flex flex-col items-center gap-2 mt-12 opacity-80"
           >
-            <span className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#F4D9A0]/78">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.28em] text-heading/78">
               Scroll to explore
             </span>
-            <div className="w-px h-9 bg-[rgba(244,217,160,0.2)] overflow-hidden relative">
-              <span className="block w-full h-full bg-gradient-to-b from-transparent via-[#C8792C] to-[#F4D9A0] animate-scroll-cue" />
+            <div className="w-px h-9 bg-border-muted overflow-hidden relative">
+              <span className="block w-full h-full bg-gradient-to-b from-transparent via-accent to-heading animate-scroll-cue" />
             </div>
           </div>
         </div>
@@ -609,11 +609,11 @@ export default function UniversalLanding({
       {/* ================= ASYMMETRIC BENTO COLLECTIONS ================= */}
       <section
         ref={collectionsRef}
-        className="py-20 lg:py-28 px-4 sm:px-6 lg:px-12 border-b border-[rgba(244,217,160,0.16)] text-[#F7EFE3] relative overflow-x-clip"
+        className="py-20 lg:py-28 px-4 sm:px-6 lg:px-12 border-b border-border-subtle text-text relative overflow-x-clip"
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[56rem] h-[28rem] rounded-full bg-[radial-gradient(circle,rgba(200,121,44,0.2),rgba(244,217,160,0.08)_50%,transparent_72%)] blur-[120px] orb-drift-a"
+          className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[56rem] h-[28rem] rounded-full bg-bestseller-glow blur-[120px] orb-drift-a"
         />
 
         <div className="max-w-7xl mx-auto relative z-10">
@@ -625,22 +625,22 @@ export default function UniversalLanding({
             className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6"
           >
             <div className="space-y-3 max-w-xl">
-              <div className="liquid-glass-pill inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F4D9A0]">
+              <div className="liquid-glass-pill inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[11px] font-semibold uppercase tracking-[0.2em] text-heading">
                 <Sparkles
                   aria-hidden="true"
-                  className="h-3.5 w-3.5 text-[#C8792C]"
+                  className="h-3.5 w-3.5 text-accent"
                 />
                 <span>Curated Departments</span>
               </div>
               <h2
-                className="font-serif font-semibold text-[#F4D9A0] tracking-tight"
+                className="font-serif font-semibold text-heading tracking-tight"
                 style={{ fontSize: "clamp(2rem, 3.8vw, 3.2rem)" }}
               >
                 Explore Our Store Collections
               </h2>
             </div>
 
-            <p className="text-sm sm:text-base text-[#F7EFE3]/86 max-w-md leading-relaxed">
+            <p className="text-sm sm:text-base text-text/86 max-w-md leading-relaxed">
               From athletic footwear and sportswear to next-generation gadgets
               and daily accessories.
             </p>
@@ -692,15 +692,15 @@ export default function UniversalLanding({
                     {/* Mocha Bottom-to-Transparent Overlay */}
                     <div
                       aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-[#3B2C1E]/95 via-[#5B4632]/52 to-[#3B2C1E]/22 z-[1]"
+                      className="absolute inset-0 bg-gradient-to-t from-bg-deep/95 via-bg/52 to-bg-deep/22 z-[1]"
                     />
 
                     {/* Top Row: Label Chip + Editorial Index */}
                     <div className="relative z-10 flex items-center justify-between gap-3">
-                      <span className="liquid-glass-pill inline-flex px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] rounded-full text-[#F4D9A0]">
+                      <span className="liquid-glass-pill inline-flex px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] rounded-full text-heading">
                         {col.chip}
                       </span>
-                      <span className="font-serif text-lg sm:text-xl font-medium text-[#F4D9A0]/70 group-hover:text-[#F4D9A0] transition-colors">
+                      <span className="font-serif text-lg sm:text-xl font-medium text-heading/70 group-hover:text-heading transition-colors">
                         {col.index}
                       </span>
                     </div>
@@ -709,20 +709,20 @@ export default function UniversalLanding({
                     <div className="relative z-10 flex items-end justify-between gap-4">
                       <div className="space-y-1.5">
                         <h3
-                          className={`font-serif font-semibold text-[#F4D9A0] group-hover:text-[#F7EFE3] transition-colors leading-tight ${
+                          className={`font-serif font-semibold text-heading group-hover:text-text transition-colors leading-tight ${
                             idx === 0 ? "text-3xl sm:text-4xl" : "text-2xl"
                           }`}
                         >
                           {col.title}
                         </h3>
-                        <p className="text-xs sm:text-sm text-[#F7EFE3]/86 max-w-xs leading-relaxed">
+                        <p className="text-xs sm:text-sm text-text/86 max-w-xs leading-relaxed">
                           {col.subtitle}
                         </p>
                       </div>
 
                       <span
                         aria-hidden="true"
-                        className="shrink-0 w-10 h-10 rounded-full border border-[rgba(244,217,160,0.35)] bg-[rgba(59,44,30,0.55)] backdrop-blur-md text-[#F4D9A0] flex items-center justify-center transition-all duration-300 group-hover:bg-[#C8792C] group-hover:text-[#23170D] group-hover:border-[#C8792C] group-hover:rotate-45"
+                        className="shrink-0 w-10 h-10 rounded-full border border-border-strong bg-surface backdrop-blur-md text-heading flex items-center justify-center transition-all duration-300 group-hover:bg-accent group-hover:text-on-accent group-hover:border-accent group-hover:rotate-45"
                       >
                         <ArrowUpRight className="h-4 w-4" />
                       </span>
@@ -736,14 +736,14 @@ export default function UniversalLanding({
       </section>
 
       {/* ================= ARCHITECTURAL TRUST CARDS ================= */}
-      <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-12 border-b border-[rgba(244,217,160,0.16)] text-[#F7EFE3] relative overflow-x-clip">
+      <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-12 border-b border-border-subtle text-text relative overflow-x-clip">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-1/4 -translate-y-1/2 w-[30rem] h-[20rem] rounded-full bg-[#C8792C]/22 blur-[120px] orb-drift-b"
+          className="pointer-events-none absolute top-1/2 left-1/4 -translate-y-1/2 w-[30rem] h-[20rem] rounded-full bg-accent/22 blur-[120px] orb-drift-b"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 right-1/4 -translate-y-1/2 w-[26rem] h-[18rem] rounded-full bg-[#F4D9A0]/14 blur-[120px] orb-drift-a"
+          className="pointer-events-none absolute top-1/2 right-1/4 -translate-y-1/2 w-[26rem] h-[18rem] rounded-full bg-heading/14 blur-[120px] orb-drift-a"
         />
 
         <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-7 relative z-10">
@@ -763,17 +763,17 @@ export default function UniversalLanding({
               >
                 <GlassCard className="p-6 sm:p-7 h-full hover:-translate-y-1.5 space-y-4 group">
                   <div className="relative z-10 flex items-center justify-between">
-                    <div className="w-12 h-12 rounded-[14px] bg-[rgba(200,121,44,0.22)] border border-[rgba(244,217,160,0.28)] text-[#C8792C] flex items-center justify-center group-hover:bg-[#C8792C] group-hover:text-[#23170D] transition-colors duration-300">
+                    <div className="w-12 h-12 rounded-[14px] bg-accent/22 border border-border-card text-accent flex items-center justify-center group-hover:bg-accent group-hover:text-on-accent transition-colors duration-300">
                       <Icon aria-hidden="true" className="h-5 w-5" />
                     </div>
-                    <span className="font-serif text-3xl font-medium text-[#F4D9A0]/28 group-hover:text-[#F4D9A0]/55 transition-colors select-none">
+                    <span className="font-serif text-3xl font-medium text-heading/28 group-hover:text-heading/55 transition-colors select-none">
                       {item.index}
                     </span>
                   </div>
-                  <h3 className="relative z-10 font-serif font-semibold text-lg text-[#F4D9A0]">
+                  <h3 className="relative z-10 font-serif font-semibold text-lg text-heading">
                     {item.title}
                   </h3>
-                  <p className="relative z-10 text-xs sm:text-sm text-[#F7EFE3]/85 leading-relaxed">
+                  <p className="relative z-10 text-xs sm:text-sm text-text/85 leading-relaxed">
                     {item.copy}
                   </p>
                 </GlassCard>

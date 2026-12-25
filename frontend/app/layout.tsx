@@ -102,7 +102,7 @@ export default function RootLayout({
 
       <body
         suppressHydrationWarning
-        className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} antialiased bg-[#5B4632] text-[#F7EFE3] overflow-x-clip`}
+        className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} antialiased bg-bg text-text overflow-x-clip`}
       >
         <Toaster
           position="bottom-right"
@@ -111,13 +111,13 @@ export default function RootLayout({
             duration: 2500,
             style: {
               borderRadius: "16px",
-              background: "rgba(59, 44, 30, 0.92)",
-              color: "#F7EFE3",
-              boxShadow: "0 20px 35px rgba(35, 23, 13, 0.45)",
+              background: "var(--toast-bg)",
+              color: "var(--toast-fg)",
+              boxShadow: "var(--toast-shadow)",
               fontSize: "13px",
               fontWeight: "600",
               padding: "12px 18px",
-              border: "1px solid rgba(244, 217, 160, 0.28)",
+              border: "1px solid var(--toast-border)",
               backdropFilter: "blur(16px)",
             },
           }}

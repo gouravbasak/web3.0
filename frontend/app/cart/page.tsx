@@ -190,20 +190,20 @@ export default function CartPage() {
 
       {/* Free Shipping Progress Bar */}
       {subtotal < FREE_SHIPPING_THRESHOLD && (
-        <Card className="p-4 mb-6 bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-950/20 dark:to-orange-950/20 border-amber-200 dark:border-amber-800">
+        <Card className="p-4 mb-6 bg-gradient-to-r from-legacy-amber-50 to-legacy-orange-50 dark:from-legacy-amber-950/20 dark:to-legacy-orange-950/20 border-legacy-amber-200 dark:border-legacy-amber-800">
           <div className="flex items-start gap-3">
-            <Gift className="h-5 w-5 text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5" />
+            <Gift className="h-5 w-5 text-legacy-amber-600 dark:text-legacy-amber-400 flex-shrink-0 mt-0.5" />
             <div className="flex-1">
-              <p className="text-sm font-medium text-amber-800 dark:text-amber-300">
+              <p className="text-sm font-medium text-legacy-amber-800 dark:text-legacy-amber-300">
                 Add ₹{amountForFreeShipping.toFixed(2)} more to get FREE shipping!
               </p>
-              <div className="mt-2 h-2 w-full bg-amber-200 dark:bg-amber-900 rounded-full overflow-hidden">
+              <div className="mt-2 h-2 w-full bg-legacy-amber-200 dark:bg-legacy-amber-900 rounded-full overflow-hidden">
                 <div 
-                  className="h-full bg-amber-600 dark:bg-amber-500 rounded-full transition-all duration-300"
+                  className="h-full bg-legacy-amber-600 dark:bg-legacy-amber-500 rounded-full transition-all duration-300"
                   style={{ width: `${progressToFreeShipping}%` }}
                 />
               </div>
-              <p className="text-xs text-amber-600 dark:text-amber-400 mt-1">
+              <p className="text-xs text-legacy-amber-600 dark:text-legacy-amber-400 mt-1">
                 {progressToFreeShipping.toFixed(0)}% of free shipping goal reached
               </p>
             </div>
@@ -213,10 +213,10 @@ export default function CartPage() {
 
       {/* Free Shipping Achieved Banner */}
       {subtotal >= FREE_SHIPPING_THRESHOLD && (
-        <Card className="p-4 mb-6 bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-950/20 dark:to-emerald-950/20 border-green-200 dark:border-green-800">
+        <Card className="p-4 mb-6 bg-gradient-to-r from-legacy-green-50 to-legacy-emerald-50 dark:from-legacy-green-950/20 dark:to-legacy-emerald-950/20 border-legacy-green-200 dark:border-legacy-green-800">
           <div className="flex items-center gap-3">
-            <Award className="h-5 w-5 text-green-600 dark:text-green-400" />
-            <p className="text-sm font-medium text-green-800 dark:text-green-300">
+            <Award className="h-5 w-5 text-legacy-green-600 dark:text-legacy-green-400" />
+            <p className="text-sm font-medium text-legacy-green-800 dark:text-legacy-green-300">
               Congratulations! You've qualified for FREE shipping on this order! 🎉
             </p>
           </div>
@@ -419,21 +419,21 @@ export default function CartPage() {
         {/* Right Column - Order Summary */}
         <div className="lg:col-span-1 space-y-4">
           {/* Discount Card - Prepaid Offer */}
-          <Card className="p-4 bg-gradient-to-r from-blue-50 to-pink-50 dark:from-blue-950/20 dark:to-pink-950/20 border-blue-200 dark:border-blue-800">
+          <Card className="p-4 bg-gradient-to-r from-legacy-blue-50 to-legacy-pink-50 dark:from-legacy-blue-950/20 dark:to-legacy-pink-950/20 border-legacy-blue-200 dark:border-legacy-blue-800">
             <div className="flex items-start gap-3">
-              <div className="bg-blue-100 dark:bg-blue-900/30 rounded-full p-2">
-                <CreditCard className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+              <div className="bg-legacy-blue-100 dark:bg-legacy-blue-900/30 rounded-full p-2">
+                <CreditCard className="h-4 w-4 text-legacy-blue-600 dark:text-legacy-blue-400" />
               </div>
               <div className="flex-1">
-                <p className="text-sm font-medium text-blue-800 dark:text-blue-300">
+                <p className="text-sm font-medium text-legacy-blue-800 dark:text-legacy-blue-300">
                   Get 5% extra discount on prepaid orders! 🎉
                 </p>
-                <p className="text-xs text-blue-600 dark:text-blue-400 mt-1">
+                <p className="text-xs text-legacy-blue-600 dark:text-legacy-blue-400 mt-1">
                   Pay via UPI, Card, or NetBanking and save ₹{prepaidDiscount.toFixed(2)}
                 </p>
                 <Badge 
                   variant="outline" 
-                  className="mt-2 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800 text-[10px]"
+                  className="mt-2 bg-legacy-blue-50 dark:bg-legacy-blue-900/20 text-legacy-blue-700 dark:text-legacy-blue-300 border-legacy-blue-200 dark:border-legacy-blue-800 text-[10px]"
                 >
                   Apply at checkout
                 </Badge>
@@ -454,14 +454,14 @@ export default function CartPage() {
               <div className="flex justify-between text-sm">
                 <span className="text-muted-foreground">Shipping</span>
                 {shippingCost === 0 ? (
-                  <span className="text-green-600 font-medium">FREE</span>
+                  <span className="text-legacy-green-600 font-medium">FREE</span>
                 ) : (
                   <span className="font-medium">{formatPrice(shippingCost)}</span>
                 )}
               </div>
 
               {shippingCost > 0 && subtotal < FREE_SHIPPING_THRESHOLD && (
-                <p className="text-xs text-amber-600 pt-1">
+                <p className="text-xs text-legacy-amber-600 pt-1">
                   Add {formatPrice(amountForFreeShipping)} more for free shipping
                 </p>
               )}
@@ -474,7 +474,7 @@ export default function CartPage() {
               </div>
 
               {/* Prepaid Discounted Total (Shown for comparison) */}
-              <div className="flex justify-between text-sm text-blue-600 dark:text-blue-400 pt-2">
+              <div className="flex justify-between text-sm text-legacy-blue-600 dark:text-legacy-blue-400 pt-2">
                 <span>With prepaid discount</span>
                 <span className="font-medium">{formatPrice(discountedTotal)}</span>
               </div>

@@ -28,7 +28,7 @@ function getOrderApiId(order: any): string | null {
 export default function OrderViewClient({ order }: { order: any }) {
   if (!order) {
     return (
-      <p className="text-red-600 font-semibold">
+      <p className="text-admin-red-600 font-semibold">
         Failed to load order details.
       </p>
     );
@@ -209,7 +209,7 @@ return (
           </div>
         </div>
         {order.trackingNumber && (
-          <span className="text-xs font-mono px-2 py-1 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 rounded border border-emerald-200 dark:border-emerald-800">
+          <span className="text-xs font-mono px-2 py-1 bg-admin-emerald-50 dark:bg-admin-emerald-950/40 text-admin-emerald-600 rounded border border-admin-emerald-200 dark:border-admin-emerald-800">
             AWB: {order.trackingNumber}
           </span>
         )}
@@ -293,7 +293,7 @@ return (
         <button
           onClick={() => updateStatus(status)}
           disabled={saving}
-          className="px-6 py-2 rounded-md bg-blue-600 hover:bg-blue-700 text-white font-medium disabled:opacity-60 transition"
+          className="px-6 py-2 rounded-md bg-admin-blue-600 hover:bg-admin-blue-700 text-admin-white font-medium disabled:opacity-60 transition"
         >
           {saving ? "Updating…" : "Update Status & Notify"}
         </button>

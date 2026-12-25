@@ -379,25 +379,25 @@ function ProfileContent() {
   /* ================= GUEST STATE ================= */
   if (!loadingUser && !user) {
     return (
-      <main className="min-h-screen py-24 px-4 sm:px-6 lg:px-12 bg-slate-50 dark:bg-[#060814] text-slate-900 dark:text-white flex items-center justify-center">
-        <div className="max-w-md w-full text-center bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 p-8 sm:p-10 rounded-3xl shadow-xl space-y-5">
-          <div className="w-16 h-16 mx-auto rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+      <main className="min-h-screen py-24 px-4 sm:px-6 lg:px-12 bg-legacy-slate-50 dark:bg-legacy-night text-legacy-slate-900 dark:text-legacy-white flex items-center justify-center">
+        <div className="max-w-md w-full text-center bg-legacy-white dark:bg-legacy-zinc-900 border border-legacy-slate-200/80 dark:border-legacy-zinc-800 p-8 sm:p-10 rounded-3xl shadow-xl space-y-5">
+          <div className="w-16 h-16 mx-auto rounded-2xl bg-legacy-indigo-50 dark:bg-legacy-indigo-950/60 text-legacy-indigo-600 dark:text-legacy-indigo-400 flex items-center justify-center">
             <UserIcon className="h-8 w-8" />
           </div>
-          <h2 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white">Account Login Required</h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+          <h2 className="text-2xl font-black tracking-tight text-legacy-slate-900 dark:text-legacy-white">Account Login Required</h2>
+          <p className="text-xs text-legacy-slate-500 dark:text-legacy-slate-400 leading-relaxed">
             Please sign in to your IONYX account to view your order history, manage saved addresses, and update security details.
           </p>
           <div className="pt-2 flex flex-col sm:flex-row gap-3">
             <Link
               href="/login?redirect=/profile"
-              className="flex-1 bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 font-bold text-xs py-3.5 rounded-xl shadow-md hover:bg-slate-800 transition"
+              className="flex-1 bg-legacy-zinc-900 dark:bg-legacy-white text-legacy-white dark:text-legacy-zinc-950 font-bold text-xs py-3.5 rounded-xl shadow-md hover:bg-legacy-slate-800 transition"
             >
               Log In
             </Link>
             <Link
               href="/signup"
-              className="flex-1 bg-slate-100 dark:bg-zinc-800 text-slate-800 dark:text-slate-200 font-bold text-xs py-3.5 rounded-xl transition hover:bg-slate-200"
+              className="flex-1 bg-legacy-slate-100 dark:bg-legacy-zinc-800 text-legacy-slate-800 dark:text-legacy-slate-200 font-bold text-xs py-3.5 rounded-xl transition hover:bg-legacy-slate-200"
             >
               Create Account
             </Link>
@@ -423,23 +423,23 @@ function ProfileContent() {
   };
 
   return (
-    <main className="min-h-screen bg-slate-50 dark:bg-[#060814] text-slate-900 dark:text-white transition-colors duration-300 pb-24 pt-8 px-4 sm:px-6 lg:px-12">
+    <main className="min-h-screen bg-legacy-slate-50 dark:bg-legacy-night text-legacy-slate-900 dark:text-legacy-white transition-colors duration-300 pb-24 pt-8 px-4 sm:px-6 lg:px-12">
       <div className="max-w-7xl mx-auto space-y-8">
         
         {/* HEADER TITLE BAR */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200/80 dark:border-zinc-800/80 pb-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-legacy-slate-200/80 dark:border-legacy-zinc-800/80 pb-6">
           <div>
-            <span className="text-xs font-black uppercase tracking-widest text-indigo-600 dark:text-cyan-300">
+            <span className="text-xs font-black uppercase tracking-widest text-legacy-indigo-600 dark:text-legacy-cyan-300">
               Executive Dashboard
             </span>
-            <h1 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
+            <h1 className="text-3xl sm:text-4xl font-black text-legacy-slate-900 dark:text-legacy-white tracking-tight">
               My Account Center
             </h1>
           </div>
 
           <button
             onClick={handleLogout}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800 text-xs font-bold hover:bg-rose-100 transition shadow-sm self-start sm:self-auto"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-legacy-rose-50 dark:bg-legacy-rose-950/40 text-legacy-rose-600 dark:text-legacy-rose-400 border border-legacy-rose-200 dark:border-legacy-rose-800 text-xs font-bold hover:bg-legacy-rose-100 transition shadow-sm self-start sm:self-auto"
           >
             <LogOut className="h-4 w-4" /> Log Out
           </button>
@@ -452,20 +452,20 @@ function ProfileContent() {
           <div className="lg:col-span-4 space-y-6">
             
             {/* User Profile Overview Card */}
-            <div className="bg-white dark:bg-zinc-900/80 border border-slate-200/80 dark:border-zinc-800 p-6 rounded-3xl shadow-sm dark:shadow-xl relative overflow-hidden">
+            <div className="bg-legacy-white dark:bg-legacy-zinc-900/80 border border-legacy-slate-200/80 dark:border-legacy-zinc-800 p-6 rounded-3xl shadow-sm dark:shadow-xl relative overflow-hidden">
               <div className="flex items-center gap-4">
-                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white font-black text-xl flex items-center justify-center shadow-lg border border-white/20">
+                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-legacy-emerald-500 to-legacy-teal-600 text-legacy-white font-black text-xl flex items-center justify-center shadow-lg border border-legacy-white/20">
                   {getInitials(user?.name)}
                 </div>
 
                 <div className="space-y-1 min-w-0 flex-1">
-                  <h3 className="font-extrabold text-lg text-slate-900 dark:text-white truncate">
+                  <h3 className="font-extrabold text-lg text-legacy-slate-900 dark:text-legacy-white truncate">
                     {user?.name || "User"}
                   </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                  <p className="text-xs text-legacy-slate-500 dark:text-legacy-slate-400 truncate">
                     {user?.email || "No email"}
                   </p>
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-legacy-emerald-50 dark:bg-legacy-emerald-950/60 text-legacy-emerald-700 dark:text-legacy-emerald-300 border border-legacy-emerald-200 dark:border-legacy-emerald-800">
                     <ShieldCheck className="h-3 w-3" /> Verified Member
                   </span>
                 </div>
@@ -473,14 +473,14 @@ function ProfileContent() {
             </div>
 
             {/* Navigation Tabs Menu */}
-            <div className="bg-white dark:bg-zinc-900/80 border border-slate-200/80 dark:border-zinc-800 p-3 rounded-3xl shadow-sm dark:shadow-xl space-y-1">
+            <div className="bg-legacy-white dark:bg-legacy-zinc-900/80 border border-legacy-slate-200/80 dark:border-legacy-zinc-800 p-3 rounded-3xl shadow-sm dark:shadow-xl space-y-1">
               
               <button
                 onClick={() => setActiveTab("info")}
                 className={`w-full flex items-center justify-between p-3.5 rounded-2xl text-xs font-bold transition ${
                   activeTab === "info"
-                    ? "bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 shadow-md"
-                    : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-zinc-800"
+                    ? "bg-legacy-zinc-900 dark:bg-legacy-white text-legacy-white dark:text-legacy-zinc-950 shadow-md"
+                    : "text-legacy-slate-600 dark:text-legacy-slate-300 hover:bg-legacy-slate-100 dark:hover:bg-legacy-zinc-800"
                 }`}
               >
                 <span className="flex items-center gap-3">
@@ -493,8 +493,8 @@ function ProfileContent() {
                 onClick={() => setActiveTab("orders")}
                 className={`w-full flex items-center justify-between p-3.5 rounded-2xl text-xs font-bold transition ${
                   activeTab === "orders"
-                    ? "bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 shadow-md"
-                    : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-zinc-800"
+                    ? "bg-legacy-zinc-900 dark:bg-legacy-white text-legacy-white dark:text-legacy-zinc-950 shadow-md"
+                    : "text-legacy-slate-600 dark:text-legacy-slate-300 hover:bg-legacy-slate-100 dark:hover:bg-legacy-zinc-800"
                 }`}
               >
                 <span className="flex items-center gap-3">
@@ -507,8 +507,8 @@ function ProfileContent() {
                 onClick={() => setActiveTab("address")}
                 className={`w-full flex items-center justify-between p-3.5 rounded-2xl text-xs font-bold transition ${
                   activeTab === "address"
-                    ? "bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 shadow-md"
-                    : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-zinc-800"
+                    ? "bg-legacy-zinc-900 dark:bg-legacy-white text-legacy-white dark:text-legacy-zinc-950 shadow-md"
+                    : "text-legacy-slate-600 dark:text-legacy-slate-300 hover:bg-legacy-slate-100 dark:hover:bg-legacy-zinc-800"
                 }`}
               >
                 <span className="flex items-center gap-3">
@@ -521,8 +521,8 @@ function ProfileContent() {
                 onClick={() => setActiveTab("vouchers")}
                 className={`w-full flex items-center justify-between p-3.5 rounded-2xl text-xs font-bold transition ${
                   activeTab === "vouchers"
-                    ? "bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 shadow-md"
-                    : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-zinc-800"
+                    ? "bg-legacy-zinc-900 dark:bg-legacy-white text-legacy-white dark:text-legacy-zinc-950 shadow-md"
+                    : "text-legacy-slate-600 dark:text-legacy-slate-300 hover:bg-legacy-slate-100 dark:hover:bg-legacy-zinc-800"
                 }`}
               >
                 <span className="flex items-center gap-3">
@@ -540,13 +540,13 @@ function ProfileContent() {
             
             {/* TAB 1: PERSONAL DETAILS */}
             {activeTab === "info" && (
-              <div className="bg-white dark:bg-zinc-900/80 border border-slate-200/80 dark:border-zinc-800 p-6 sm:p-8 rounded-3xl shadow-sm dark:shadow-xl space-y-6">
+              <div className="bg-legacy-white dark:bg-legacy-zinc-900/80 border border-legacy-slate-200/80 dark:border-legacy-zinc-800 p-6 sm:p-8 rounded-3xl shadow-sm dark:shadow-xl space-y-6">
                 
                 <div>
-                  <h3 className="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                  <h3 className="text-xl font-extrabold text-legacy-slate-900 dark:text-legacy-white tracking-tight">
                     Personal Information & Security
                   </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  <p className="text-xs text-legacy-slate-500 dark:text-legacy-slate-400 mt-0.5">
                     Update your account name, contact details, and password.
                   </p>
                 </div>
@@ -556,42 +556,42 @@ function ProfileContent() {
                     
                     {/* Full Name */}
                     <div className="space-y-1.5">
-                      <label className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                      <label className="text-xs font-bold uppercase tracking-wider text-legacy-slate-600 dark:text-legacy-slate-300">
                         Full Name
                       </label>
                       <div className="relative">
-                        <UserIcon className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                        <UserIcon className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-legacy-slate-400" />
                         <input
                           type="text"
                           value={name}
                           onChange={(e) => setName(e.target.value)}
                           placeholder="Your Full Name"
-                          className="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 dark:bg-zinc-800/80 border border-slate-200 dark:border-zinc-700 text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                          className="w-full pl-10 pr-4 py-3 rounded-xl bg-legacy-slate-50 dark:bg-legacy-zinc-800/80 border border-legacy-slate-200 dark:border-legacy-zinc-700 text-xs font-semibold text-legacy-slate-900 dark:text-legacy-white focus:outline-none focus:ring-2 focus:ring-legacy-indigo-500"
                         />
                       </div>
                     </div>
 
                     {/* Email Address (Verified Readonly) */}
                     <div className="space-y-1.5">
-                      <label className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                      <label className="text-xs font-bold uppercase tracking-wider text-legacy-slate-600 dark:text-legacy-slate-300">
                         Email Address (Verified)
                       </label>
                       <div className="relative">
-                        <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                        <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-legacy-slate-400" />
                         <input
                           type="email"
                           value={user?.email || ""}
                           disabled
-                          className="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-100 dark:bg-zinc-800/40 border border-slate-200 dark:border-zinc-800 text-xs font-semibold text-slate-500 dark:text-slate-400 cursor-not-allowed"
+                          className="w-full pl-10 pr-4 py-3 rounded-xl bg-legacy-slate-100 dark:bg-legacy-zinc-800/40 border border-legacy-slate-200 dark:border-legacy-zinc-800 text-xs font-semibold text-legacy-slate-500 dark:text-legacy-slate-400 cursor-not-allowed"
                         />
                       </div>
                     </div>
 
                     {/* Phone Number with Country Code Dropdown Picklist */}
                     <div className="space-y-1.5 sm:col-span-2">
-                      <label className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 flex items-center justify-between">
+                      <label className="text-xs font-bold uppercase tracking-wider text-legacy-slate-600 dark:text-legacy-slate-300 flex items-center justify-between">
                         <span>Phone Number & Country Code</span>
-                        <span className="text-[10px] text-slate-400 font-normal">7-15 numeric digits</span>
+                        <span className="text-[10px] text-legacy-slate-400 font-normal">7-15 numeric digits</span>
                       </label>
                       <div className="flex flex-col sm:flex-row gap-2">
                         
@@ -599,10 +599,10 @@ function ProfileContent() {
                         <select
                           value={countryCode}
                           onChange={(e) => setCountryCode(e.target.value)}
-                          className="px-3.5 py-3 rounded-xl bg-slate-50 dark:bg-zinc-800/80 border border-slate-200 dark:border-zinc-700 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer shadow-sm min-w-[150px]"
+                          className="px-3.5 py-3 rounded-xl bg-legacy-slate-50 dark:bg-legacy-zinc-800/80 border border-legacy-slate-200 dark:border-legacy-zinc-700 text-xs font-bold text-legacy-slate-900 dark:text-legacy-white focus:outline-none focus:ring-2 focus:ring-legacy-indigo-500 cursor-pointer shadow-sm min-w-[150px]"
                         >
                           {COUNTRY_DIAL_CODES.map((c) => (
-                            <option key={c.code} value={c.code} className="dark:bg-zinc-900">
+                            <option key={c.code} value={c.code} className="dark:bg-legacy-zinc-900">
                               {c.flag} {c.code} ({c.country})
                             </option>
                           ))}
@@ -610,7 +610,7 @@ function ProfileContent() {
 
                         {/* Subscriber Number Input */}
                         <div className="relative flex-1">
-                          <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                          <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-legacy-slate-400" />
                           <input
                             type="tel"
                             value={phoneDigits}
@@ -620,10 +620,10 @@ function ProfileContent() {
                               validatePhone(val);
                             }}
                             placeholder="9876543210"
-                            className={`w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 dark:bg-zinc-800/80 border ${
+                            className={`w-full pl-10 pr-4 py-3 rounded-xl bg-legacy-slate-50 dark:bg-legacy-zinc-800/80 border ${
                               phoneError
-                                ? "border-rose-500 text-rose-600 focus:ring-rose-500"
-                                : "border-slate-200 dark:border-zinc-700 text-slate-900 dark:text-white focus:ring-indigo-500"
+                                ? "border-legacy-rose-500 text-legacy-rose-600 focus:ring-legacy-rose-500"
+                                : "border-legacy-slate-200 dark:border-legacy-zinc-700 text-legacy-slate-900 dark:text-legacy-white focus:ring-legacy-indigo-500"
                             } text-xs font-semibold focus:outline-none focus:ring-2`}
                           />
                         </div>
@@ -631,7 +631,7 @@ function ProfileContent() {
                       </div>
 
                       {phoneError && (
-                        <p className="text-[11px] font-bold text-rose-500 flex items-center gap-1 mt-1">
+                        <p className="text-[11px] font-bold text-legacy-rose-500 flex items-center gap-1 mt-1">
                           <AlertCircle className="h-3.5 w-3.5" /> {phoneError}
                         </p>
                       )}
@@ -639,11 +639,11 @@ function ProfileContent() {
 
                     {/* New Password */}
                     <div className="space-y-1.5 sm:col-span-2">
-                      <label className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                      <label className="text-xs font-bold uppercase tracking-wider text-legacy-slate-600 dark:text-legacy-slate-300">
                         New Password (Optional)
                       </label>
                       <div className="relative">
-                        <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                        <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-legacy-slate-400" />
                         <input
                           type="password"
                           value={password}
@@ -653,15 +653,15 @@ function ProfileContent() {
                             validatePassword(val);
                           }}
                           placeholder="Leave blank to keep current password (min 6 characters)"
-                          className={`w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 dark:bg-zinc-800/80 border ${
+                          className={`w-full pl-10 pr-4 py-3 rounded-xl bg-legacy-slate-50 dark:bg-legacy-zinc-800/80 border ${
                             passwordError
-                              ? "border-rose-500 text-rose-600 focus:ring-rose-500"
-                              : "border-slate-200 dark:border-zinc-700 text-slate-900 dark:text-white focus:ring-indigo-500"
+                              ? "border-legacy-rose-500 text-legacy-rose-600 focus:ring-legacy-rose-500"
+                              : "border-legacy-slate-200 dark:border-legacy-zinc-700 text-legacy-slate-900 dark:text-legacy-white focus:ring-legacy-indigo-500"
                           } text-xs font-semibold focus:outline-none focus:ring-2`}
                         />
                       </div>
                       {passwordError && (
-                        <p className="text-[11px] font-bold text-rose-500 flex items-center gap-1 mt-1">
+                        <p className="text-[11px] font-bold text-legacy-rose-500 flex items-center gap-1 mt-1">
                           <AlertCircle className="h-3.5 w-3.5" /> {passwordError}
                         </p>
                       )}
@@ -669,11 +669,11 @@ function ProfileContent() {
 
                   </div>
 
-                  <div className="pt-4 border-t border-slate-100 dark:border-zinc-800 flex justify-end">
+                  <div className="pt-4 border-t border-legacy-slate-100 dark:border-legacy-zinc-800 flex justify-end">
                     <button
                       type="submit"
                       disabled={savingProfile || !!phoneError || !!passwordError}
-                      className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-6 py-3 rounded-xl shadow-md transition disabled:opacity-50"
+                      className="inline-flex items-center gap-2 bg-legacy-emerald-600 hover:bg-legacy-emerald-700 text-legacy-white font-bold text-xs px-6 py-3 rounded-xl shadow-md transition disabled:opacity-50"
                     >
                       <Save className="h-4 w-4" /> {savingProfile ? "Saving..." : "Save Changes"}
                     </button>
@@ -687,12 +687,12 @@ function ProfileContent() {
             {activeTab === "orders" && (
               <div className="space-y-6">
                 
-                <div className="bg-white dark:bg-zinc-900/80 border border-slate-200/80 dark:border-zinc-800 p-6 rounded-3xl shadow-sm dark:shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="bg-legacy-white dark:bg-legacy-zinc-900/80 border border-legacy-slate-200/80 dark:border-legacy-zinc-800 p-6 rounded-3xl shadow-sm dark:shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
-                    <h3 className="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                    <h3 className="text-xl font-extrabold text-legacy-slate-900 dark:text-legacy-white tracking-tight">
                       Order History & Tracking
                     </h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                    <p className="text-xs text-legacy-slate-500 dark:text-legacy-slate-400 mt-0.5">
                       Review all past purchases, track active shipments, and view order receipts.
                     </p>
                   </div>
@@ -705,8 +705,8 @@ function ProfileContent() {
                         onClick={() => setOrderFilter(filter)}
                         className={`px-3 py-1.5 rounded-lg text-[11px] font-bold capitalize whitespace-nowrap transition ${
                           orderFilter === filter
-                            ? "bg-emerald-600 text-white shadow-sm"
-                            : "bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200"
+                            ? "bg-legacy-emerald-600 text-legacy-white shadow-sm"
+                            : "bg-legacy-slate-100 dark:bg-legacy-zinc-800 text-legacy-slate-600 dark:text-legacy-slate-300 hover:bg-legacy-slate-200"
                         }`}
                       >
                         {filter}
@@ -717,19 +717,19 @@ function ProfileContent() {
 
                 {/* Orders List */}
                 {loadingOrders ? (
-                  <div className="p-12 text-center text-xs text-slate-400 bg-white dark:bg-zinc-900 rounded-3xl border border-slate-200 dark:border-zinc-800">
+                  <div className="p-12 text-center text-xs text-legacy-slate-400 bg-legacy-white dark:bg-legacy-zinc-900 rounded-3xl border border-legacy-slate-200 dark:border-legacy-zinc-800">
                     Loading your orders...
                   </div>
                 ) : filteredOrders.length === 0 ? (
-                  <div className="p-12 text-center bg-white dark:bg-zinc-900 rounded-3xl border border-slate-200/80 dark:border-zinc-800 space-y-3">
-                    <Package className="h-10 w-10 mx-auto text-slate-400" />
-                    <h4 className="font-bold text-slate-900 dark:text-white">No Orders Found</h4>
-                    <p className="text-xs text-slate-500 max-w-xs mx-auto">
+                  <div className="p-12 text-center bg-legacy-white dark:bg-legacy-zinc-900 rounded-3xl border border-legacy-slate-200/80 dark:border-legacy-zinc-800 space-y-3">
+                    <Package className="h-10 w-10 mx-auto text-legacy-slate-400" />
+                    <h4 className="font-bold text-legacy-slate-900 dark:text-legacy-white">No Orders Found</h4>
+                    <p className="text-xs text-legacy-slate-500 max-w-xs mx-auto">
                       You haven't placed any orders matching this filter yet.
                     </p>
                     <Link
                       href="/products"
-                      className="inline-block bg-emerald-600 text-white font-bold text-xs px-5 py-2.5 rounded-xl shadow-sm"
+                      className="inline-block bg-legacy-emerald-600 text-legacy-white font-bold text-xs px-5 py-2.5 rounded-xl shadow-sm"
                     >
                       Start Shopping
                     </Link>
@@ -739,14 +739,14 @@ function ProfileContent() {
                     {filteredOrders.map((order) => (
                       <div
                         key={order._id}
-                        className="bg-white dark:bg-zinc-900/80 border border-slate-200/80 dark:border-zinc-800 p-6 rounded-3xl shadow-sm space-y-4"
+                        className="bg-legacy-white dark:bg-legacy-zinc-900/80 border border-legacy-slate-200/80 dark:border-legacy-zinc-800 p-6 rounded-3xl shadow-sm space-y-4"
                       >
-                        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-zinc-800 pb-3 text-xs">
+                        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-legacy-slate-100 dark:border-legacy-zinc-800 pb-3 text-xs">
                           <div>
-                            <span className="font-black text-slate-900 dark:text-white">
+                            <span className="font-black text-legacy-slate-900 dark:text-legacy-white">
                               Order #{order.orderId || order._id.substring(0, 8)}
                             </span>
-                            <span className="text-slate-400 block text-[10px]">
+                            <span className="text-legacy-slate-400 block text-[10px]">
                               {new Date(order.createdAt).toLocaleDateString("en-IN", {
                                 day: "numeric",
                                 month: "short",
@@ -758,10 +758,10 @@ function ProfileContent() {
                           <div className="flex items-center gap-3">
                             <span className={`px-3 py-1 rounded-full text-[10px] font-bold ${
                               order.status === "Delivered"
-                                ? "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 border border-emerald-200 dark:border-emerald-800"
+                                ? "bg-legacy-emerald-50 dark:bg-legacy-emerald-950/60 text-legacy-emerald-600 border border-legacy-emerald-200 dark:border-legacy-emerald-800"
                                 : order.status === "Cancelled"
-                                ? "bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800"
-                                : "bg-amber-50 dark:bg-amber-950/60 text-amber-600 border border-amber-200 dark:border-amber-800"
+                                ? "bg-legacy-rose-50 dark:bg-legacy-rose-950/60 text-legacy-rose-600 dark:text-legacy-rose-400 border border-legacy-rose-200 dark:border-legacy-rose-800"
+                                : "bg-legacy-amber-50 dark:bg-legacy-amber-950/60 text-legacy-amber-600 border border-legacy-amber-200 dark:border-legacy-amber-800"
                             }`}>
                               {order.status === "Cancelled" ? (
                                 order.statusHistory?.find((h) => h.status === "Cancelled")?.by === "user"
@@ -773,7 +773,7 @@ function ProfileContent() {
                                 order.status
                               )}
                             </span>
-                            <span className="font-black text-slate-900 dark:text-white text-sm">
+                            <span className="font-black text-legacy-slate-900 dark:text-legacy-white text-sm">
                               ₹{(order.payableAmount || order.total)?.toLocaleString("en-IN")}
                             </span>
                           </div>
@@ -789,13 +789,13 @@ function ProfileContent() {
                               <img
                                 src={item.image || "/placeholder.png"}
                                 alt={item.title}
-                                className="w-12 h-12 rounded-xl object-cover border border-slate-200 dark:border-zinc-800"
+                                className="w-12 h-12 rounded-xl object-cover border border-legacy-slate-200 dark:border-legacy-zinc-800"
                               />
                               <div className="flex-1 min-w-0">
-                                <h5 className="font-bold text-slate-900 dark:text-white truncate">{item.title}</h5>
-                                <p className="text-[10px] text-slate-400">Qty: {item.qty} {item.size ? `• Size: ${item.size}` : ""}</p>
+                                <h5 className="font-bold text-legacy-slate-900 dark:text-legacy-white truncate">{item.title}</h5>
+                                <p className="text-[10px] text-legacy-slate-400">Qty: {item.qty} {item.size ? `• Size: ${item.size}` : ""}</p>
                               </div>
-                              <span className="font-bold text-slate-900 dark:text-white">
+                              <span className="font-bold text-legacy-slate-900 dark:text-legacy-white">
                                 ₹{(item.price * item.qty).toLocaleString("en-IN")}
                               </span>
                             </div>
@@ -811,12 +811,12 @@ function ProfileContent() {
 
             {/* TAB 3: SAVED ADDRESS WITH AUTO PINCODE & MAP PREVIEW */}
             {activeTab === "address" && (
-              <div className="bg-white dark:bg-zinc-900/80 border border-slate-200/80 dark:border-zinc-800 p-6 sm:p-8 rounded-3xl shadow-sm dark:shadow-xl space-y-6">
+              <div className="bg-legacy-white dark:bg-legacy-zinc-900/80 border border-legacy-slate-200/80 dark:border-legacy-zinc-800 p-6 sm:p-8 rounded-3xl shadow-sm dark:shadow-xl space-y-6">
                 <div>
-                  <h3 className="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                  <h3 className="text-xl font-extrabold text-legacy-slate-900 dark:text-legacy-white tracking-tight">
                     Default Shipping Address & Map
                   </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  <p className="text-xs text-legacy-slate-500 dark:text-legacy-slate-400 mt-0.5">
                     Enter your pincode to auto-detect your district, state, and view your live map location.
                   </p>
                 </div>
@@ -824,28 +824,28 @@ function ProfileContent() {
                 <form onSubmit={handleSaveAddress} className="space-y-4">
                   {/* Pincode with Auto-Detect */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 flex items-center justify-between">
+                    <label className="text-xs font-bold uppercase tracking-wider text-legacy-slate-600 dark:text-legacy-slate-300 flex items-center justify-between">
                       <span>Pincode (Auto-Detect Location)</span>
                       {fetchingPincode && (
-                        <span className="text-[11px] text-emerald-600 dark:text-emerald-300 font-bold flex items-center gap-1">
+                        <span className="text-[11px] text-legacy-emerald-600 dark:text-legacy-emerald-300 font-bold flex items-center gap-1">
                           <Loader2 className="h-3 w-3 animate-spin" /> Auto-Detecting...
                         </span>
                       )}
                     </label>
                     <div className="relative">
-                      <Compass className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-emerald-500" />
+                      <Compass className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-legacy-emerald-500" />
                       <input
                         type="text"
                         value={pincode}
                         onChange={(e) => handlePincodeChange(e.target.value)}
                         placeholder="Enter 6-digit Pincode (e.g. 700001, 110001)"
-                        className="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 dark:bg-zinc-800/80 border border-slate-200 dark:border-zinc-700 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        className="w-full pl-10 pr-4 py-3 rounded-xl bg-legacy-slate-50 dark:bg-legacy-zinc-800/80 border border-legacy-slate-200 dark:border-legacy-zinc-700 text-xs font-bold text-legacy-slate-900 dark:text-legacy-white focus:outline-none focus:ring-2 focus:ring-legacy-emerald-500"
                         required
                       />
                     </div>
                     {pincodeMsg && (
                       <p className={`text-[11px] font-bold mt-1 flex items-center gap-1 ${
-                        pincodeMsg.startsWith("✓") ? "text-emerald-600 dark:text-emerald-400" : "text-amber-600"
+                        pincodeMsg.startsWith("✓") ? "text-legacy-emerald-600 dark:text-legacy-emerald-400" : "text-legacy-amber-600"
                       }`}>
                         <CheckCircle2 className="h-3.5 w-3.5" /> {pincodeMsg}
                       </p>
@@ -854,7 +854,7 @@ function ProfileContent() {
 
                   {/* Street Address */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                    <label className="text-xs font-bold uppercase tracking-wider text-legacy-slate-600 dark:text-legacy-slate-300">
                       Street Address
                     </label>
                     <input
@@ -862,7 +862,7 @@ function ProfileContent() {
                       value={address}
                       onChange={(e) => setAddress(e.target.value)}
                       placeholder="House/Flat No, Building Name, Street, Landmark"
-                      className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-zinc-800/80 border border-slate-200 dark:border-zinc-700 text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                      className="w-full px-4 py-3 rounded-xl bg-legacy-slate-50 dark:bg-legacy-zinc-800/80 border border-legacy-slate-200 dark:border-legacy-zinc-700 text-xs font-semibold text-legacy-slate-900 dark:text-legacy-white focus:outline-none focus:ring-2 focus:ring-legacy-emerald-500"
                       required
                     />
                   </div>
@@ -870,7 +870,7 @@ function ProfileContent() {
                   {/* City/District, State, Country Auto-Filled Grid */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div className="space-y-1.5">
-                      <label className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                      <label className="text-xs font-bold uppercase tracking-wider text-legacy-slate-600 dark:text-legacy-slate-300">
                         District / City
                       </label>
                       <input
@@ -878,13 +878,13 @@ function ProfileContent() {
                         value={city}
                         onChange={(e) => setCity(e.target.value)}
                         placeholder="District / City"
-                        className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-zinc-800/80 border border-slate-200 dark:border-zinc-700 text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        className="w-full px-4 py-3 rounded-xl bg-legacy-slate-50 dark:bg-legacy-zinc-800/80 border border-legacy-slate-200 dark:border-legacy-zinc-700 text-xs font-semibold text-legacy-slate-900 dark:text-legacy-white focus:outline-none focus:ring-2 focus:ring-legacy-emerald-500"
                         required
                       />
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                      <label className="text-xs font-bold uppercase tracking-wider text-legacy-slate-600 dark:text-legacy-slate-300">
                         State
                       </label>
                       <input
@@ -892,13 +892,13 @@ function ProfileContent() {
                         value={stateName}
                         onChange={(e) => setStateName(e.target.value)}
                         placeholder="State"
-                        className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-zinc-800/80 border border-slate-200 dark:border-zinc-700 text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        className="w-full px-4 py-3 rounded-xl bg-legacy-slate-50 dark:bg-legacy-zinc-800/80 border border-legacy-slate-200 dark:border-legacy-zinc-700 text-xs font-semibold text-legacy-slate-900 dark:text-legacy-white focus:outline-none focus:ring-2 focus:ring-legacy-emerald-500"
                         required
                       />
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                      <label className="text-xs font-bold uppercase tracking-wider text-legacy-slate-600 dark:text-legacy-slate-300">
                         Country
                       </label>
                       <input
@@ -906,7 +906,7 @@ function ProfileContent() {
                         value={country}
                         onChange={(e) => setCountry(e.target.value)}
                         placeholder="Country"
-                        className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-zinc-800/80 border border-slate-200 dark:border-zinc-700 text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        className="w-full px-4 py-3 rounded-xl bg-legacy-slate-50 dark:bg-legacy-zinc-800/80 border border-legacy-slate-200 dark:border-legacy-zinc-700 text-xs font-semibold text-legacy-slate-900 dark:text-legacy-white focus:outline-none focus:ring-2 focus:ring-legacy-emerald-500"
                         required
                       />
                     </div>
@@ -914,15 +914,15 @@ function ProfileContent() {
 
                   {/* LIVE INTERACTIVE MAP PREVIEW */}
                   <div className="space-y-2 pt-2">
-                    <label className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 flex items-center justify-between">
+                    <label className="text-xs font-bold uppercase tracking-wider text-legacy-slate-600 dark:text-legacy-slate-300 flex items-center justify-between">
                       <span className="flex items-center gap-1.5">
-                        <MapPin className="h-3.5 w-3.5 text-emerald-500" /> Live Address Map Preview
+                        <MapPin className="h-3.5 w-3.5 text-legacy-emerald-500" /> Live Address Map Preview
                       </span>
-                      {fetchingPincode && <span className="text-[11px] text-emerald-500 animate-pulse font-bold">Locating Pin...</span>}
+                      {fetchingPincode && <span className="text-[11px] text-legacy-emerald-500 animate-pulse font-bold">Locating Pin...</span>}
                     </label>
 
                     {mapQuery ? (
-                      <div className="relative w-full h-52 rounded-2xl overflow-hidden border border-slate-200 dark:border-zinc-800 shadow-md bg-slate-100 dark:bg-zinc-900">
+                      <div className="relative w-full h-52 rounded-2xl overflow-hidden border border-legacy-slate-200 dark:border-legacy-zinc-800 shadow-md bg-legacy-slate-100 dark:bg-legacy-zinc-900">
                         <iframe
                           title="Live Address Location Map"
                           width="100%"
@@ -936,18 +936,18 @@ function ProfileContent() {
                         />
                       </div>
                     ) : (
-                      <div className="w-full h-32 rounded-2xl border border-dashed border-slate-300 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-900/40 flex flex-col items-center justify-center text-slate-400 text-xs gap-1">
+                      <div className="w-full h-32 rounded-2xl border border-dashed border-legacy-slate-300 dark:border-legacy-zinc-800 bg-legacy-slate-50 dark:bg-legacy-zinc-900/40 flex flex-col items-center justify-center text-legacy-slate-400 text-xs gap-1">
                         <MapPin className="h-6 w-6 opacity-40" />
                         <span>Enter a pincode above to preview location on map</span>
                       </div>
                     )}
                   </div>
 
-                  <div className="pt-4 border-t border-slate-100 dark:border-zinc-800 flex justify-end">
+                  <div className="pt-4 border-t border-legacy-slate-100 dark:border-legacy-zinc-800 flex justify-end">
                     <button
                       type="submit"
                       disabled={savingAddress}
-                      className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-6 py-3 rounded-xl shadow-md transition disabled:opacity-50"
+                      className="inline-flex items-center gap-2 bg-legacy-emerald-600 hover:bg-legacy-emerald-700 text-legacy-white font-bold text-xs px-6 py-3 rounded-xl shadow-md transition disabled:opacity-50"
                     >
                       <Save className="h-4 w-4" /> {savingAddress ? "Saving..." : "Save Address & Map Location"}
                     </button>
@@ -959,23 +959,23 @@ function ProfileContent() {
 
             {/* TAB 4: VOUCHERS */}
             {activeTab === "vouchers" && (
-              <div className="bg-white dark:bg-zinc-900/80 border border-slate-200/80 dark:border-zinc-800 p-6 sm:p-8 rounded-3xl shadow-sm dark:shadow-xl space-y-6">
+              <div className="bg-legacy-white dark:bg-legacy-zinc-900/80 border border-legacy-slate-200/80 dark:border-legacy-zinc-800 p-6 sm:p-8 rounded-3xl shadow-sm dark:shadow-xl space-y-6">
                 <div>
-                  <h3 className="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                  <h3 className="text-xl font-extrabold text-legacy-slate-900 dark:text-legacy-white tracking-tight">
                     Active Vouchers & Discount Coupons
                   </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  <p className="text-xs text-legacy-slate-500 dark:text-legacy-slate-400 mt-0.5">
                     Your available store credits and promotional coupons.
                   </p>
                 </div>
 
                 {loadingVouchers ? (
-                  <div className="p-8 text-center text-xs text-slate-400">Loading vouchers...</div>
+                  <div className="p-8 text-center text-xs text-legacy-slate-400">Loading vouchers...</div>
                 ) : vouchers.length === 0 ? (
-                  <div className="p-12 text-center bg-slate-50 dark:bg-zinc-800/40 rounded-2xl border border-slate-200 dark:border-zinc-800 space-y-2">
-                    <Gift className="h-8 w-8 mx-auto text-slate-400" />
-                    <h4 className="font-bold text-xs text-slate-900 dark:text-white">No Vouchers Currently Available</h4>
-                    <p className="text-[11px] text-slate-500">
+                  <div className="p-12 text-center bg-legacy-slate-50 dark:bg-legacy-zinc-800/40 rounded-2xl border border-legacy-slate-200 dark:border-legacy-zinc-800 space-y-2">
+                    <Gift className="h-8 w-8 mx-auto text-legacy-slate-400" />
+                    <h4 className="font-bold text-xs text-legacy-slate-900 dark:text-legacy-white">No Vouchers Currently Available</h4>
+                    <p className="text-[11px] text-legacy-slate-500">
                       Earn gift vouchers on your next order delivery!
                     </p>
                   </div>
@@ -991,12 +991,12 @@ function ProfileContent() {
             )}
 
             {/* PRIVACY & DATA RIGHTS (DPDP Act 2023) */}
-            <div className="bg-white dark:bg-zinc-900/80 border border-slate-200/80 dark:border-zinc-800 p-6 sm:p-8 rounded-3xl shadow-sm dark:shadow-xl space-y-4">
+            <div className="bg-legacy-white dark:bg-legacy-zinc-900/80 border border-legacy-slate-200/80 dark:border-legacy-zinc-800 p-6 sm:p-8 rounded-3xl shadow-sm dark:shadow-xl space-y-4">
               <div>
-                <h3 className="text-lg font-extrabold text-slate-900 dark:text-white tracking-tight">
+                <h3 className="text-lg font-extrabold text-legacy-slate-900 dark:text-legacy-white tracking-tight">
                   Privacy &amp; Data Rights (DPDP Act)
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                <p className="text-xs text-legacy-slate-500 dark:text-legacy-slate-400 mt-0.5">
                   Download a copy of your account data or permanently erase your personal information. Past order totals are anonymized to preserve statutory tax records.
                 </p>
               </div>
@@ -1024,7 +1024,7 @@ function ProfileContent() {
                       toast.error("Network error exporting data");
                     }
                   }}
-                  className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 text-xs font-bold text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-zinc-800 transition"
+                  className="px-4 py-2.5 rounded-xl border border-legacy-slate-200 dark:border-legacy-zinc-700 text-xs font-bold text-legacy-slate-800 dark:text-legacy-slate-200 hover:bg-legacy-slate-50 dark:hover:bg-legacy-zinc-800 transition"
                 >
                   Download My Data (JSON)
                 </button>
@@ -1056,7 +1056,7 @@ function ProfileContent() {
                       toast.error("Network error deleting account");
                     }
                   }}
-                  className="px-4 py-2.5 rounded-xl border border-rose-200 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/40 text-xs font-bold text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-950/70 transition"
+                  className="px-4 py-2.5 rounded-xl border border-legacy-rose-200 dark:border-legacy-rose-900 bg-legacy-rose-50 dark:bg-legacy-rose-950/40 text-xs font-bold text-legacy-rose-600 dark:text-legacy-rose-400 hover:bg-legacy-rose-100 dark:hover:bg-legacy-rose-950/70 transition"
                 >
                   Delete My Account
                 </button>
@@ -1074,7 +1074,7 @@ function ProfileContent() {
 
 export default function ProfilePage() {
   return (
-    <Suspense fallback={<div className="max-w-6xl mx-auto px-4 py-12 text-center text-sm text-slate-500">Loading account center...</div>}>
+    <Suspense fallback={<div className="max-w-6xl mx-auto px-4 py-12 text-center text-sm text-legacy-slate-500">Loading account center...</div>}>
       <ProfileContent />
     </Suspense>
   );

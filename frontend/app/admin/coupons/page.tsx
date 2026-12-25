@@ -227,7 +227,7 @@ export default function AdminCouponsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold flex items-center gap-2">
-            <Tag className="w-6 h-6 text-amber-500" />
+            <Tag className="w-6 h-6 text-admin-amber-500" />
             Coupons & Promo Codes
           </h1>
           <p className="text-sm text-muted-foreground mt-0.5">
@@ -237,7 +237,7 @@ export default function AdminCouponsPage() {
 
         <button
           onClick={() => setShowModal(true)}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-md transition hover:scale-105 active:scale-95"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-admin-blue-600 hover:bg-admin-blue-700 text-admin-white text-sm font-bold shadow-md transition hover:scale-105 active:scale-95"
         >
           <Plus className="w-4 h-4" />
           <span>Create Promo Code</span>
@@ -257,7 +257,7 @@ export default function AdminCouponsPage() {
           <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             Active Now
           </div>
-          <div className="text-3xl font-black text-emerald-600 dark:text-emerald-400">
+          <div className="text-3xl font-black text-admin-emerald-600 dark:text-admin-emerald-400">
             {activeCoupons}
           </div>
         </div>
@@ -266,7 +266,7 @@ export default function AdminCouponsPage() {
           <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             Total Times Redeemed
           </div>
-          <div className="text-3xl font-black text-blue-600 dark:text-blue-400">
+          <div className="text-3xl font-black text-admin-blue-600 dark:text-admin-blue-400">
             {totalRedemptions}
           </div>
         </div>
@@ -281,7 +281,7 @@ export default function AdminCouponsPage() {
             placeholder="Search code or description..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 text-sm rounded-xl border bg-background focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full pl-9 pr-4 py-2 text-sm rounded-xl border bg-background focus:outline-none focus:ring-2 focus:ring-admin-blue-500"
           />
         </div>
 
@@ -297,7 +297,7 @@ export default function AdminCouponsPage() {
           <button
             onClick={() => setFilter("active")}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
-              filter === "active" ? "bg-card text-emerald-600 shadow-sm" : "text-muted-foreground"
+              filter === "active" ? "bg-card text-admin-emerald-600 shadow-sm" : "text-muted-foreground"
             }`}
           >
             Active ({activeCoupons})
@@ -305,7 +305,7 @@ export default function AdminCouponsPage() {
           <button
             onClick={() => setFilter("expired")}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
-              filter === "expired" ? "bg-card text-rose-600 shadow-sm" : "text-muted-foreground"
+              filter === "expired" ? "bg-card text-admin-rose-600 shadow-sm" : "text-muted-foreground"
             }`}
           >
             Expired / Inactive ({coupons.length - activeCoupons})
@@ -317,7 +317,7 @@ export default function AdminCouponsPage() {
       <div className="rounded-2xl border bg-card shadow-sm overflow-hidden">
         {loading ? (
           <div className="p-16 flex flex-col items-center justify-center gap-3">
-            <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
+            <Loader2 className="w-8 h-8 animate-spin text-admin-blue-600" />
             <span className="text-sm font-medium text-muted-foreground">Loading promo codes...</span>
           </div>
         ) : filteredCoupons.length === 0 ? (
@@ -334,7 +334,7 @@ export default function AdminCouponsPage() {
             {!search && (
               <button
                 onClick={() => setShowModal(true)}
-                className="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold shadow transition"
+                className="px-4 py-2 rounded-xl bg-admin-blue-600 text-admin-white text-xs font-bold shadow transition"
               >
                 + Create Promo Code
               </button>
@@ -365,7 +365,7 @@ export default function AdminCouponsPage() {
                         <div className="flex items-center gap-2">
                           <button
                             onClick={() => copyCode(coupon.code)}
-                            className="font-mono font-black text-sm px-2.5 py-1 rounded-lg bg-amber-500/10 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30 hover:bg-amber-500/20 transition flex items-center gap-1.5"
+                            className="font-mono font-black text-sm px-2.5 py-1 rounded-lg bg-admin-amber-500/10 dark:bg-admin-amber-500/20 text-admin-amber-600 dark:text-admin-amber-400 border border-admin-amber-500/30 hover:bg-admin-amber-500/20 transition flex items-center gap-1.5"
                             title="Click to copy code"
                           >
                             <span>{coupon.code}</span>
@@ -416,7 +416,7 @@ export default function AdminCouponsPage() {
                       {/* EXPIRY */}
                       <td className="p-4 text-xs">
                         {coupon.validUntil ? (
-                          <span className={isExpired ? "text-rose-500 font-bold" : "text-muted-foreground"}>
+                          <span className={isExpired ? "text-admin-rose-500 font-bold" : "text-muted-foreground"}>
                             {new Date(coupon.validUntil).toLocaleDateString("en-IN", {
                               day: "numeric",
                               month: "short",
@@ -433,10 +433,10 @@ export default function AdminCouponsPage() {
                         <span
                           className={`text-xs px-2.5 py-1 rounded-full font-bold inline-flex items-center gap-1 ${
                             isExpired
-                              ? "bg-rose-500/10 text-rose-600 border border-rose-500/20"
+                              ? "bg-admin-rose-500/10 text-admin-rose-600 border border-admin-rose-500/20"
                               : coupon.isActive
-                              ? "bg-emerald-500/10 text-emerald-600 border border-emerald-500/20"
-                              : "bg-slate-500/10 text-slate-500 border border-slate-500/20"
+                              ? "bg-admin-emerald-500/10 text-admin-emerald-600 border border-admin-emerald-500/20"
+                              : "bg-admin-slate-500/10 text-admin-slate-500 border border-admin-slate-500/20"
                           }`}
                         >
                           {isExpired ? "Expired" : coupon.isActive ? "Active" : "Inactive"}
@@ -452,15 +452,15 @@ export default function AdminCouponsPage() {
                             title={coupon.isActive ? "Deactivate coupon" : "Activate coupon"}
                           >
                             {coupon.isActive ? (
-                              <ToggleRight className="w-5 h-5 text-emerald-500" />
+                              <ToggleRight className="w-5 h-5 text-admin-emerald-500" />
                             ) : (
-                              <ToggleLeft className="w-5 h-5 text-slate-400" />
+                              <ToggleLeft className="w-5 h-5 text-admin-slate-400" />
                             )}
                           </button>
 
                           <button
                             onClick={() => handleDeleteCoupon(coupon._id, coupon.code)}
-                            className="p-1.5 rounded-lg border hover:bg-rose-50 dark:hover:bg-rose-950/40 text-rose-500 transition"
+                            className="p-1.5 rounded-lg border hover:bg-admin-rose-50 dark:hover:bg-admin-rose-950/40 text-admin-rose-500 transition"
                             title="Delete coupon"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -478,11 +478,11 @@ export default function AdminCouponsPage() {
 
       {/* CREATE COUPON MODAL */}
       {showModal && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-admin-black/60 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="w-full max-w-lg bg-card border rounded-3xl p-6 shadow-2xl space-y-5 animate-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between pb-3 border-b">
               <div className="flex items-center gap-2 font-bold text-lg">
-                <Sparkles className="w-5 h-5 text-amber-500" />
+                <Sparkles className="w-5 h-5 text-admin-amber-500" />
                 <span>Create Promo Code</span>
               </div>
               <button
@@ -503,7 +503,7 @@ export default function AdminCouponsPage() {
                   required
                   value={formData.code}
                   onChange={(e) => setFormData({ ...formData, code: e.target.value.toUpperCase() })}
-                  className="w-full border rounded-xl px-3.5 py-2.5 text-sm font-mono font-bold uppercase bg-background focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                  className="w-full border rounded-xl px-3.5 py-2.5 text-sm font-mono font-bold uppercase bg-background focus:ring-2 focus:ring-admin-blue-500 focus:outline-none"
                 />
               </div>
 
@@ -515,7 +515,7 @@ export default function AdminCouponsPage() {
                   placeholder="e.g. 10% festive discount on all orders"
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                  className="w-full border rounded-xl px-3.5 py-2.5 text-sm bg-background focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                  className="w-full border rounded-xl px-3.5 py-2.5 text-sm bg-background focus:ring-2 focus:ring-admin-blue-500 focus:outline-none"
                 />
               </div>
 
@@ -544,7 +544,7 @@ export default function AdminCouponsPage() {
                     placeholder={formData.discountType === "percentage" ? "10" : "500"}
                     value={formData.discountValue}
                     onChange={(e) => setFormData({ ...formData, discountValue: e.target.value })}
-                    className="w-full border rounded-xl px-3.5 py-2.5 text-sm font-bold bg-background focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                    className="w-full border rounded-xl px-3.5 py-2.5 text-sm font-bold bg-background focus:ring-2 focus:ring-admin-blue-500 focus:outline-none"
                   />
                 </div>
               </div>
@@ -562,7 +562,7 @@ export default function AdminCouponsPage() {
                     placeholder="e.g. 1000"
                     value={formData.maxDiscountAmount}
                     onChange={(e) => setFormData({ ...formData, maxDiscountAmount: e.target.value })}
-                    className="w-full border rounded-xl px-3.5 py-2.5 text-sm bg-background focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                    className="w-full border rounded-xl px-3.5 py-2.5 text-sm bg-background focus:ring-2 focus:ring-admin-blue-500 focus:outline-none"
                   />
                 </div>
 
@@ -574,7 +574,7 @@ export default function AdminCouponsPage() {
                     placeholder="0"
                     value={formData.minOrderAmount}
                     onChange={(e) => setFormData({ ...formData, minOrderAmount: e.target.value })}
-                    className="w-full border rounded-xl px-3.5 py-2.5 text-sm bg-background focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                    className="w-full border rounded-xl px-3.5 py-2.5 text-sm bg-background focus:ring-2 focus:ring-admin-blue-500 focus:outline-none"
                   />
                 </div>
               </div>
@@ -592,7 +592,7 @@ export default function AdminCouponsPage() {
                     placeholder="Leave blank for ∞"
                     value={formData.usageLimit}
                     onChange={(e) => setFormData({ ...formData, usageLimit: e.target.value })}
-                    className="w-full border rounded-xl px-3.5 py-2.5 text-sm bg-background focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                    className="w-full border rounded-xl px-3.5 py-2.5 text-sm bg-background focus:ring-2 focus:ring-admin-blue-500 focus:outline-none"
                   />
                 </div>
 
@@ -602,7 +602,7 @@ export default function AdminCouponsPage() {
                     type="date"
                     value={formData.validUntil}
                     onChange={(e) => setFormData({ ...formData, validUntil: e.target.value })}
-                    className="w-full border rounded-xl px-3.5 py-2.5 text-sm bg-background focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                    className="w-full border rounded-xl px-3.5 py-2.5 text-sm bg-background focus:ring-2 focus:ring-admin-blue-500 focus:outline-none"
                   />
                 </div>
               </div>
@@ -619,7 +619,7 @@ export default function AdminCouponsPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-md transition disabled:opacity-50"
+                  className="px-6 py-2.5 rounded-xl bg-admin-blue-600 hover:bg-admin-blue-700 text-admin-white text-sm font-bold shadow-md transition disabled:opacity-50"
                 >
                   {saving ? "Creating…" : "Save Promo Code"}
                 </button>
